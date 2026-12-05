@@ -1,0 +1,9 @@
+{
+  "name": "syag-visualization-audit",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "vis-network": "9.1.13",
+    "mermaid": "12.4.1"
+  }
+}

@@ -403,7 +403,7 @@ def test_to_html_neighbor_links_have_no_inline_onclick_xss():
 
 
 def test_to_html_embeds_pinned_visjs_without_network():
-    """Retain the exact previously SRI-pinned JS, but make the HTML standalone."""
+    """Verify the exact audited JS bundle, with standalone HTML."""
     import base64
     import hashlib
     import re
@@ -414,14 +414,11 @@ def test_to_html_embeds_pinned_visjs_without_network():
         out = Path(tmp) / "graph.html"
         to_html(G, communities, str(out))
         content = out.read_text(encoding="utf-8")
-    assert 'data-version="vis-network@9.1.6"' in content
+    assert 'data-version="vis-network@9.1.13"' in content
     asset = re.search(r'src="data:application/javascript;base64,([^"]+)"', content)
     assert asset
-    assert hashlib.sha384(base64.b64decode(asset.group(1))).hexdigest() == hashlib.sha384(
-        (Path(__file__).resolve().parents[1] / "syag/vendor/vis-network-9.1.6.min.js").read_bytes()
-    ).hexdigest()
-    assert base64.b64encode(hashlib.sha384(base64.b64decode(asset.group(1))).digest()).decode() == (
-        "Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1"
+    assert hashlib.sha256(base64.b64decode(asset.group(1))).hexdigest() == (
+        "beb41e4d2f0a4119fb3b96112c57fab570002a8cdb5c9eb5993202d28d4ae736"
     )
     assert not re.search(r'<script[^>]+src="https?://', content)
 
@@ -1449,7 +1446,7 @@ console.log(JSON.stringify(out));
 
 def test_to_html_pins_vis_network_version_for_tooltip_xss_boundary():
     """Tooltip `title` is passed to vis-network as a STRING and rendered via
-    Popup.setText -> innerText (verified in the 9.1.6 bundle), so tooltips are
+    Popup.setText -> innerText (verified in the 9.1.13 bundle), so tooltips are
     intentionally NOT html-escaped (#3664/#3686). That safety rests on the pin:
     if vis-network is bumped, the innerText rendering path (the #1838 stored-XSS
     boundary) must be re-verified. This guard fails CI on a silent bump."""
@@ -1459,7 +1456,7 @@ def test_to_html_pins_vis_network_version_for_tooltip_xss_boundary():
         out = Path(tmp) / "graph.html"
         to_html(G, communities, str(out))
         content = out.read_text()
-        assert "vis-network@9.1.6" in content, (
+        assert "vis-network@9.1.13" in content, (
             "vis-network pin changed — re-verify Popup.setText renders a string "
             "title via innerText (not innerHTML) before updating this pin, or the "
             "un-escaped tooltip (#3686) reopens the #1838 stored-XSS boundary"

@@ -26,7 +26,7 @@ def test_vendor_asset_tampering_fails_closed(monkeypatch):
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "vendor").mkdir()
-        (root / "vendor" / "vis-network-9.1.6.min.js").write_bytes(b"tampered")
+        (root / "vendor" / "vis-network-9.1.13.min.js").write_bytes(b"tampered")
         vendor.vendor_script.cache_clear()
         monkeypatch.setattr(vendor, "files", lambda _: root)
         try:
@@ -34,3 +34,11 @@ def test_vendor_asset_tampering_fails_closed(monkeypatch):
                 vendor.vendor_script("vis-network")
         finally:
             vendor.vendor_script.cache_clear()
+
+def test_vis_network_pinned_string_tooltip_uses_innertext():
+    """Keep the security boundary for untrusted tooltip text when bumping JS."""
+    from importlib.resources import files
+
+    version, _, _ = vendor._ASSETS["vis-network"]
+    data = files("syag").joinpath("vendor", f"vis-network-{version}.min.js").read_text(encoding="utf-8")
+    assert re.search(r"setText\((\w+)\)\{if\(\1 instanceof Element\).*?else this\.frame\.innerText=\1\}", data)

@@ -731,7 +731,7 @@ def to_html(
             "font": {"size": font_size, "color": "#ffffff"},
             # Tooltip `title` is a STRING, which vis-network renders via
             # Popup.setText -> `frame.innerText = t` (verified in the pinned
-            # 9.1.6 bundle: the only non-Element branch is innerText, and the
+            # 9.1.13 bundle: the only non-Element branch is innerText, and the
             # bundle has zero `innerHTML = <var>` sinks). So raw special chars
             # are shown literally and must NOT be html-escaped here or the user
             # sees `&amp;`/`&lt;` in the tooltip (#3664/#3686). This is the

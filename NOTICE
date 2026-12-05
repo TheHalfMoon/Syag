@@ -10,6 +10,6 @@ text is retained in LICENSE-MIT.
 Syag adaptation: product identifiers, paths, and repository integration have been modified. See SOURCE_PROVENANCE.md and SYAG_MODIFICATIONS.txt.
 
 Bundled visualization libraries:
-- vis-network 9.1.6 (Apache-2.0 OR MIT), https://github.com/visjs/vis-network
-- Mermaid 11.17.2 (MIT), https://github.com/mermaid-js/mermaid
+- vis-network 9.1.13 (Apache-2.0 OR MIT), https://github.com/visjs/vis-network
+- Mermaid 12.4.1 (MIT), https://github.com/mermaid-js/mermaid
 Original license texts and unmodified JavaScript are retained under syag/vendor/.
