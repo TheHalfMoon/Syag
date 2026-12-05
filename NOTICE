@@ -1,0 +1,10 @@
+Graphify
+Copyright 2026 Safi Shamsi and the Graphify contributors.
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Portions of this software were contributed under the MIT License prior to the
+relicensing and remain available under those terms. The original MIT license
+text is retained in LICENSE-MIT.
+
+Syag adaptation: product identifiers, paths, and repository integration have been modified. See SOURCE_PROVENANCE.md and SYAG_MODIFICATIONS.txt.

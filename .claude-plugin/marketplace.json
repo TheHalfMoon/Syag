@@ -1,0 +1,19 @@
+{
+  "name": "syag",
+  "owner": {
+    "name": "Syag Labs",
+    "url": "https://github.com/TheHalfMoon/Syag"
+  },
+  "metadata": {
+    "description": "Knowledge graph and codebase architecture intelligence for AI coding assistants",
+    "version": "0.9.126"
+  },
+  "plugins": [
+    {
+      "name": "syag",
+      "source": "./",
+      "description": "Turn any folder of code, docs, papers, images, or videos into a queryable knowledge graph with AST parsing, Leiden community detection, and local MCP tools.",
+      "version": "0.9.126"
+    }
+  ]
+}

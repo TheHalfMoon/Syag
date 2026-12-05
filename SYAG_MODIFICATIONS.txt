@@ -1,0 +1,1627 @@
+Source snapshot: 32836e2b92d7e5e65f709f6d920e4c13af5e59f6
+Modified files (initial identity pass):
+.claude-plugin/marketplace.json
+.claude-plugin/plugin.json
+.codex-plugin/plugin.json
+.dockerignore
+.gitattributes
+.github/CODEOWNERS
+.github/DISCUSSION_TEMPLATE/q-a.yml
+.github/FUNDING.yml
+.github/ISSUE_TEMPLATE/bug_report.yml
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature_request.yml
+.github/PULL_REQUEST_TEMPLATE.md
+.github/TEAM_MEMBERS
+.github/workflows/ci.yml
+.github/workflows/publish.yml
+.github/workflows/release-graph.yml
+.github/workflows/welcome.yml
+.gitignore
+.pre-commit-config.yaml
+AGENTS.md
+ARCHITECTURE.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+Dockerfile
+GEMINI.md
+README.md
+RELEASING.md
+SECURITY.md
+SUPPORT.md
+docs/demo-path.svg
+docs/docker-mcp-sqlite.md
+docs/how-it-works.md
+docs/logo-icon.svg
+docs/logo-text.svg
+docs/node-summaries-rfc.md
+docs/superpowers/plans/2026-05-04-incremental-updates-dedup.md
+docs/superpowers/specs/2026-05-04-incremental-updates-dedup-design.md
+gemini-extension.json
+graphify/__init__.py
+graphify/__main__.py
+graphify/affected.py
+graphify/always_on/agents-md.md
+graphify/always_on/antigravity-rules.md
+graphify/always_on/claude-md.md
+graphify/always_on/gemini-md.md
+graphify/always_on/kiro-steering.md
+graphify/always_on/vscode-instructions.md
+graphify/analyze.py
+graphify/benchmark.py
+graphify/build.py
+graphify/cache.py
+graphify/callflow_html.py
+graphify/cargo_introspect.py
+graphify/cli.py
+graphify/cluster.py
+graphify/command-kilo.md
+graphify/cross_repo_calls.py
+graphify/csharp_dispatch.py
+graphify/dedup.py
+graphify/detect.py
+graphify/dfm_resolution.py
+graphify/diagnostics.py
+graphify/export.py
+graphify/exporters/base.py
+graphify/exporters/graphdb.py
+graphify/exporters/html.py
+graphify/exporters/html_large.py
+graphify/extract.py
+graphify/extractors/MIGRATION.md
+graphify/extractors/__init__.py
+graphify/extractors/apex.py
+graphify/extractors/base.py
+graphify/extractors/bash.py
+graphify/extractors/blade.py
+graphify/extractors/cobol.py
+graphify/extractors/commonlisp.py
+graphify/extractors/csharp.py
+graphify/extractors/css.py
+graphify/extractors/dart.py
+graphify/extractors/dm.py
+graphify/extractors/elixir.py
+graphify/extractors/engine.py
+graphify/extractors/erlang.py
+graphify/extractors/fortran.py
+graphify/extractors/go.py
+graphify/extractors/json_config.py
+graphify/extractors/julia.py
+graphify/extractors/liquid.py
+graphify/extractors/markdown.py
+graphify/extractors/models.py
+graphify/extractors/objc.py
+graphify/extractors/ocaml.py
+graphify/extractors/pascal.py
+graphify/extractors/pascal_forms.py
+graphify/extractors/powershell.py
+graphify/extractors/python_scope.py
+graphify/extractors/r.py
+graphify/extractors/razor.py
+graphify/extractors/resolution.py
+graphify/extractors/robot.py
+graphify/extractors/rust.py
+graphify/extractors/shopify_theme_json.py
+graphify/extractors/sln.py
+graphify/extractors/solidity.py
+graphify/extractors/sql.py
+graphify/extractors/terraform.py
+graphify/extractors/vbnet.py
+graphify/extractors/verilog.py
+graphify/extractors/yaml_config.py
+graphify/extractors/zig.py
+graphify/file_slice.py
+graphify/global_graph.py
+graphify/go_dispatch.py
+graphify/google_workspace.py
+graphify/hooks.py
+graphify/ingest.py
+graphify/install.py
+graphify/interface_dispatch.py
+graphify/java_dispatch.py
+graphify/kotlin_dispatch.py
+graphify/llm.py
+graphify/manifest.py
+graphify/manifest_ingest.py
+graphify/markdown_resolution.py
+graphify/mcp_ingest.py
+graphify/multigraph_compat.py
+graphify/pascal_resolution.py
+graphify/pascal_singleton_resolution.py
+graphify/paths.py
+graphify/pg_introspect.py
+graphify/pi/index.ts
+graphify/pi/package.json
+graphify/prs.py
+graphify/querylog.py
+graphify/rcfile.py
+graphify/reflect.py
+graphify/report.py
+graphify/resolver_registry.py
+graphify/ruby_resolution.py
+graphify/scip_ingest.py
+graphify/sections.py
+graphify/security.py
+graphify/semantic_cleanup.py
+graphify/serve.py
+graphify/skill-agents.md
+graphify/skill-aider.md
+graphify/skill-amp.md
+graphify/skill-claw.md
+graphify/skill-codex.md
+graphify/skill-copilot.md
+graphify/skill-devin.md
+graphify/skill-droid.md
+graphify/skill-kilo.md
+graphify/skill-kiro.md
+graphify/skill-opencode.md
+graphify/skill-pi.md
+graphify/skill-trae.md
+graphify/skill-vscode.md
+graphify/skill-windows.md
+graphify/skill.md
+graphify/skills/agents/references/add-watch.md
+graphify/skills/agents/references/exports.md
+graphify/skills/agents/references/extraction-spec.md
+graphify/skills/agents/references/github-and-merge.md
+graphify/skills/agents/references/hooks.md
+graphify/skills/agents/references/query.md
+graphify/skills/agents/references/transcribe.md
+graphify/skills/agents/references/update.md
+graphify/skills/amp/references/add-watch.md
+graphify/skills/amp/references/exports.md
+graphify/skills/amp/references/extraction-spec.md
+graphify/skills/amp/references/github-and-merge.md
+graphify/skills/amp/references/hooks.md
+graphify/skills/amp/references/query.md
+graphify/skills/amp/references/transcribe.md
+graphify/skills/amp/references/update.md
+graphify/skills/claude/references/add-watch.md
+graphify/skills/claude/references/exports.md
+graphify/skills/claude/references/extraction-spec.md
+graphify/skills/claude/references/github-and-merge.md
+graphify/skills/claude/references/hooks.md
+graphify/skills/claude/references/query.md
+graphify/skills/claude/references/transcribe.md
+graphify/skills/claude/references/update.md
+graphify/skills/claw/references/add-watch.md
+graphify/skills/claw/references/exports.md
+graphify/skills/claw/references/extraction-spec.md
+graphify/skills/claw/references/github-and-merge.md
+graphify/skills/claw/references/hooks.md
+graphify/skills/claw/references/query.md
+graphify/skills/claw/references/transcribe.md
+graphify/skills/claw/references/update.md
+graphify/skills/codex/references/add-watch.md
+graphify/skills/codex/references/exports.md
+graphify/skills/codex/references/extraction-spec.md
+graphify/skills/codex/references/github-and-merge.md
+graphify/skills/codex/references/hooks.md
+graphify/skills/codex/references/query.md
+graphify/skills/codex/references/transcribe.md
+graphify/skills/codex/references/update.md
+graphify/skills/copilot/references/add-watch.md
+graphify/skills/copilot/references/exports.md
+graphify/skills/copilot/references/extraction-spec.md
+graphify/skills/copilot/references/github-and-merge.md
+graphify/skills/copilot/references/hooks.md
+graphify/skills/copilot/references/query.md
+graphify/skills/copilot/references/transcribe.md
+graphify/skills/copilot/references/update.md
+graphify/skills/droid/references/add-watch.md
+graphify/skills/droid/references/exports.md
+graphify/skills/droid/references/extraction-spec.md
+graphify/skills/droid/references/github-and-merge.md
+graphify/skills/droid/references/hooks.md
+graphify/skills/droid/references/query.md
+graphify/skills/droid/references/transcribe.md
+graphify/skills/droid/references/update.md
+graphify/skills/kilo/references/add-watch.md
+graphify/skills/kilo/references/exports.md
+graphify/skills/kilo/references/extraction-spec.md
+graphify/skills/kilo/references/github-and-merge.md
+graphify/skills/kilo/references/hooks.md
+graphify/skills/kilo/references/query.md
+graphify/skills/kilo/references/transcribe.md
+graphify/skills/kilo/references/update.md
+graphify/skills/kiro/references/add-watch.md
+graphify/skills/kiro/references/exports.md
+graphify/skills/kiro/references/extraction-spec.md
+graphify/skills/kiro/references/github-and-merge.md
+graphify/skills/kiro/references/hooks.md
+graphify/skills/kiro/references/query.md
+graphify/skills/kiro/references/transcribe.md
+graphify/skills/kiro/references/update.md
+graphify/skills/opencode/references/add-watch.md
+graphify/skills/opencode/references/exports.md
+graphify/skills/opencode/references/extraction-spec.md
+graphify/skills/opencode/references/github-and-merge.md
+graphify/skills/opencode/references/hooks.md
+graphify/skills/opencode/references/query.md
+graphify/skills/opencode/references/transcribe.md
+graphify/skills/opencode/references/update.md
+graphify/skills/pi/references/add-watch.md
+graphify/skills/pi/references/exports.md
+graphify/skills/pi/references/extraction-spec.md
+graphify/skills/pi/references/github-and-merge.md
+graphify/skills/pi/references/hooks.md
+graphify/skills/pi/references/query.md
+graphify/skills/pi/references/transcribe.md
+graphify/skills/pi/references/update.md
+graphify/skills/trae/references/add-watch.md
+graphify/skills/trae/references/exports.md
+graphify/skills/trae/references/extraction-spec.md
+graphify/skills/trae/references/github-and-merge.md
+graphify/skills/trae/references/hooks.md
+graphify/skills/trae/references/query.md
+graphify/skills/trae/references/transcribe.md
+graphify/skills/trae/references/update.md
+graphify/skills/vscode/references/add-watch.md
+graphify/skills/vscode/references/exports.md
+graphify/skills/vscode/references/extraction-spec.md
+graphify/skills/vscode/references/github-and-merge.md
+graphify/skills/vscode/references/hooks.md
+graphify/skills/vscode/references/query.md
+graphify/skills/vscode/references/transcribe.md
+graphify/skills/vscode/references/update.md
+graphify/skills/windows/references/add-watch.md
+graphify/skills/windows/references/exports.md
+graphify/skills/windows/references/extraction-spec.md
+graphify/skills/windows/references/github-and-merge.md
+graphify/skills/windows/references/hooks.md
+graphify/skills/windows/references/query.md
+graphify/skills/windows/references/transcribe.md
+graphify/skills/windows/references/update.md
+graphify/swift_dispatch.py
+graphify/symbol_resolution.py
+graphify/transcribe.py
+graphify/tree_html.py
+graphify/validate.py
+graphify/watch.py
+graphify/wiki.py
+hooks/hooks.json
+pyproject.toml
+scripts/gen_demo_path.py
+scripts/sync_plugin_manifests.py
+scripts/theme_gate.py
+skills/graphify/SKILL.md
+skills/graphify/references/add-watch.md
+skills/graphify/references/exports.md
+skills/graphify/references/extraction-spec.md
+skills/graphify/references/github-and-merge.md
+skills/graphify/references/hooks.md
+skills/graphify/references/query.md
+skills/graphify/references/transcribe.md
+skills/graphify/references/update.md
+tests/bench_extract.py
+tests/bench_query_scoring.py
+tests/conftest.py
+tests/csharp_extension_harness.py
+tests/fixtures/graphify-out/cache/4722d67ec49f51710650249b1f865b6a748d91fb6805f3d385a99143eb950fe7.json
+tests/fixtures/graphify-out/cache/6a640d202b5f9a6d68f7b5eb2c05e708d85ba9ee43ad0ff271badfc966a1c06c.json
+tests/fixtures/graphify-out/cache/a3c5220ed581781e1dc2f4e9a82eeee366881554ec9fce57823e124f7aecd348.json
+tests/fixtures/graphify-out/cache/f5916299213779311e7162e90a1613bca095b5372f5d269c5941b5237af2d020.json
+tests/fixtures/graphify-out/cache/f82cddb8aad2615e0381e57b80857edfd3345213967c815de87e09be80f9f12a.json
+tests/fixtures/sample.cs
+tests/fixtures/sample.psd1
+tests/fixtures/sample.xaml
+tests/fixtures/sample.xaml.cs
+tests/pi.test.ts
+tests/test_4874_jvm_resolution.py
+tests/test_4909_reference_binding_scale.py
+tests/test_4978_reconcile_cost.py
+tests/test_4992_ts_import_types.py
+tests/test_5072_splittable_under_cap_retry.py
+tests/test_affected_cli.py
+tests/test_affected_defines.py
+tests/test_affected_member_seed.py
+tests/test_affected_overrides.py
+tests/test_affected_path_file_node.py
+tests/test_affected_seed_reference_forms.py
+tests/test_affected_undirected_incident.py
+tests/test_agents_platform.py
+tests/test_alias_folding.py
+tests/test_alias_index_cache.py
+tests/test_analyze.py
+tests/test_anthropic_custom_endpoint.py
+tests/test_antigravity_install.py
+tests/test_apm_fallback_version.py
+tests/test_architecture_doc.py
+tests/test_astro_extraction.py
+tests/test_astro_import_ids.py
+tests/test_atomic_canvas_export.py
+tests/test_atomic_version_stamp.py
+tests/test_atomic_writes.py
+tests/test_backend_env_isolation.py
+tests/test_backend_extras.py
+tests/test_backend_opt_in.py
+tests/test_benchmark.py
+tests/test_benchmark_raw_graph.py
+tests/test_benchmark_real_query.py
+tests/test_binary_media_words.py
+tests/test_blade_extractor.py
+tests/test_build.py
+tests/test_build_edge_ext_cache.py
+tests/test_build_located_semantic_identity.py
+tests/test_build_merge_dedup_scope.py
+tests/test_build_merge_ghost_fold_4955.py
+tests/test_build_merge_hyperedges_and_prune.py
+tests/test_build_merge_shrink_guard.py
+tests/test_build_scalar_fields.py
+tests/test_builtin_global_type_refs.py
+tests/test_c_include_resolution.py
+tests/test_c_struct_callback_calls.py
+tests/test_cache.py
+tests/test_cache_long_paths.py
+tests/test_cache_stale_import_target.py
+tests/test_cache_windows_case_4925.py
+tests/test_callflow_html.py
+tests/test_callflow_html_malformed.py
+tests/test_cargo_introspect.py
+tests/test_cargo_missing_manifest.py
+tests/test_carried_hyperedge_remap.py
+tests/test_case_only_decl_ids_4904.py
+tests/test_case_sensitive_resolution.py
+tests/test_charmap_encoding.py
+tests/test_chunking.py
+tests/test_cjs_module_extension.py
+tests/test_claude_cli_backend.py
+tests/test_claude_md.py
+tests/test_cli_broken_pipe.py
+tests/test_cli_export.py
+tests/test_cli_help.py
+tests/test_cli_without_mcp_extra.py
+tests/test_cloud_cta.py
+tests/test_cluster.py
+tests/test_cluster_ambiguous_scale.py
+tests/test_cluster_exclude_hubs.py
+tests/test_cluster_malformed_weights.py
+tests/test_cobol_extractor.py
+tests/test_code_only_scope_4923.py
+tests/test_code_only_update_all_hosts.py
+tests/test_codebuddy.py
+tests/test_community_hub_labels.py
+tests/test_community_labels_skill.py
+tests/test_compact_graph_json.py
+tests/test_confidence.py
+tests/test_confidence_score_output.py
+tests/test_corrupt_graph_json.py
+tests/test_cpp_alias_member_resolution.py
+tests/test_cpp_anonymous_namespace_receivers.py
+tests/test_cpp_conditional_initializers.py
+tests/test_cpp_forward_declarations.py
+tests/test_cpp_forward_receiver_completion.py
+tests/test_cpp_incremental_type_resolution.py
+tests/test_cpp_inherited_member_resolution.py
+tests/test_cpp_local_callable_shadowing.py
+tests/test_cpp_member_call_by_receiver_type.py
+tests/test_cpp_member_declaration_identity.py
+tests/test_cpp_method_declarations.py
+tests/test_cpp_nested_and_cli.py
+tests/test_cpp_objc_cross_file_calls.py
+tests/test_cpp_preprocess.py
+tests/test_cpp_receiver_chains.py
+tests/test_cpp_receiver_parameters.py
+tests/test_cpp_split_header_owner.py
+tests/test_cpp_std_stubs.py
+tests/test_cpp_template_members.py
+tests/test_cpp_template_type_params.py
+tests/test_cpp_type_alias.py
+tests/test_cpp_underscore_ids.py
+tests/test_cross_extension_reexport_self_cycle.py
+tests/test_cross_language_call_resolution.py
+tests/test_cross_repo_external_call_guards.py
+tests/test_cross_repo_member_calls.py
+tests/test_cross_repo_shared_types.py
+tests/test_csharp_call_site_generic_args.py
+tests/test_csharp_contextual_keyword_names.py
+tests/test_csharp_delegate_declarations.py
+tests/test_csharp_directive_encoding.py
+tests/test_csharp_enclosing_nested_types.py
+tests/test_csharp_enum_members.py
+tests/test_csharp_explicit_interface.py
+tests/test_csharp_extension_keyword_types.py
+tests/test_csharp_extension_metadata.py
+tests/test_csharp_field_generic_args.py
+tests/test_csharp_foreach_loop_variable.py
+tests/test_csharp_generic_callsites.py
+tests/test_csharp_interface_dispatch.py
+tests/test_csharp_member_calls.py
+tests/test_csharp_member_chain_calls.py
+tests/test_csharp_member_nodes.py
+tests/test_csharp_method_owner_labels.py
+tests/test_csharp_object_creation.py
+tests/test_csharp_overloads.py
+tests/test_csharp_partial_classes.py
+tests/test_csharp_qualified_receiver_calls.py
+tests/test_csharp_receiver_type_names.py
+tests/test_csharp_static_property_receiver.py
+tests/test_csharp_tuple_type_refs.py
+tests/test_csharp_type_resolution.py
+tests/test_csharp_underscore_collisions.py
+tests/test_csharp_var_call_return_type.py
+tests/test_csharp_verbatim_interpolation.py
+tests/test_css_extractor.py
+tests/test_cycles_cli.py
+tests/test_cypher_parallel_provenance.py
+tests/test_dart.py
+tests/test_dart_generic_type_params.py
+tests/test_dart_typedef.py
+tests/test_dart_underscore_ids.py
+tests/test_decl_def_merge_edge_scope.py
+tests/test_dedup.py
+tests/test_dedup_malformed_entries.py
+tests/test_dedup_prefix_derived_words.py
+tests/test_dedup_remaps_hyperedges.py
+tests/test_dedup_shrink_refuses_force_write.py
+tests/test_dedup_survivor_richness.py
+tests/test_definition_file_portability.py
+tests/test_delphi_form_resolution.py
+tests/test_detect.py
+tests/test_detect_fastpath.py
+tests/test_detect_jinja.py
+tests/test_devin.py
+tests/test_doc_twin_structure.py
+tests/test_docx_to_markdown.py
+tests/test_dotnet.py
+tests/test_dts_extensionless_import.py
+tests/test_duplicate_annotation_edges.py
+tests/test_edge_also_seen.py
+tests/test_edge_tier_tie_break.py
+tests/test_effective_suffix_memo.py
+tests/test_ejs_extractor.py
+tests/test_elixir_defdelegate.py
+tests/test_elixir_import_resolution.py
+tests/test_elixir_keyword_def_calls.py
+tests/test_elixir_qualified_calls.py
+tests/test_elixir_underscore_ids.py
+tests/test_elixir_unqualified_call_scope.py
+tests/test_erlang_extractor.py
+tests/test_evidence_binding.py
+tests/test_explain_cli.py
+tests/test_explain_same_file_tie.py
+tests/test_export.py
+tests/test_export_control_characters.py
+tests/test_export_direction.py
+tests/test_export_idempotent_writes.py
+tests/test_export_json_non_finite.py
+tests/test_export_path_length.py
+tests/test_export_svg_malformed.py
+tests/test_ext_tagged_id_clash.py
+tests/test_external_stub_endpoints.py
+tests/test_extract.py
+tests/test_extract_cache_location.py
+tests/test_extract_cli.py
+tests/test_extract_code_only_cli.py
+tests/test_extract_cost_ledger.py
+tests/test_extract_incremental_dynamic_import_stubs.py
+tests/test_extract_js_resolution_inputs.py
+tests/test_extract_memory_release.py
+tests/test_extract_path_memo.py
+tests/test_extract_php_closures.py
+tests/test_extract_reports_skipped_media.py
+tests/test_extract_symlink_identity.py
+tests/test_extraction_spec_ids.py
+tests/test_extractor_scan_root_context.py
+tests/test_extractors_registry.py
+tests/test_failed_ast_replacement.py
+tests/test_falkordb_integration.py
+tests/test_file_id_collision_4854.py
+tests/test_file_label_disambiguation.py
+tests/test_file_mention_index.py
+tests/test_file_node_id_spec.py
+tests/test_file_slice.py
+tests/test_file_truncation_warning.py
+tests/test_forwarding_review_findings.py
+tests/test_frontmatter_and_ssrf_hardening.py
+tests/test_gemini_hook.py
+tests/test_git_head_stdin.py
+tests/test_global_add_tag_inference.py
+tests/test_global_graph.py
+tests/test_global_manifest_shape.py
+tests/test_go_builtin_call_targets.py
+tests/test_go_field_owner_package.py
+tests/test_go_generic_receiver_methods.py
+tests/test_go_generic_type_params.py
+tests/test_go_import_repoint.py
+tests/test_go_import_shadowing.py
+tests/test_go_interface_dispatch.py
+tests/test_go_interface_methods.py
+tests/test_go_method_value_indirect_calls.py
+tests/test_go_package_type_fold.py
+tests/test_go_package_var_calls.py
+tests/test_go_package_var_type_refs.py
+tests/test_go_qualified_resolution.py
+tests/test_go_receiver_member_calls.py
+tests/test_go_same_file_receiver_calls.py
+tests/test_go_same_name_receiver_across_packages.py
+tests/test_go_sibling_receiver_with_outside_reference.py
+tests/test_go_type_alias.py
+tests/test_god_nodes_cli.py
+tests/test_god_nodes_exclude_hubs.py
+tests/test_google_workspace.py
+tests/test_grammar_cache_key.py
+tests/test_graph_context_cache_reload.py
+tests/test_graph_invariance.py
+tests/test_graphdb_null_attrs.py
+tests/test_graphdb_push_indexes.py
+tests/test_header_import_collision.py
+tests/test_hollow_chunks_arm_shrink_guard.py
+tests/test_home_sandbox.py
+tests/test_hook_bash_read.py
+tests/test_hook_chain_survives_skip.py
+tests/test_hook_compact.py
+tests/test_hook_content_freshness.py
+tests/test_hook_corpus_changes.py
+tests/test_hook_guard.py
+tests/test_hook_guard_token_match.py
+tests/test_hook_nudge_wording.py
+tests/test_hook_out_of_project_paths.py
+tests/test_hook_strict.py
+tests/test_hook_strict_grep.py
+tests/test_hooks.py
+tests/test_hooks_rewrite.py
+tests/test_html_large.py
+tests/test_html_script_breakout.py
+tests/test_html_theme.py
+tests/test_hyperedge_member_shapes.py
+tests/test_hyperedge_roundtrip.py
+tests/test_hypergraph.py
+tests/test_id_normalization_contract.py
+tests/test_ignore_file_encoding.py
+tests/test_image_vision.py
+tests/test_import_cycles_shortest_first.py
+tests/test_import_extension_resolution.py
+tests/test_import_self_loops.py
+tests/test_imported_export_forwarding.py
+tests/test_incomplete_build_guard.py
+tests/test_incremental.py
+tests/test_incremental_added_import_target.py
+tests/test_incremental_added_module_cache.py
+tests/test_incremental_id_collision.py
+tests/test_incremental_import_salted_target.py
+tests/test_incremental_mtime_collision.py
+tests/test_incremental_unscanned_placeholders.py
+tests/test_indirect_call_arrow_single_param_shadow.py
+tests/test_indirect_call_block_scoped_shadow.py
+tests/test_indirect_call_catch_binding_shadow.py
+tests/test_indirect_call_external_import_shadow.py
+tests/test_indirect_call_file_scope_callback_shadow.py
+tests/test_indirect_call_for_of_binding_shadow.py
+tests/test_indirect_call_function_expression_shadow.py
+tests/test_indirect_call_nested_closure_shadow.py
+tests/test_indirect_dispatch.py
+tests/test_indirect_dispatch_assign_return.py
+tests/test_indirect_dispatch_getattr.py
+tests/test_indirect_dispatch_module_attr.py
+tests/test_inferred_confidence_rubric.py
+tests/test_ingest.py
+tests/test_ingest_capture_race.py
+tests/test_ingest_url_type.py
+tests/test_inherited_field_receivers.py
+tests/test_injection_sentinel_coverage.py
+tests/test_install.py
+tests/test_install_hook_identity.py
+tests/test_install_line_endings.py
+tests/test_install_references.py
+tests/test_install_roundtrip.py
+tests/test_install_strings.py
+tests/test_install_upgrade.py
+tests/test_install_version_stamp.py
+tests/test_install_version_warning.py
+tests/test_issue_3405_python_resolution.py
+tests/test_issue_3472_source_file_collision.py
+tests/test_java_anonymous_class.py
+tests/test_java_enum_members.py
+tests/test_java_interface_dispatch.py
+tests/test_java_lombok_getter.py
+tests/test_java_member_calls.py
+tests/test_java_nested_type_identity.py
+tests/test_java_overloads.py
+tests/test_java_type_resolution.py
+tests/test_java_underscore_ids.py
+tests/test_js_callback_calls.py
+tests/test_js_cjs_barrel_require_call.py
+tests/test_js_destructured_export.py
+tests/test_js_dynamic_import_affected.py
+tests/test_js_dynamic_imports.py
+tests/test_js_exported_fn_call_resolution.py
+tests/test_js_exported_scalar_bindings.py
+tests/test_js_extends_require_4688.py
+tests/test_js_import_resolution.py
+tests/test_js_incremental_barrel_retarget.py
+tests/test_js_incremental_reexports.py
+tests/test_js_incremental_shadowing_module.py
+tests/test_js_member_call_bare_name_fallback.py
+tests/test_js_member_collisions.py
+tests/test_js_module_level_anonymous_calls.py
+tests/test_js_namespace_import_call_edges.py
+tests/test_js_nested_function_scope.py
+tests/test_js_require_binding_shadow.py
+tests/test_js_require_external_package_call.py
+tests/test_js_this_member_expressions.py
+tests/test_js_walk_order.py
+tests/test_jsconfig_baseurl.py
+tests/test_json_schema_config.py
+tests/test_jsx_component_usage_calls.py
+tests/test_kilo_config_merge.py
+tests/test_kotlin_generic_type_params.py
+tests/test_kotlin_grammar.py
+tests/test_kotlin_interface_dispatch.py
+tests/test_kotlin_java_call_edges_4935.py
+tests/test_kotlin_object_literal.py
+tests/test_kotlin_typealias_declarations.py
+tests/test_kotlin_underscore_ids.py
+tests/test_label_retry.py
+tests/test_labeling.py
+tests/test_language_override_imports.py
+tests/test_language_override_lifecycle.py
+tests/test_language_overrides.py
+tests/test_language_resolvers.py
+tests/test_languages.py
+tests/test_learning_overlay_input.py
+tests/test_linked_worktree_reconcile.py
+tests/test_liquid_extractor.py
+tests/test_llm_ambiguous_fragments.py
+tests/test_llm_backends.py
+tests/test_llm_null_token_counts.py
+tests/test_llm_parser.py
+tests/test_llm_parser_reasoning.py
+tests/test_load_graph_release_rows.py
+tests/test_long_path_hashing.py
+tests/test_lookup_exit_codes.py
+tests/test_loose_sibling_import_resolution.py
+tests/test_lost_saved_semantic_nodes.py
+tests/test_louvain_exact.py
+tests/test_lua_import.py
+tests/test_lua_method_calls.py
+tests/test_lua_underscore_ids.py
+tests/test_manifest_ingest.py
+tests/test_manifest_tomli_required.py
+tests/test_markdown_ast_frontmatter_cache.py
+tests/test_markdown_code_spans.py
+tests/test_markdown_sections.py
+tests/test_mcp_graph_view_cache.py
+tests/test_mcp_ingest.py
+tests/test_merge_chunks_validation.py
+tests/test_merge_graphs_cli.py
+tests/test_merge_sweeps_reextract_orphans.py
+tests/test_minhash.py
+tests/test_minimax_install.py
+tests/test_module_level_underscore_decl_ids.py
+tests/test_msbuild_dir_evidence.py
+tests/test_multigraph_compat.py
+tests/test_multigraph_diagnostics.py
+tests/test_multilang.py
+tests/test_nested_type_owners.py
+tests/test_no_cluster_run_only_keys.py
+tests/test_no_cluster_undeclared_endpoints.py
+tests/test_no_dedup_flag.py
+tests/test_node_id_canonical.py
+tests/test_non_regular_files.py
+tests/test_non_string_node_ids.py
+tests/test_objc_callable_markers.py
+tests/test_objc_category_interfaces.py
+tests/test_objc_category_portable_ids.py
+tests/test_objc_enum_declarations.py
+tests/test_objc_field_table_remap.py
+tests/test_objc_member_calls.py
+tests/test_objc_method_collisions.py
+tests/test_objc_property_ivar_receivers.py
+tests/test_obsidian_dangling_member.py
+tests/test_obsidian_directed_summaries.py
+tests/test_obsidian_filename_cap.py
+tests/test_obsidian_unicode_tags.py
+tests/test_obsidian_vault_migration.py
+tests/test_ocaml.py
+tests/test_office_incremental.py
+tests/test_office_limits.py
+tests/test_ollama.py
+tests/test_ollama_ctx_sizing.py
+tests/test_ollama_live.py
+tests/test_ollama_native_chat.py
+tests/test_ollama_retry_cap.py
+tests/test_openai_custom_endpoint.py
+tests/test_opencode_plugin_refresh.py
+tests/test_out_dir_evidence.py
+tests/test_oversized_document_slicing.py
+tests/test_owned_type_sources.py
+tests/test_package_json_subpath_imports.py
+tests/test_parked_call_site_file.py
+tests/test_partial_cache.py
+tests/test_partial_extraction_warning.py
+tests/test_pascal.py
+tests/test_pascal_base_class_resolution.py
+tests/test_pascal_call_scoping.py
+tests/test_pascal_parse_recovery.py
+tests/test_pascal_record_methods.py
+tests/test_pascal_resolution.py
+tests/test_pascal_singleton_resolution.py
+tests/test_path_cli.py
+tests/test_path_confidence.py
+tests/test_path_type_member.py
+tests/test_paths.py
+tests/test_pdf_extra_warning.py
+tests/test_pdf_slicing.py
+tests/test_pdf_token_estimate.py
+tests/test_pg_introspect.py
+tests/test_phantom_cross_package_call.py
+tests/test_phantom_external_import.py
+tests/test_php_class_const_initializer_refs.py
+tests/test_php_language_construct_calls.py
+tests/test_php_member_call_gaps.py
+tests/test_php_member_collisions.py
+tests/test_php_object_creation.py
+tests/test_php_receiver_member_calls.py
+tests/test_php_static_call_resolution.py
+tests/test_php_type_resolution.py
+tests/test_php_unparsed_casts.py
+tests/test_pi_guard_install.py
+tests/test_pi_install.py
+tests/test_pin_hash_seed.py
+tests/test_pipeline.py
+tests/test_plain_import_member_calls.py
+tests/test_plugin_manifests.py
+tests/test_pnpm_workspace_globs.py
+tests/test_pr10_csharp_overrides.py
+tests/test_pr10_resolution_overrides.py
+tests/test_pr10_watch_overrides.py
+tests/test_prompt_id_rule_matches_ids.py
+tests/test_provider_registry.py
+tests/test_prs.py
+tests/test_prs_malformed_graph.py
+tests/test_prune_source_aliases.py
+tests/test_prune_sweeps_orphans.py
+tests/test_python_aliased_call_in_method.py
+tests/test_python_bare_call_not_enclosing_method.py
+tests/test_python_builtin_call_shadowing_4989.py
+tests/test_python_decorators.py
+tests/test_python_external_import_calls.py
+tests/test_python_facts_parallel.py
+tests/test_python_forward_ref_file_id.py
+tests/test_python_import_never_resolves_to_itself.py
+tests/test_python_import_resolution.py
+tests/test_python_import_scope_leak_5421.py
+tests/test_python_imported_call_caller_collision.py
+tests/test_python_inherited_method_calls.py
+tests/test_python_injected_factory_calls.py
+tests/test_python_lambda_call_shadowing.py
+tests/test_python_local_import_call_shadowing_5421.py
+tests/test_python_local_import_memo.py
+tests/test_python_member_call_language_gate.py
+tests/test_python_member_collisions.py
+tests/test_python_module_call_exact_name.py
+tests/test_python_module_instance_calls.py
+tests/test_python_nested_class_identity.py
+tests/test_python_param_call_shadowing.py
+tests/test_python_parse_handoff.py
+tests/test_python_parse_release.py
+tests/test_python_pep695_type_params.py
+tests/test_python_property_reads.py
+tests/test_python_pytest_fixture_receivers.py
+tests/test_python_reexport_type_binding.py
+tests/test_python_self_type_ref.py
+tests/test_python_subscript_type_refs.py
+tests/test_python_type_alias.py
+tests/test_python_typed_receiver_calls.py
+tests/test_python_underscore_resolution.py
+tests/test_qualified_annotation_stub_bind.py
+tests/test_qualified_type_competition.py
+tests/test_query_cli.py
+tests/test_query_deterministic_order.py
+tests/test_query_fallback_edges.py
+tests/test_query_induced_edges.py
+tests/test_query_mcp_direction.py
+tests/test_query_names_its_graph.py
+tests/test_query_seed_order.py
+tests/test_query_seeds.py
+tests/test_query_source_first.py
+tests/test_querylog.py
+tests/test_r_extractor.py
+tests/test_rationale.py
+tests/test_read_hook.py
+tests/test_read_path_imports.py
+tests/test_reflect.py
+tests/test_relation_collapse_precedence.py
+tests/test_replace_or_append_section.py
+tests/test_report.py
+tests/test_report_gap_thresholds.py
+tests/test_report_single_pass_perf.py
+tests/test_resolution_collision_index.py
+tests/test_resolution_one_parse_per_file.py
+tests/test_resolve_memo_shared.py
+tests/test_resolve_memoization.py
+tests/test_ruby_bare_self_send_calls.py
+tests/test_ruby_resolution.py
+tests/test_ruby_underscore_ids.py
+tests/test_rust_anonymous_const.py
+tests/test_rust_builtin_type_hubs.py
+tests/test_rust_case_collisions.py
+tests/test_rust_crate_use_scope.py
+tests/test_rust_impl_method_collisions.py
+tests/test_rust_in_file_call_binding.py
+tests/test_rust_macro_argument_calls.py
+tests/test_rust_macro_rules.py
+tests/test_rust_prelude_trait_edges.py
+tests/test_rust_scoped_call_resolution.py
+tests/test_rust_self_member_calls.py
+tests/test_rust_type_alias_union.py
+tests/test_rust_type_parameter_references.py
+tests/test_rust_use_module_path_scaling.py
+tests/test_rust_use_self_module.py
+tests/test_rust_use_trees.py
+tests/test_scala_abstract_methods.py
+tests/test_scala_context_bounds.py
+tests/test_scala_extension_methods.py
+tests/test_scala_generic_type_params.py
+tests/test_scala_given_instances.py
+tests/test_scala_self_type.py
+tests/test_scala_top_level_binding.py
+tests/test_scala_type_definition.py
+tests/test_scala_underscore_ids.py
+tests/test_scan_root_contextvar.py
+tests/test_scip_ingest.py
+tests/test_search_hook.py
+tests/test_search_hook_scope.py
+tests/test_section_subgraph_index.py
+tests/test_security.py
+tests/test_semantic_cache_basename_recovery.py
+tests/test_semantic_cache_out_root.py
+tests/test_semantic_cleanup.py
+tests/test_semantic_cleanup_malformed.py
+tests/test_semantic_fragment_sanitize.py
+tests/test_semantic_id_remap_root.py
+tests/test_semantic_origin_stamp.py
+tests/test_semantic_similarity.py
+tests/test_semantic_unattributed_edges.py
+tests/test_serve.py
+tests/test_serve_affected_seeds.py
+tests/test_serve_http.py
+tests/test_serve_reload_off_loop.py
+tests/test_settings_merge.py
+tests/test_shopify_theme_json_extractor.py
+tests/test_shrink_guard_dedup_merge_4940.py
+tests/test_shrink_guard_replaced_sources.py
+tests/test_skill_auto_refresh.py
+tests/test_skill_code_only_incremental_update.py
+tests/test_skill_codex_semantic_merge.py
+tests/test_skill_no_backtick_substitution.py
+tests/test_skill_part_a_explicit_root.py
+tests/test_skill_persisted_scan_options.py
+tests/test_skill_semantic_all_cached.py
+tests/test_skill_version_warning.py
+tests/test_skill_when_to_build.py
+tests/test_skillgen.py
+tests/test_skillgen_input_path_injection.py
+tests/test_slice_checkpoint_completeness.py
+tests/test_solidity_extractor.py
+tests/test_solidity_inherited_calls.py
+tests/test_source_file_encoding.py
+tests/test_source_key_memoization.py
+tests/test_sourceless_call_targets.py
+tests/test_sql_comma_joins_and_dblink.py
+tests/test_sql_cross_file_tables.py
+tests/test_sql_go_batches.py
+tests/test_sql_non_ascii_table_names.py
+tests/test_sql_oracle_editionable.py
+tests/test_sql_oracle_packages.py
+tests/test_sql_plpgsql_body_reads.py
+tests/test_sql_tsql_procedures.py
+tests/test_src_layout_import_resolution.py
+tests/test_stale_prune.py
+tests/test_stat_index_husk.py
+tests/test_stat_index_multi_root.py
+tests/test_stat_index_portability.py
+tests/test_suggest_questions_ambiguous.py
+tests/test_svelte_extraction.py
+tests/test_swift_builtin_noise.py
+tests/test_swift_computed_properties.py
+tests/test_swift_cross_file_calls.py
+tests/test_swift_generic_type_params.py
+tests/test_swift_import_resolution.py
+tests/test_swift_macro_declarations.py
+tests/test_swift_protocol_dispatch.py
+tests/test_swift_protocol_requirements.py
+tests/test_swift_self_type_ref.py
+tests/test_swift_switch_modifier_idents.py
+tests/test_swift_underscore_ids.py
+tests/test_symbol_resolution.py
+tests/test_symlinked_root_source_file.py
+tests/test_terraform.py
+tests/test_terraform_modules.py
+tests/test_theme_gate.py
+tests/test_trailing_newline_not_a_syntax_error.py
+tests/test_transcribe.py
+tests/test_tree_html.py
+tests/test_tree_html_malformed.py
+tests/test_truncation_full_answer.py
+tests/test_ts_abstract_methods.py
+tests/test_ts_decorator_chains.py
+tests/test_ts_decorators.py
+tests/test_ts_export_type_star.py
+tests/test_ts_factory_call_ownership.py
+tests/test_ts_generators.py
+tests/test_ts_generic_type_params.py
+tests/test_ts_import_require.py
+tests/test_ts_import_type_arguments.py
+tests/test_ts_indexed_access_properties.py
+tests/test_ts_inheritance.py
+tests/test_ts_local_alias_calls.py
+tests/test_ts_namespace.py
+tests/test_ts_new_expression_calls.py
+tests/test_ts_object_alias_methods.py
+tests/test_ts_parse_warning.py
+tests/test_ts_receiver_member_calls.py
+tests/test_ts_this_field_memo.py
+tests/test_ts_typed_property_receivers.py
+tests/test_ts_typed_template_and_annotation.py
+tests/test_tsconfig_declaration_targets.py
+tests/test_type_only_import_cycles.py
+tests/test_typescript_enum_members.py
+tests/test_typescript_module_extensions.py
+tests/test_unc_probe_guard.py
+tests/test_undirected_two_file_import_cycle.py
+tests/test_uninstall_global_registration.py
+tests/test_uninstall_purge_safety.py
+tests/test_uninstall_scope.py
+tests/test_uninstall_symlink.py
+tests/test_unmapped_at_alias_resolution.py
+tests/test_unverified_semantic_shrink.py
+tests/test_update_incremental.py
+tests/test_update_js_resolution_inputs.py
+tests/test_update_lock_contention.py
+tests/test_update_manifest_preservation.py
+tests/test_update_missing_graph.py
+tests/test_update_no_change_gate.py
+tests/test_update_partial_manifest.py
+tests/test_validate.py
+tests/test_variadic_param_refs.py
+tests/test_vbnet_extractor.py
+tests/test_vue_extraction.py
+tests/test_walk_python_tree_iterative.py
+tests/test_watch.py
+tests/test_watch_directory_removal.py
+tests/test_watch_identity_cache.py
+tests/test_watch_inotify_overflow.py
+tests/test_watch_manifest_location.py
+tests/test_watch_pruned.py
+tests/test_wheel_packaging.py
+tests/test_wiki.py
+tests/test_wiki_case_only_relabel.py
+tests/test_wiki_link_filename_parity.py
+tests/test_wiki_truncation_indicator.py
+tests/test_word_count_cache.py
+tests/test_workers_by_work_size.py
+tests/test_write_json_atomic_streaming.py
+tests/test_xaml_incremental_codebehind_id.py
+tests/test_yaml_extraction.py
+tests/test_zero_node_no_cache.py
+tools/skillgen/expected/graphify__always_on__agents-md.md
+tools/skillgen/expected/graphify__always_on__antigravity-rules.md
+tools/skillgen/expected/graphify__always_on__claude-md.md
+tools/skillgen/expected/graphify__always_on__gemini-md.md
+tools/skillgen/expected/graphify__always_on__kiro-steering.md
+tools/skillgen/expected/graphify__always_on__vscode-instructions.md
+tools/skillgen/expected/graphify__skill-agents.md
+tools/skillgen/expected/graphify__skill-aider.md
+tools/skillgen/expected/graphify__skill-amp.md
+tools/skillgen/expected/graphify__skill-claw.md
+tools/skillgen/expected/graphify__skill-codex.md
+tools/skillgen/expected/graphify__skill-copilot.md
+tools/skillgen/expected/graphify__skill-devin.md
+tools/skillgen/expected/graphify__skill-droid.md
+tools/skillgen/expected/graphify__skill-kilo.md
+tools/skillgen/expected/graphify__skill-kiro.md
+tools/skillgen/expected/graphify__skill-opencode.md
+tools/skillgen/expected/graphify__skill-pi.md
+tools/skillgen/expected/graphify__skill-trae.md
+tools/skillgen/expected/graphify__skill-vscode.md
+tools/skillgen/expected/graphify__skill-windows.md
+tools/skillgen/expected/graphify__skill.md
+tools/skillgen/expected/graphify__skills__agents__references__add-watch.md
+tools/skillgen/expected/graphify__skills__agents__references__exports.md
+tools/skillgen/expected/graphify__skills__agents__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__agents__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__agents__references__hooks.md
+tools/skillgen/expected/graphify__skills__agents__references__query.md
+tools/skillgen/expected/graphify__skills__agents__references__transcribe.md
+tools/skillgen/expected/graphify__skills__agents__references__update.md
+tools/skillgen/expected/graphify__skills__amp__references__add-watch.md
+tools/skillgen/expected/graphify__skills__amp__references__exports.md
+tools/skillgen/expected/graphify__skills__amp__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__amp__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__amp__references__hooks.md
+tools/skillgen/expected/graphify__skills__amp__references__query.md
+tools/skillgen/expected/graphify__skills__amp__references__transcribe.md
+tools/skillgen/expected/graphify__skills__amp__references__update.md
+tools/skillgen/expected/graphify__skills__claude__references__add-watch.md
+tools/skillgen/expected/graphify__skills__claude__references__exports.md
+tools/skillgen/expected/graphify__skills__claude__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__claude__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__claude__references__hooks.md
+tools/skillgen/expected/graphify__skills__claude__references__query.md
+tools/skillgen/expected/graphify__skills__claude__references__transcribe.md
+tools/skillgen/expected/graphify__skills__claude__references__update.md
+tools/skillgen/expected/graphify__skills__claw__references__add-watch.md
+tools/skillgen/expected/graphify__skills__claw__references__exports.md
+tools/skillgen/expected/graphify__skills__claw__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__claw__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__claw__references__hooks.md
+tools/skillgen/expected/graphify__skills__claw__references__query.md
+tools/skillgen/expected/graphify__skills__claw__references__transcribe.md
+tools/skillgen/expected/graphify__skills__claw__references__update.md
+tools/skillgen/expected/graphify__skills__codex__references__add-watch.md
+tools/skillgen/expected/graphify__skills__codex__references__exports.md
+tools/skillgen/expected/graphify__skills__codex__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__codex__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__codex__references__hooks.md
+tools/skillgen/expected/graphify__skills__codex__references__query.md
+tools/skillgen/expected/graphify__skills__codex__references__transcribe.md
+tools/skillgen/expected/graphify__skills__codex__references__update.md
+tools/skillgen/expected/graphify__skills__copilot__references__add-watch.md
+tools/skillgen/expected/graphify__skills__copilot__references__exports.md
+tools/skillgen/expected/graphify__skills__copilot__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__copilot__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__copilot__references__hooks.md
+tools/skillgen/expected/graphify__skills__copilot__references__query.md
+tools/skillgen/expected/graphify__skills__copilot__references__transcribe.md
+tools/skillgen/expected/graphify__skills__copilot__references__update.md
+tools/skillgen/expected/graphify__skills__droid__references__add-watch.md
+tools/skillgen/expected/graphify__skills__droid__references__exports.md
+tools/skillgen/expected/graphify__skills__droid__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__droid__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__droid__references__hooks.md
+tools/skillgen/expected/graphify__skills__droid__references__query.md
+tools/skillgen/expected/graphify__skills__droid__references__transcribe.md
+tools/skillgen/expected/graphify__skills__droid__references__update.md
+tools/skillgen/expected/graphify__skills__kilo__references__add-watch.md
+tools/skillgen/expected/graphify__skills__kilo__references__exports.md
+tools/skillgen/expected/graphify__skills__kilo__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__kilo__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__kilo__references__hooks.md
+tools/skillgen/expected/graphify__skills__kilo__references__query.md
+tools/skillgen/expected/graphify__skills__kilo__references__transcribe.md
+tools/skillgen/expected/graphify__skills__kilo__references__update.md
+tools/skillgen/expected/graphify__skills__kiro__references__add-watch.md
+tools/skillgen/expected/graphify__skills__kiro__references__exports.md
+tools/skillgen/expected/graphify__skills__kiro__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__kiro__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__kiro__references__hooks.md
+tools/skillgen/expected/graphify__skills__kiro__references__query.md
+tools/skillgen/expected/graphify__skills__kiro__references__transcribe.md
+tools/skillgen/expected/graphify__skills__kiro__references__update.md
+tools/skillgen/expected/graphify__skills__opencode__references__add-watch.md
+tools/skillgen/expected/graphify__skills__opencode__references__exports.md
+tools/skillgen/expected/graphify__skills__opencode__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__opencode__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__opencode__references__hooks.md
+tools/skillgen/expected/graphify__skills__opencode__references__query.md
+tools/skillgen/expected/graphify__skills__opencode__references__transcribe.md
+tools/skillgen/expected/graphify__skills__opencode__references__update.md
+tools/skillgen/expected/graphify__skills__pi__references__add-watch.md
+tools/skillgen/expected/graphify__skills__pi__references__exports.md
+tools/skillgen/expected/graphify__skills__pi__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__pi__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__pi__references__hooks.md
+tools/skillgen/expected/graphify__skills__pi__references__query.md
+tools/skillgen/expected/graphify__skills__pi__references__transcribe.md
+tools/skillgen/expected/graphify__skills__pi__references__update.md
+tools/skillgen/expected/graphify__skills__trae__references__add-watch.md
+tools/skillgen/expected/graphify__skills__trae__references__exports.md
+tools/skillgen/expected/graphify__skills__trae__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__trae__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__trae__references__hooks.md
+tools/skillgen/expected/graphify__skills__trae__references__query.md
+tools/skillgen/expected/graphify__skills__trae__references__transcribe.md
+tools/skillgen/expected/graphify__skills__trae__references__update.md
+tools/skillgen/expected/graphify__skills__vscode__references__add-watch.md
+tools/skillgen/expected/graphify__skills__vscode__references__exports.md
+tools/skillgen/expected/graphify__skills__vscode__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__vscode__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__vscode__references__hooks.md
+tools/skillgen/expected/graphify__skills__vscode__references__query.md
+tools/skillgen/expected/graphify__skills__vscode__references__transcribe.md
+tools/skillgen/expected/graphify__skills__vscode__references__update.md
+tools/skillgen/expected/graphify__skills__windows__references__add-watch.md
+tools/skillgen/expected/graphify__skills__windows__references__exports.md
+tools/skillgen/expected/graphify__skills__windows__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__windows__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__windows__references__hooks.md
+tools/skillgen/expected/graphify__skills__windows__references__query.md
+tools/skillgen/expected/graphify__skills__windows__references__transcribe.md
+tools/skillgen/expected/graphify__skills__windows__references__update.md
+tools/skillgen/fragments/always-on/agents-md.md
+tools/skillgen/fragments/always-on/antigravity-rules.md
+tools/skillgen/fragments/always-on/claude-md.md
+tools/skillgen/fragments/always-on/gemini-md.md
+tools/skillgen/fragments/always-on/kiro-steering.md
+tools/skillgen/fragments/always-on/vscode-instructions.md
+tools/skillgen/fragments/core/aider.md
+tools/skillgen/fragments/core/core.md
+tools/skillgen/fragments/core/devin.md
+tools/skillgen/fragments/dispatch/agent-tool-disk-powershell.md
+tools/skillgen/fragments/dispatch/agent-tool-disk.md
+tools/skillgen/fragments/dispatch/codex-agenttask.md
+tools/skillgen/fragments/dispatch/manual-paste.md
+tools/skillgen/fragments/dispatch/opencode-mention.md
+tools/skillgen/fragments/dispatch/pi-subagents.md
+tools/skillgen/fragments/dispatch/task-tool-disk-trae.md
+tools/skillgen/fragments/dispatch/task-tool-disk.md
+tools/skillgen/fragments/extra/kilo-rules.md
+tools/skillgen/fragments/extra/powershell-troubleshooting.md
+tools/skillgen/fragments/query-stub/default.md
+tools/skillgen/fragments/references/host/hooks-agents-md.md
+tools/skillgen/fragments/references/query/default.md
+tools/skillgen/fragments/references/shared/add-watch.md
+tools/skillgen/fragments/references/shared/exports.md
+tools/skillgen/fragments/references/shared/extraction-spec-compact-disk.md
+tools/skillgen/fragments/references/shared/extraction-spec-compact.md
+tools/skillgen/fragments/references/shared/extraction-spec.md
+tools/skillgen/fragments/references/shared/github-and-merge.md
+tools/skillgen/fragments/references/shared/hooks.md
+tools/skillgen/fragments/references/shared/transcribe.md
+tools/skillgen/fragments/references/shared/update.md
+tools/skillgen/fragments/shell/interpreter-guard-posix.md
+tools/skillgen/fragments/shell/interpreter-guard-powershell.md
+tools/skillgen/fragments/shell/posix.md
+tools/skillgen/fragments/shell/powershell.md
+tools/skillgen/gen.py
+tools/skillgen/platforms.toml
+uv.lock
+worked/example/README.md
+worked/example/raw/storage.py
+worked/httpx/README.md
+worked/httpx/review.md
+worked/karpathy-repos/GRAPH_REPORT.md
+worked/karpathy-repos/README.md
+worked/karpathy-repos/graph.json
+worked/mixed-corpus/README.md
+worked/mixed-corpus/raw/build.py
+worked/mixed-corpus/raw/cluster.py
+worked/mixed-corpus/review.md
+worked/rsl-siege-manager/GRAPH_REPORT.md
+worked/rsl-siege-manager/README.md
+worked/rsl-siege-manager/graph.html
+worked/rsl-siege-manager/graph.json
+worked/rsl-siege-manager/manifest.json
+worked/rsl-siege-manager/review.md
+Renamed paths:
+docs/graphify-logo.png -> docs/syag-logo.png
+graphify/__init__.py -> syag/__init__.py
+graphify/__main__.py -> syag/__main__.py
+graphify/_louvain.py -> syag/_louvain.py
+graphify/_minhash.py -> syag/_minhash.py
+graphify/affected.py -> syag/affected.py
+graphify/always_on/agents-md.md -> syag/always_on/agents-md.md
+graphify/always_on/antigravity-rules.md -> syag/always_on/antigravity-rules.md
+graphify/always_on/claude-md.md -> syag/always_on/claude-md.md
+graphify/always_on/gemini-md.md -> syag/always_on/gemini-md.md
+graphify/always_on/kiro-steering.md -> syag/always_on/kiro-steering.md
+graphify/always_on/vscode-instructions.md -> syag/always_on/vscode-instructions.md
+graphify/analyze.py -> syag/analyze.py
+graphify/benchmark.py -> syag/benchmark.py
+graphify/build.py -> syag/build.py
+graphify/cache.py -> syag/cache.py
+graphify/callflow_html.py -> syag/callflow_html.py
+graphify/cargo_introspect.py -> syag/cargo_introspect.py
+graphify/cli.py -> syag/cli.py
+graphify/cluster.py -> syag/cluster.py
+graphify/command-kilo.md -> syag/command-kilo.md
+graphify/cpp_resolution.py -> syag/cpp_resolution.py
+graphify/cross_repo_calls.py -> syag/cross_repo_calls.py
+graphify/cross_repo_types.py -> syag/cross_repo_types.py
+graphify/csharp_dispatch.py -> syag/csharp_dispatch.py
+graphify/dedup.py -> syag/dedup.py
+graphify/detect.py -> syag/detect.py
+graphify/dfm_resolution.py -> syag/dfm_resolution.py
+graphify/diagnostics.py -> syag/diagnostics.py
+graphify/export.py -> syag/export.py
+graphify/exporters/__init__.py -> syag/exporters/__init__.py
+graphify/exporters/base.py -> syag/exporters/base.py
+graphify/exporters/graphdb.py -> syag/exporters/graphdb.py
+graphify/exporters/html.py -> syag/exporters/html.py
+graphify/exporters/html_large.py -> syag/exporters/html_large.py
+graphify/extract.py -> syag/extract.py
+graphify/extractors/MIGRATION.md -> syag/extractors/MIGRATION.md
+graphify/extractors/__init__.py -> syag/extractors/__init__.py
+graphify/extractors/apex.py -> syag/extractors/apex.py
+graphify/extractors/base.py -> syag/extractors/base.py
+graphify/extractors/bash.py -> syag/extractors/bash.py
+graphify/extractors/blade.py -> syag/extractors/blade.py
+graphify/extractors/cobol.py -> syag/extractors/cobol.py
+graphify/extractors/commonlisp.py -> syag/extractors/commonlisp.py
+graphify/extractors/csharp.py -> syag/extractors/csharp.py
+graphify/extractors/css.py -> syag/extractors/css.py
+graphify/extractors/dart.py -> syag/extractors/dart.py
+graphify/extractors/dm.py -> syag/extractors/dm.py
+graphify/extractors/elixir.py -> syag/extractors/elixir.py
+graphify/extractors/engine.py -> syag/extractors/engine.py
+graphify/extractors/erlang.py -> syag/extractors/erlang.py
+graphify/extractors/fortran.py -> syag/extractors/fortran.py
+graphify/extractors/go.py -> syag/extractors/go.py
+graphify/extractors/json_config.py -> syag/extractors/json_config.py
+graphify/extractors/julia.py -> syag/extractors/julia.py
+graphify/extractors/liquid.py -> syag/extractors/liquid.py
+graphify/extractors/markdown.py -> syag/extractors/markdown.py
+graphify/extractors/models.py -> syag/extractors/models.py
+graphify/extractors/objc.py -> syag/extractors/objc.py
+graphify/extractors/ocaml.py -> syag/extractors/ocaml.py
+graphify/extractors/pascal.py -> syag/extractors/pascal.py
+graphify/extractors/pascal_forms.py -> syag/extractors/pascal_forms.py
+graphify/extractors/powershell.py -> syag/extractors/powershell.py
+graphify/extractors/python_scope.py -> syag/extractors/python_scope.py
+graphify/extractors/r.py -> syag/extractors/r.py
+graphify/extractors/razor.py -> syag/extractors/razor.py
+graphify/extractors/resolution.py -> syag/extractors/resolution.py
+graphify/extractors/robot.py -> syag/extractors/robot.py
+graphify/extractors/rust.py -> syag/extractors/rust.py
+graphify/extractors/shopify_theme_json.py -> syag/extractors/shopify_theme_json.py
+graphify/extractors/sln.py -> syag/extractors/sln.py
+graphify/extractors/solidity.py -> syag/extractors/solidity.py
+graphify/extractors/sql.py -> syag/extractors/sql.py
+graphify/extractors/terraform.py -> syag/extractors/terraform.py
+graphify/extractors/typescript_tags.py -> syag/extractors/typescript_tags.py
+graphify/extractors/vbnet.py -> syag/extractors/vbnet.py
+graphify/extractors/verilog.py -> syag/extractors/verilog.py
+graphify/extractors/yaml_config.py -> syag/extractors/yaml_config.py
+graphify/extractors/zig.py -> syag/extractors/zig.py
+graphify/file_slice.py -> syag/file_slice.py
+graphify/global_graph.py -> syag/global_graph.py
+graphify/go_dispatch.py -> syag/go_dispatch.py
+graphify/google_workspace.py -> syag/google_workspace.py
+graphify/hooks.py -> syag/hooks.py
+graphify/ids.py -> syag/ids.py
+graphify/ingest.py -> syag/ingest.py
+graphify/install.py -> syag/install.py
+graphify/interface_dispatch.py -> syag/interface_dispatch.py
+graphify/java_dispatch.py -> syag/java_dispatch.py
+graphify/kotlin_dispatch.py -> syag/kotlin_dispatch.py
+graphify/llm.py -> syag/llm.py
+graphify/manifest.py -> syag/manifest.py
+graphify/manifest_ingest.py -> syag/manifest_ingest.py
+graphify/markdown_resolution.py -> syag/markdown_resolution.py
+graphify/mcp_ingest.py -> syag/mcp_ingest.py
+graphify/multigraph_compat.py -> syag/multigraph_compat.py
+graphify/pascal_class_resolution.py -> syag/pascal_class_resolution.py
+graphify/pascal_resolution.py -> syag/pascal_resolution.py
+graphify/pascal_singleton_resolution.py -> syag/pascal_singleton_resolution.py
+graphify/paths.py -> syag/paths.py
+graphify/pg_introspect.py -> syag/pg_introspect.py
+graphify/pi/index.ts -> syag/pi/index.ts
+graphify/pi/package.json -> syag/pi/package.json
+graphify/prs.py -> syag/prs.py
+graphify/querylog.py -> syag/querylog.py
+graphify/rcfile.py -> syag/rcfile.py
+graphify/reflect.py -> syag/reflect.py
+graphify/report.py -> syag/report.py
+graphify/resolver_registry.py -> syag/resolver_registry.py
+graphify/ruby_resolution.py -> syag/ruby_resolution.py
+graphify/scip_ingest.py -> syag/scip_ingest.py
+graphify/sections.py -> syag/sections.py
+graphify/security.py -> syag/security.py
+graphify/semantic_cleanup.py -> syag/semantic_cleanup.py
+graphify/serve.py -> syag/serve.py
+graphify/skill-agents.md -> syag/skill-agents.md
+graphify/skill-aider.md -> syag/skill-aider.md
+graphify/skill-amp.md -> syag/skill-amp.md
+graphify/skill-claw.md -> syag/skill-claw.md
+graphify/skill-codex.md -> syag/skill-codex.md
+graphify/skill-copilot.md -> syag/skill-copilot.md
+graphify/skill-devin.md -> syag/skill-devin.md
+graphify/skill-droid.md -> syag/skill-droid.md
+graphify/skill-kilo.md -> syag/skill-kilo.md
+graphify/skill-kiro.md -> syag/skill-kiro.md
+graphify/skill-opencode.md -> syag/skill-opencode.md
+graphify/skill-pi.md -> syag/skill-pi.md
+graphify/skill-trae.md -> syag/skill-trae.md
+graphify/skill-vscode.md -> syag/skill-vscode.md
+graphify/skill-windows.md -> syag/skill-windows.md
+graphify/skill.md -> syag/skill.md
+graphify/skills/agents/references/add-watch.md -> syag/skills/agents/references/add-watch.md
+graphify/skills/agents/references/exports.md -> syag/skills/agents/references/exports.md
+graphify/skills/agents/references/extraction-spec.md -> syag/skills/agents/references/extraction-spec.md
+graphify/skills/agents/references/github-and-merge.md -> syag/skills/agents/references/github-and-merge.md
+graphify/skills/agents/references/hooks.md -> syag/skills/agents/references/hooks.md
+graphify/skills/agents/references/query.md -> syag/skills/agents/references/query.md
+graphify/skills/agents/references/transcribe.md -> syag/skills/agents/references/transcribe.md
+graphify/skills/agents/references/update.md -> syag/skills/agents/references/update.md
+graphify/skills/amp/references/add-watch.md -> syag/skills/amp/references/add-watch.md
+graphify/skills/amp/references/exports.md -> syag/skills/amp/references/exports.md
+graphify/skills/amp/references/extraction-spec.md -> syag/skills/amp/references/extraction-spec.md
+graphify/skills/amp/references/github-and-merge.md -> syag/skills/amp/references/github-and-merge.md
+graphify/skills/amp/references/hooks.md -> syag/skills/amp/references/hooks.md
+graphify/skills/amp/references/query.md -> syag/skills/amp/references/query.md
+graphify/skills/amp/references/transcribe.md -> syag/skills/amp/references/transcribe.md
+graphify/skills/amp/references/update.md -> syag/skills/amp/references/update.md
+graphify/skills/claude/references/add-watch.md -> syag/skills/claude/references/add-watch.md
+graphify/skills/claude/references/exports.md -> syag/skills/claude/references/exports.md
+graphify/skills/claude/references/extraction-spec.md -> syag/skills/claude/references/extraction-spec.md
+graphify/skills/claude/references/github-and-merge.md -> syag/skills/claude/references/github-and-merge.md
+graphify/skills/claude/references/hooks.md -> syag/skills/claude/references/hooks.md
+graphify/skills/claude/references/query.md -> syag/skills/claude/references/query.md
+graphify/skills/claude/references/transcribe.md -> syag/skills/claude/references/transcribe.md
+graphify/skills/claude/references/update.md -> syag/skills/claude/references/update.md
+graphify/skills/claw/references/add-watch.md -> syag/skills/claw/references/add-watch.md
+graphify/skills/claw/references/exports.md -> syag/skills/claw/references/exports.md
+graphify/skills/claw/references/extraction-spec.md -> syag/skills/claw/references/extraction-spec.md
+graphify/skills/claw/references/github-and-merge.md -> syag/skills/claw/references/github-and-merge.md
+graphify/skills/claw/references/hooks.md -> syag/skills/claw/references/hooks.md
+graphify/skills/claw/references/query.md -> syag/skills/claw/references/query.md
+graphify/skills/claw/references/transcribe.md -> syag/skills/claw/references/transcribe.md
+graphify/skills/claw/references/update.md -> syag/skills/claw/references/update.md
+graphify/skills/codex/references/add-watch.md -> syag/skills/codex/references/add-watch.md
+graphify/skills/codex/references/exports.md -> syag/skills/codex/references/exports.md
+graphify/skills/codex/references/extraction-spec.md -> syag/skills/codex/references/extraction-spec.md
+graphify/skills/codex/references/github-and-merge.md -> syag/skills/codex/references/github-and-merge.md
+graphify/skills/codex/references/hooks.md -> syag/skills/codex/references/hooks.md
+graphify/skills/codex/references/query.md -> syag/skills/codex/references/query.md
+graphify/skills/codex/references/transcribe.md -> syag/skills/codex/references/transcribe.md
+graphify/skills/codex/references/update.md -> syag/skills/codex/references/update.md
+graphify/skills/copilot/references/add-watch.md -> syag/skills/copilot/references/add-watch.md
+graphify/skills/copilot/references/exports.md -> syag/skills/copilot/references/exports.md
+graphify/skills/copilot/references/extraction-spec.md -> syag/skills/copilot/references/extraction-spec.md
+graphify/skills/copilot/references/github-and-merge.md -> syag/skills/copilot/references/github-and-merge.md
+graphify/skills/copilot/references/hooks.md -> syag/skills/copilot/references/hooks.md
+graphify/skills/copilot/references/query.md -> syag/skills/copilot/references/query.md
+graphify/skills/copilot/references/transcribe.md -> syag/skills/copilot/references/transcribe.md
+graphify/skills/copilot/references/update.md -> syag/skills/copilot/references/update.md
+graphify/skills/droid/references/add-watch.md -> syag/skills/droid/references/add-watch.md
+graphify/skills/droid/references/exports.md -> syag/skills/droid/references/exports.md
+graphify/skills/droid/references/extraction-spec.md -> syag/skills/droid/references/extraction-spec.md
+graphify/skills/droid/references/github-and-merge.md -> syag/skills/droid/references/github-and-merge.md
+graphify/skills/droid/references/hooks.md -> syag/skills/droid/references/hooks.md
+graphify/skills/droid/references/query.md -> syag/skills/droid/references/query.md
+graphify/skills/droid/references/transcribe.md -> syag/skills/droid/references/transcribe.md
+graphify/skills/droid/references/update.md -> syag/skills/droid/references/update.md
+graphify/skills/kilo/references/add-watch.md -> syag/skills/kilo/references/add-watch.md
+graphify/skills/kilo/references/exports.md -> syag/skills/kilo/references/exports.md
+graphify/skills/kilo/references/extraction-spec.md -> syag/skills/kilo/references/extraction-spec.md
+graphify/skills/kilo/references/github-and-merge.md -> syag/skills/kilo/references/github-and-merge.md
+graphify/skills/kilo/references/hooks.md -> syag/skills/kilo/references/hooks.md
+graphify/skills/kilo/references/query.md -> syag/skills/kilo/references/query.md
+graphify/skills/kilo/references/transcribe.md -> syag/skills/kilo/references/transcribe.md
+graphify/skills/kilo/references/update.md -> syag/skills/kilo/references/update.md
+graphify/skills/kiro/references/add-watch.md -> syag/skills/kiro/references/add-watch.md
+graphify/skills/kiro/references/exports.md -> syag/skills/kiro/references/exports.md
+graphify/skills/kiro/references/extraction-spec.md -> syag/skills/kiro/references/extraction-spec.md
+graphify/skills/kiro/references/github-and-merge.md -> syag/skills/kiro/references/github-and-merge.md
+graphify/skills/kiro/references/hooks.md -> syag/skills/kiro/references/hooks.md
+graphify/skills/kiro/references/query.md -> syag/skills/kiro/references/query.md
+graphify/skills/kiro/references/transcribe.md -> syag/skills/kiro/references/transcribe.md
+graphify/skills/kiro/references/update.md -> syag/skills/kiro/references/update.md
+graphify/skills/opencode/references/add-watch.md -> syag/skills/opencode/references/add-watch.md
+graphify/skills/opencode/references/exports.md -> syag/skills/opencode/references/exports.md
+graphify/skills/opencode/references/extraction-spec.md -> syag/skills/opencode/references/extraction-spec.md
+graphify/skills/opencode/references/github-and-merge.md -> syag/skills/opencode/references/github-and-merge.md
+graphify/skills/opencode/references/hooks.md -> syag/skills/opencode/references/hooks.md
+graphify/skills/opencode/references/query.md -> syag/skills/opencode/references/query.md
+graphify/skills/opencode/references/transcribe.md -> syag/skills/opencode/references/transcribe.md
+graphify/skills/opencode/references/update.md -> syag/skills/opencode/references/update.md
+graphify/skills/pi/references/add-watch.md -> syag/skills/pi/references/add-watch.md
+graphify/skills/pi/references/exports.md -> syag/skills/pi/references/exports.md
+graphify/skills/pi/references/extraction-spec.md -> syag/skills/pi/references/extraction-spec.md
+graphify/skills/pi/references/github-and-merge.md -> syag/skills/pi/references/github-and-merge.md
+graphify/skills/pi/references/hooks.md -> syag/skills/pi/references/hooks.md
+graphify/skills/pi/references/query.md -> syag/skills/pi/references/query.md
+graphify/skills/pi/references/transcribe.md -> syag/skills/pi/references/transcribe.md
+graphify/skills/pi/references/update.md -> syag/skills/pi/references/update.md
+graphify/skills/trae/references/add-watch.md -> syag/skills/trae/references/add-watch.md
+graphify/skills/trae/references/exports.md -> syag/skills/trae/references/exports.md
+graphify/skills/trae/references/extraction-spec.md -> syag/skills/trae/references/extraction-spec.md
+graphify/skills/trae/references/github-and-merge.md -> syag/skills/trae/references/github-and-merge.md
+graphify/skills/trae/references/hooks.md -> syag/skills/trae/references/hooks.md
+graphify/skills/trae/references/query.md -> syag/skills/trae/references/query.md
+graphify/skills/trae/references/transcribe.md -> syag/skills/trae/references/transcribe.md
+graphify/skills/trae/references/update.md -> syag/skills/trae/references/update.md
+graphify/skills/vscode/references/add-watch.md -> syag/skills/vscode/references/add-watch.md
+graphify/skills/vscode/references/exports.md -> syag/skills/vscode/references/exports.md
+graphify/skills/vscode/references/extraction-spec.md -> syag/skills/vscode/references/extraction-spec.md
+graphify/skills/vscode/references/github-and-merge.md -> syag/skills/vscode/references/github-and-merge.md
+graphify/skills/vscode/references/hooks.md -> syag/skills/vscode/references/hooks.md
+graphify/skills/vscode/references/query.md -> syag/skills/vscode/references/query.md
+graphify/skills/vscode/references/transcribe.md -> syag/skills/vscode/references/transcribe.md
+graphify/skills/vscode/references/update.md -> syag/skills/vscode/references/update.md
+graphify/skills/windows/references/add-watch.md -> syag/skills/windows/references/add-watch.md
+graphify/skills/windows/references/exports.md -> syag/skills/windows/references/exports.md
+graphify/skills/windows/references/extraction-spec.md -> syag/skills/windows/references/extraction-spec.md
+graphify/skills/windows/references/github-and-merge.md -> syag/skills/windows/references/github-and-merge.md
+graphify/skills/windows/references/hooks.md -> syag/skills/windows/references/hooks.md
+graphify/skills/windows/references/query.md -> syag/skills/windows/references/query.md
+graphify/skills/windows/references/transcribe.md -> syag/skills/windows/references/transcribe.md
+graphify/skills/windows/references/update.md -> syag/skills/windows/references/update.md
+graphify/swift_dispatch.py -> syag/swift_dispatch.py
+graphify/symbol_resolution.py -> syag/symbol_resolution.py
+graphify/transcribe.py -> syag/transcribe.py
+graphify/tree_html.py -> syag/tree_html.py
+graphify/validate.py -> syag/validate.py
+graphify/watch.py -> syag/watch.py
+graphify/wiki.py -> syag/wiki.py
+skills/graphify/SKILL.md -> skills/syag/SKILL.md
+skills/graphify/references/add-watch.md -> skills/syag/references/add-watch.md
+skills/graphify/references/exports.md -> skills/syag/references/exports.md
+skills/graphify/references/extraction-spec.md -> skills/syag/references/extraction-spec.md
+skills/graphify/references/github-and-merge.md -> skills/syag/references/github-and-merge.md
+skills/graphify/references/hooks.md -> skills/syag/references/hooks.md
+skills/graphify/references/query.md -> skills/syag/references/query.md
+skills/graphify/references/transcribe.md -> skills/syag/references/transcribe.md
+skills/graphify/references/update.md -> skills/syag/references/update.md
+tests/fixtures/graphify-out/cache/4722d67ec49f51710650249b1f865b6a748d91fb6805f3d385a99143eb950fe7.json -> tests/fixtures/syag-out/cache/4722d67ec49f51710650249b1f865b6a748d91fb6805f3d385a99143eb950fe7.json
+tests/fixtures/graphify-out/cache/6a640d202b5f9a6d68f7b5eb2c05e708d85ba9ee43ad0ff271badfc966a1c06c.json -> tests/fixtures/syag-out/cache/6a640d202b5f9a6d68f7b5eb2c05e708d85ba9ee43ad0ff271badfc966a1c06c.json
+tests/fixtures/graphify-out/cache/a3c5220ed581781e1dc2f4e9a82eeee366881554ec9fce57823e124f7aecd348.json -> tests/fixtures/syag-out/cache/a3c5220ed581781e1dc2f4e9a82eeee366881554ec9fce57823e124f7aecd348.json
+tests/fixtures/graphify-out/cache/f5916299213779311e7162e90a1613bca095b5372f5d269c5941b5237af2d020.json -> tests/fixtures/syag-out/cache/f5916299213779311e7162e90a1613bca095b5372f5d269c5941b5237af2d020.json
+tests/fixtures/graphify-out/cache/f82cddb8aad2615e0381e57b80857edfd3345213967c815de87e09be80f9f12a.json -> tests/fixtures/syag-out/cache/f82cddb8aad2615e0381e57b80857edfd3345213967c815de87e09be80f9f12a.json
+tools/skillgen/expected/graphify__always_on__agents-md.md -> tools/skillgen/expected/syag__always_on__agents-md.md
+tools/skillgen/expected/graphify__always_on__antigravity-rules.md -> tools/skillgen/expected/syag__always_on__antigravity-rules.md
+tools/skillgen/expected/graphify__always_on__claude-md.md -> tools/skillgen/expected/syag__always_on__claude-md.md
+tools/skillgen/expected/graphify__always_on__gemini-md.md -> tools/skillgen/expected/syag__always_on__gemini-md.md
+tools/skillgen/expected/graphify__always_on__kiro-steering.md -> tools/skillgen/expected/syag__always_on__kiro-steering.md
+tools/skillgen/expected/graphify__always_on__vscode-instructions.md -> tools/skillgen/expected/syag__always_on__vscode-instructions.md
+tools/skillgen/expected/graphify__skill-agents.md -> tools/skillgen/expected/syag__skill-agents.md
+tools/skillgen/expected/graphify__skill-aider.md -> tools/skillgen/expected/syag__skill-aider.md
+tools/skillgen/expected/graphify__skill-amp.md -> tools/skillgen/expected/syag__skill-amp.md
+tools/skillgen/expected/graphify__skill-claw.md -> tools/skillgen/expected/syag__skill-claw.md
+tools/skillgen/expected/graphify__skill-codex.md -> tools/skillgen/expected/syag__skill-codex.md
+tools/skillgen/expected/graphify__skill-copilot.md -> tools/skillgen/expected/syag__skill-copilot.md
+tools/skillgen/expected/graphify__skill-devin.md -> tools/skillgen/expected/syag__skill-devin.md
+tools/skillgen/expected/graphify__skill-droid.md -> tools/skillgen/expected/syag__skill-droid.md
+tools/skillgen/expected/graphify__skill-kilo.md -> tools/skillgen/expected/syag__skill-kilo.md
+tools/skillgen/expected/graphify__skill-kiro.md -> tools/skillgen/expected/syag__skill-kiro.md
+tools/skillgen/expected/graphify__skill-opencode.md -> tools/skillgen/expected/syag__skill-opencode.md
+tools/skillgen/expected/graphify__skill-pi.md -> tools/skillgen/expected/syag__skill-pi.md
+tools/skillgen/expected/graphify__skill-trae.md -> tools/skillgen/expected/syag__skill-trae.md
+tools/skillgen/expected/graphify__skill-vscode.md -> tools/skillgen/expected/syag__skill-vscode.md
+tools/skillgen/expected/graphify__skill-windows.md -> tools/skillgen/expected/syag__skill-windows.md
+tools/skillgen/expected/graphify__skill.md -> tools/skillgen/expected/syag__skill.md
+tools/skillgen/expected/graphify__skills__agents__references__add-watch.md -> tools/skillgen/expected/syag__skills__agents__references__add-watch.md
+tools/skillgen/expected/graphify__skills__agents__references__exports.md -> tools/skillgen/expected/syag__skills__agents__references__exports.md
+tools/skillgen/expected/graphify__skills__agents__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__agents__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__agents__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__agents__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__agents__references__hooks.md -> tools/skillgen/expected/syag__skills__agents__references__hooks.md
+tools/skillgen/expected/graphify__skills__agents__references__query.md -> tools/skillgen/expected/syag__skills__agents__references__query.md
+tools/skillgen/expected/graphify__skills__agents__references__transcribe.md -> tools/skillgen/expected/syag__skills__agents__references__transcribe.md
+tools/skillgen/expected/graphify__skills__agents__references__update.md -> tools/skillgen/expected/syag__skills__agents__references__update.md
+tools/skillgen/expected/graphify__skills__amp__references__add-watch.md -> tools/skillgen/expected/syag__skills__amp__references__add-watch.md
+tools/skillgen/expected/graphify__skills__amp__references__exports.md -> tools/skillgen/expected/syag__skills__amp__references__exports.md
+tools/skillgen/expected/graphify__skills__amp__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__amp__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__amp__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__amp__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__amp__references__hooks.md -> tools/skillgen/expected/syag__skills__amp__references__hooks.md
+tools/skillgen/expected/graphify__skills__amp__references__query.md -> tools/skillgen/expected/syag__skills__amp__references__query.md
+tools/skillgen/expected/graphify__skills__amp__references__transcribe.md -> tools/skillgen/expected/syag__skills__amp__references__transcribe.md
+tools/skillgen/expected/graphify__skills__amp__references__update.md -> tools/skillgen/expected/syag__skills__amp__references__update.md
+tools/skillgen/expected/graphify__skills__claude__references__add-watch.md -> tools/skillgen/expected/syag__skills__claude__references__add-watch.md
+tools/skillgen/expected/graphify__skills__claude__references__exports.md -> tools/skillgen/expected/syag__skills__claude__references__exports.md
+tools/skillgen/expected/graphify__skills__claude__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__claude__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__claude__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__claude__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__claude__references__hooks.md -> tools/skillgen/expected/syag__skills__claude__references__hooks.md
+tools/skillgen/expected/graphify__skills__claude__references__query.md -> tools/skillgen/expected/syag__skills__claude__references__query.md
+tools/skillgen/expected/graphify__skills__claude__references__transcribe.md -> tools/skillgen/expected/syag__skills__claude__references__transcribe.md
+tools/skillgen/expected/graphify__skills__claude__references__update.md -> tools/skillgen/expected/syag__skills__claude__references__update.md
+tools/skillgen/expected/graphify__skills__claw__references__add-watch.md -> tools/skillgen/expected/syag__skills__claw__references__add-watch.md
+tools/skillgen/expected/graphify__skills__claw__references__exports.md -> tools/skillgen/expected/syag__skills__claw__references__exports.md
+tools/skillgen/expected/graphify__skills__claw__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__claw__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__claw__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__claw__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__claw__references__hooks.md -> tools/skillgen/expected/syag__skills__claw__references__hooks.md
+tools/skillgen/expected/graphify__skills__claw__references__query.md -> tools/skillgen/expected/syag__skills__claw__references__query.md
+tools/skillgen/expected/graphify__skills__claw__references__transcribe.md -> tools/skillgen/expected/syag__skills__claw__references__transcribe.md
+tools/skillgen/expected/graphify__skills__claw__references__update.md -> tools/skillgen/expected/syag__skills__claw__references__update.md
+tools/skillgen/expected/graphify__skills__codex__references__add-watch.md -> tools/skillgen/expected/syag__skills__codex__references__add-watch.md
+tools/skillgen/expected/graphify__skills__codex__references__exports.md -> tools/skillgen/expected/syag__skills__codex__references__exports.md
+tools/skillgen/expected/graphify__skills__codex__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__codex__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__codex__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__codex__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__codex__references__hooks.md -> tools/skillgen/expected/syag__skills__codex__references__hooks.md
+tools/skillgen/expected/graphify__skills__codex__references__query.md -> tools/skillgen/expected/syag__skills__codex__references__query.md
+tools/skillgen/expected/graphify__skills__codex__references__transcribe.md -> tools/skillgen/expected/syag__skills__codex__references__transcribe.md
+tools/skillgen/expected/graphify__skills__codex__references__update.md -> tools/skillgen/expected/syag__skills__codex__references__update.md
+tools/skillgen/expected/graphify__skills__copilot__references__add-watch.md -> tools/skillgen/expected/syag__skills__copilot__references__add-watch.md
+tools/skillgen/expected/graphify__skills__copilot__references__exports.md -> tools/skillgen/expected/syag__skills__copilot__references__exports.md
+tools/skillgen/expected/graphify__skills__copilot__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__copilot__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__copilot__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__copilot__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__copilot__references__hooks.md -> tools/skillgen/expected/syag__skills__copilot__references__hooks.md
+tools/skillgen/expected/graphify__skills__copilot__references__query.md -> tools/skillgen/expected/syag__skills__copilot__references__query.md
+tools/skillgen/expected/graphify__skills__copilot__references__transcribe.md -> tools/skillgen/expected/syag__skills__copilot__references__transcribe.md
+tools/skillgen/expected/graphify__skills__copilot__references__update.md -> tools/skillgen/expected/syag__skills__copilot__references__update.md
+tools/skillgen/expected/graphify__skills__droid__references__add-watch.md -> tools/skillgen/expected/syag__skills__droid__references__add-watch.md
+tools/skillgen/expected/graphify__skills__droid__references__exports.md -> tools/skillgen/expected/syag__skills__droid__references__exports.md
+tools/skillgen/expected/graphify__skills__droid__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__droid__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__droid__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__droid__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__droid__references__hooks.md -> tools/skillgen/expected/syag__skills__droid__references__hooks.md
+tools/skillgen/expected/graphify__skills__droid__references__query.md -> tools/skillgen/expected/syag__skills__droid__references__query.md
+tools/skillgen/expected/graphify__skills__droid__references__transcribe.md -> tools/skillgen/expected/syag__skills__droid__references__transcribe.md
+tools/skillgen/expected/graphify__skills__droid__references__update.md -> tools/skillgen/expected/syag__skills__droid__references__update.md
+tools/skillgen/expected/graphify__skills__kilo__references__add-watch.md -> tools/skillgen/expected/syag__skills__kilo__references__add-watch.md
+tools/skillgen/expected/graphify__skills__kilo__references__exports.md -> tools/skillgen/expected/syag__skills__kilo__references__exports.md
+tools/skillgen/expected/graphify__skills__kilo__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__kilo__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__kilo__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__kilo__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__kilo__references__hooks.md -> tools/skillgen/expected/syag__skills__kilo__references__hooks.md
+tools/skillgen/expected/graphify__skills__kilo__references__query.md -> tools/skillgen/expected/syag__skills__kilo__references__query.md
+tools/skillgen/expected/graphify__skills__kilo__references__transcribe.md -> tools/skillgen/expected/syag__skills__kilo__references__transcribe.md
+tools/skillgen/expected/graphify__skills__kilo__references__update.md -> tools/skillgen/expected/syag__skills__kilo__references__update.md
+tools/skillgen/expected/graphify__skills__kiro__references__add-watch.md -> tools/skillgen/expected/syag__skills__kiro__references__add-watch.md
+tools/skillgen/expected/graphify__skills__kiro__references__exports.md -> tools/skillgen/expected/syag__skills__kiro__references__exports.md
+tools/skillgen/expected/graphify__skills__kiro__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__kiro__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__kiro__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__kiro__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__kiro__references__hooks.md -> tools/skillgen/expected/syag__skills__kiro__references__hooks.md
+tools/skillgen/expected/graphify__skills__kiro__references__query.md -> tools/skillgen/expected/syag__skills__kiro__references__query.md
+tools/skillgen/expected/graphify__skills__kiro__references__transcribe.md -> tools/skillgen/expected/syag__skills__kiro__references__transcribe.md
+tools/skillgen/expected/graphify__skills__kiro__references__update.md -> tools/skillgen/expected/syag__skills__kiro__references__update.md
+tools/skillgen/expected/graphify__skills__opencode__references__add-watch.md -> tools/skillgen/expected/syag__skills__opencode__references__add-watch.md
+tools/skillgen/expected/graphify__skills__opencode__references__exports.md -> tools/skillgen/expected/syag__skills__opencode__references__exports.md
+tools/skillgen/expected/graphify__skills__opencode__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__opencode__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__opencode__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__opencode__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__opencode__references__hooks.md -> tools/skillgen/expected/syag__skills__opencode__references__hooks.md
+tools/skillgen/expected/graphify__skills__opencode__references__query.md -> tools/skillgen/expected/syag__skills__opencode__references__query.md
+tools/skillgen/expected/graphify__skills__opencode__references__transcribe.md -> tools/skillgen/expected/syag__skills__opencode__references__transcribe.md
+tools/skillgen/expected/graphify__skills__opencode__references__update.md -> tools/skillgen/expected/syag__skills__opencode__references__update.md
+tools/skillgen/expected/graphify__skills__pi__references__add-watch.md -> tools/skillgen/expected/syag__skills__pi__references__add-watch.md
+tools/skillgen/expected/graphify__skills__pi__references__exports.md -> tools/skillgen/expected/syag__skills__pi__references__exports.md
+tools/skillgen/expected/graphify__skills__pi__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__pi__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__pi__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__pi__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__pi__references__hooks.md -> tools/skillgen/expected/syag__skills__pi__references__hooks.md
+tools/skillgen/expected/graphify__skills__pi__references__query.md -> tools/skillgen/expected/syag__skills__pi__references__query.md
+tools/skillgen/expected/graphify__skills__pi__references__transcribe.md -> tools/skillgen/expected/syag__skills__pi__references__transcribe.md
+tools/skillgen/expected/graphify__skills__pi__references__update.md -> tools/skillgen/expected/syag__skills__pi__references__update.md
+tools/skillgen/expected/graphify__skills__trae__references__add-watch.md -> tools/skillgen/expected/syag__skills__trae__references__add-watch.md
+tools/skillgen/expected/graphify__skills__trae__references__exports.md -> tools/skillgen/expected/syag__skills__trae__references__exports.md
+tools/skillgen/expected/graphify__skills__trae__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__trae__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__trae__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__trae__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__trae__references__hooks.md -> tools/skillgen/expected/syag__skills__trae__references__hooks.md
+tools/skillgen/expected/graphify__skills__trae__references__query.md -> tools/skillgen/expected/syag__skills__trae__references__query.md
+tools/skillgen/expected/graphify__skills__trae__references__transcribe.md -> tools/skillgen/expected/syag__skills__trae__references__transcribe.md
+tools/skillgen/expected/graphify__skills__trae__references__update.md -> tools/skillgen/expected/syag__skills__trae__references__update.md
+tools/skillgen/expected/graphify__skills__vscode__references__add-watch.md -> tools/skillgen/expected/syag__skills__vscode__references__add-watch.md
+tools/skillgen/expected/graphify__skills__vscode__references__exports.md -> tools/skillgen/expected/syag__skills__vscode__references__exports.md
+tools/skillgen/expected/graphify__skills__vscode__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__vscode__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__vscode__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__vscode__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__vscode__references__hooks.md -> tools/skillgen/expected/syag__skills__vscode__references__hooks.md
+tools/skillgen/expected/graphify__skills__vscode__references__query.md -> tools/skillgen/expected/syag__skills__vscode__references__query.md
+tools/skillgen/expected/graphify__skills__vscode__references__transcribe.md -> tools/skillgen/expected/syag__skills__vscode__references__transcribe.md
+tools/skillgen/expected/graphify__skills__vscode__references__update.md -> tools/skillgen/expected/syag__skills__vscode__references__update.md
+tools/skillgen/expected/graphify__skills__windows__references__add-watch.md -> tools/skillgen/expected/syag__skills__windows__references__add-watch.md
+tools/skillgen/expected/graphify__skills__windows__references__exports.md -> tools/skillgen/expected/syag__skills__windows__references__exports.md
+tools/skillgen/expected/graphify__skills__windows__references__extraction-spec.md -> tools/skillgen/expected/syag__skills__windows__references__extraction-spec.md
+tools/skillgen/expected/graphify__skills__windows__references__github-and-merge.md -> tools/skillgen/expected/syag__skills__windows__references__github-and-merge.md
+tools/skillgen/expected/graphify__skills__windows__references__hooks.md -> tools/skillgen/expected/syag__skills__windows__references__hooks.md
+tools/skillgen/expected/graphify__skills__windows__references__query.md -> tools/skillgen/expected/syag__skills__windows__references__query.md
+tools/skillgen/expected/graphify__skills__windows__references__transcribe.md -> tools/skillgen/expected/syag__skills__windows__references__transcribe.md
+tools/skillgen/expected/graphify__skills__windows__references__update.md -> tools/skillgen/expected/syag__skills__windows__references__update.md
+
+Follow-up identity pass: archived historical donor claims, replaced active branding assets, and changed documentation/funding routing.
+syag/skill-agents.md
+syag/skill-aider.md
+syag/skill-amp.md
+syag/skill-claw.md
+syag/skill-codex.md
+syag/skill-copilot.md
+syag/skill-devin.md
+syag/skill-droid.md
+syag/skill-kilo.md
+syag/skill-kiro.md
+syag/skill-opencode.md
+syag/skill-pi.md
+syag/skill-trae.md
+syag/skill-vscode.md
+syag/skill-windows.md
+syag/skill.md
+tools/skillgen/expected/syag__skill-agents.md
+tools/skillgen/expected/syag__skill-aider.md
+tools/skillgen/expected/syag__skill-amp.md
+tools/skillgen/expected/syag__skill-claw.md
+tools/skillgen/expected/syag__skill-codex.md
+tools/skillgen/expected/syag__skill-copilot.md
+tools/skillgen/expected/syag__skill-devin.md
+tools/skillgen/expected/syag__skill-droid.md
+tools/skillgen/expected/syag__skill-kilo.md
+tools/skillgen/expected/syag__skill-kiro.md
+tools/skillgen/expected/syag__skill-opencode.md
+tools/skillgen/expected/syag__skill-pi.md
+tools/skillgen/expected/syag__skill-trae.md
+tools/skillgen/expected/syag__skill-vscode.md
+tools/skillgen/expected/syag__skill-windows.md
+tools/skillgen/expected/syag__skill.md
+tools/skillgen/fragments/core/aider.md
+tools/skillgen/fragments/core/core.md
+tools/skillgen/fragments/core/devin.md
+skills/syag/SKILL.md
+docs/syag-logo.png
+docs/logo.png
+docs/discord-banner.png
