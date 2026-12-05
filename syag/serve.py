@@ -4205,6 +4205,23 @@ class _ApiKeyMiddleware:
         await self.app(scope, receive, send)
 
 
+def _require_http_bind_auth(host: str, api_key: str | None) -> None:
+    """Do not expose a private graph beyond loopback without authentication."""
+    import ipaddress
+
+    if api_key and api_key.strip():
+        return
+    bind = host.strip().strip("[]")
+    if bind.lower() == "localhost":
+        return
+    try:
+        if ipaddress.ip_address(bind).is_loopback:
+            return
+    except ValueError:
+        pass
+    raise ValueError("Non-loopback MCP HTTP binds require --api-key or SYAG_API_KEY.")
+
+
 def _build_http_app(
     graph_path: str,
     *,
@@ -4244,6 +4261,7 @@ def _build_http_app(
     # A blank key (e.g. --api-key "" or an empty SYAG_API_KEY) must not be
     # mistaken for "auth on" — normalize it to None so the gate is unambiguous.
     api_key = (api_key or "").strip() or None
+    _require_http_bind_auth(host, api_key)
 
     server = _build_server(graph_path)
 
@@ -4309,7 +4327,7 @@ def serve_http(
     ``api_key`` (or the ``SYAG_API_KEY`` env var) enables a simple header
     check (``Authorization: Bearer <key>`` or ``X-API-Key: <key>``). OAuth is a
     deliberate follow-up. Binding ``0.0.0.0`` exposes the server beyond
-    localhost — set an api_key when you do.
+    localhost — a nonblank API key is required for any non-loopback bind.
     """
     graph_path = graph_path or _default_graph_json()
     try:
@@ -4321,6 +4339,7 @@ def serve_http(
         ) from e
 
     api_key = (api_key or "").strip() or None
+    _require_http_bind_auth(host, api_key)
 
     app = _build_http_app(
         graph_path,
@@ -4339,12 +4358,6 @@ def serve_http(
         f"syag MCP server (streamable-http) on http://{display_host}:{port}{path} - {auth_note}",
         file=sys.stderr,
     )
-    if host in ("0.0.0.0", "::", "") and not api_key:
-        print(
-            f"WARNING: binding {host or '0.0.0.0'} with no api-key exposes the graph "
-            "unauthenticated on the network. Set --api-key (or SYAG_API_KEY).",
-            file=sys.stderr,
-        )
     uvicorn.run(app, host=host, port=port)
 
 

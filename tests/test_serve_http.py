@@ -583,7 +583,7 @@ def test_serve_http_prints_valid_url_for_bind_host(monkeypatch, capsys, host, ex
     monkeypatch.setattr(serve_mod, "_build_http_app", lambda *args, **kwargs: object())
     monkeypatch.setitem(sys.modules, "uvicorn", types.SimpleNamespace(run=lambda *args, **kwargs: None))
 
-    serve_mod.serve_http("graph.json", host=host, port=8080, path="/mcp")
+    serve_mod.serve_http("graph.json", host=host, port=8080, path="/mcp", api_key="test-key")
 
     assert expected_url in capsys.readouterr().err
 
@@ -603,3 +603,20 @@ def test_ipv6_loopback_bind_still_rejects_foreign_host_header(tmp_path):
     with _client(app) as client:
         resp = client.post("/mcp", headers={**_MCP_HEADERS, "Host": "evil.example:8080"}, json=_INIT_BODY)
         assert resp.status_code == 421
+
+@pytest.mark.parametrize("host", ["0.0.0.0", "::", "", "192.0.2.1", "example.invalid"])
+@pytest.mark.parametrize("api_key", [None, "", " "])
+def test_non_loopback_http_requires_key(tmp_path, host, api_key):
+    with pytest.raises(ValueError, match="Non-loopback MCP HTTP binds require"):
+        serve_mod._build_http_app(_graph_file(tmp_path), host=host, api_key=api_key)
+
+
+@pytest.mark.parametrize("host", ["localhost", "127.0.0.1", "::1", "[::1]"])
+def test_loopback_http_still_allows_no_key(host):
+    serve_mod._require_http_bind_auth(host, None)
+
+
+def test_authenticated_external_http_bind(tmp_path):
+    assert serve_mod._build_http_app(
+        _graph_file(tmp_path), host="0.0.0.0", api_key="test-key"
+    ) is not None

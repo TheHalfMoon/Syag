@@ -113,7 +113,7 @@ def css_selector_id(rel_path: str, selector: str) -> str:
 
     The hash tells apart selectors that ``_make_id`` would fold together (``.a-b`` / ``.a_b``, ``.x`` / ``#x``).
     """
-    digest = hashlib.sha1(selector.encode("utf-8")).hexdigest()[:8]
+    digest = hashlib.sha1(selector.encode("utf-8"), usedforsecurity=False).hexdigest()[:8]
     return _make_id("css_selector", rel_path, selector, digest)
 
 

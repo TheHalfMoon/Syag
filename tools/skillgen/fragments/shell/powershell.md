@@ -58,11 +58,11 @@ $SYAG_PYTHON = Find-SyagPython
 # Not found — install then re-detect
 if (-not $SYAG_PYTHON) {
     if (Get-Command uv -ErrorAction SilentlyContinue) {
-        uv tool install --upgrade syag -q 2>&1 | Select-Object -Last 3
+        uv tool install --upgrade "syag @ git+https://github.com/TheHalfMoon/Syag.git@main" -q 2>&1 | Select-Object -Last 3
     } else {
         $installPython = Find-SyagPython -ForInstall
         if (-not $installPython) { throw "Syag needs Python 3.11.5 through 3.14." }
-        & $installPython -m pip install syag -q 2>&1 | Select-Object -Last 3
+        & $installPython -m pip install "syag @ git+https://github.com/TheHalfMoon/Syag.git@main" -q 2>&1 | Select-Object -Last 3
     }
     $SYAG_PYTHON = Find-SyagPython
     if (-not $SYAG_PYTHON) { throw "Could not find an interpreter with syag installed." }

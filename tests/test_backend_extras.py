@@ -59,9 +59,10 @@ def test_video_extra_caps_pyav_below_19():
     cap PyAV below 19, on the same interpreter marker.
     """
     extras = _extras()
-    pin = "av>=11,<19; python_version >= '3.11'"
+    pin = "av>=18.1.1,<19; python_version >= '3.11'"
     for extra in ("video", "all"):
-        assert pin in extras[extra], f"[{extra}] must cap PyAV below 19"
+        assert pin in extras[extra], f"[{extra}] must select patched PyAV below 19"
+        assert "filelock>=4.3.0" in extras[extra]
 
 
 def test_backend_pkg_hint_points_at_uv_tool_and_extra():

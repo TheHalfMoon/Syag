@@ -226,7 +226,7 @@ def _check_skill_version(skill_dst: Path, platform_names: "list[str] | None" = N
             print(
                 f"  warning: skill is from syag {installed}, but the package is "
                 f"{__version__} (older). Upgrade the package "
-                f"(e.g. 'uv tool upgrade syag' or 'pip install -U syag'); "
+                f"(use the official source checkout or verified Syag release); "
                 f"running 'syag install' would downgrade the skill.",
                 file=sys.stderr,
             )

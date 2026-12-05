@@ -1479,7 +1479,24 @@ def _is_get_section_tool_line(line: str) -> bool:
 # baseline. Each predicate documents one sanctioned change-class; a blank line is
 # allowed because the multi-line fix blocks insert spacing. Anything else failing
 # all of these is an unsanctioned drift the round-trip must catch.
+
+def _is_prepublication_install_line(line: str) -> bool:
+    """Permit only the official-source bootstrap substitutions before registry publication."""
+    stripped = line.strip()
+    old_lines = {
+        '_UV_PY=$(uv tool run --from syag python -c "import sys; print(sys.executable)" 2>/dev/null)',
+        'uv tool install --upgrade syag -q 2>&1 | tail -3',
+        '"$PYTHON" -m pip install syag -q 2>/dev/null ' + chr(92),
+        '|| "$PYTHON" -m pip install syag -q --break-system-packages 2>&1 | tail -3',
+        '_UV_PY="$(uv tool dir 2>/dev/null)/syag/bin/python"; [ -x "$_UV_PY" ] || _UV_PY=""',
+        'uv tool install --upgrade "syag @ git+https://github.com/TheHalfMoon/Syag.git@main" -q 2>&1 | tail -3',
+        '"$PYTHON" -m pip install "syag @ git+https://github.com/TheHalfMoon/Syag.git@main" -q',
+    }
+    return stripped in old_lines
+
+
 _SANCTIONED_MONOLITH_DIFFS = (
+    _is_prepublication_install_line,
     _is_enum_line,
     _is_frontmatter_description_line,
     _is_chunk_cleanup_line,

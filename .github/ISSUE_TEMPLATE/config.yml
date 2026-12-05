@@ -3,12 +3,9 @@ contact_links:
   - name: Security policy
     url: https://github.com/TheHalfMoon/Syag/security/policy
     about: Please report vulnerabilities privately using the security policy.
-  - name: Discord community
-    url: https://discord.gg/syag
-    about: Join the Discord to ask questions and discuss ideas in real time.
   - name: 📖 Documentation
     url: https://github.com/TheHalfMoon/Syag/tree/main/docs
     about: Check the docs (guides, command reference, integrations) before opening an issue.
   - name: 🤝 Contributing guide
-    url: https://github.com/TheHalfMoon/Syag/blob/v8/CONTRIBUTING.md
+    url: https://github.com/TheHalfMoon/Syag/blob/main/CONTRIBUTING.md
     about: Read the development and contribution guidelines before opening a pull request.

@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --from syag[sql,mcp]==0.9.126 syag hook-guard search",
+            "command": "uvx --from \"syag[sql,mcp] @ git+https://github.com/TheHalfMoon/Syag.git@v0.1.0\" syag hook-guard search",
             "timeout": 10
           }
         ]
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --from syag[sql,mcp]==0.9.126 syag hook-guard read",
+            "command": "uvx --from \"syag[sql,mcp] @ git+https://github.com/TheHalfMoon/Syag.git@v0.1.0\" syag hook-guard read",
             "timeout": 10
           }
         ]
@@ -28,7 +28,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uvx --from syag[sql,mcp]==0.9.126 syag hook-guard compact",
+            "command": "uvx --from \"syag[sql,mcp] @ git+https://github.com/TheHalfMoon/Syag.git@v0.1.0\" syag hook-guard compact",
             "timeout": 10
           }
         ]

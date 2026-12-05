@@ -22,24 +22,26 @@ def sync_manifests(version: str | None = None, root: Path | None = None) -> list
     """Update plugin manifest versions, uvx pin args, and bundled skills/ directory."""
     repo = root or ROOT
     ver = version or read_package_version(repo / "pyproject.toml")
-    pkg_spec = f"syag[sql,mcp]=={ver}"
+    pkg_spec = f"syag[sql,mcp] @ git+https://github.com/TheHalfMoon/Syag.git@v{ver}"
     updated: list[Path] = []
 
     marketplace_path = repo / ".claude-plugin" / "marketplace.json"
     marketplace = json.loads(marketplace_path.read_text(encoding="utf-8"))
+    marketplace["owner"]["name"] = "TheHalfMoon"
     marketplace["metadata"]["version"] = ver
     for plugin in marketplace.get("plugins", []):
         if plugin.get("name") == "syag":
             plugin["version"] = ver
-    marketplace_path.write_text(json.dumps(marketplace, indent=2) + "\n", encoding="utf-8")
+    marketplace_path.write_text(json.dumps(marketplace, indent=2) + "\n", encoding="utf-8", newline="\n")
     updated.append(marketplace_path)
 
     for rel in (".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
         p = repo / rel
         data = json.loads(p.read_text(encoding="utf-8"))
         data["version"] = ver
+        data["author"]["name"] = "TheHalfMoon"
         data["mcpServers"]["syag"]["args"] = ["--from", pkg_spec, "syag-mcp"]
-        p.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        p.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
         updated.append(p)
 
     hooks_path = repo / "hooks" / "hooks.json"
@@ -48,12 +50,15 @@ def sync_manifests(version: str | None = None, root: Path | None = None) -> list
         for entry in event_entries:
             for hook in entry.get("hooks", []):
                 cmd = hook.get("command", "")
-                hook["command"] = re.sub(
-                    r"syag\[sql,mcp\]==\S+",
-                    pkg_spec,
-                    cmd,
+                pattern = (
+                    r'(?<=--from )(?:"syag\[sql,mcp\] @ git\+https://github\.com/'
+                    r'TheHalfMoon/Syag\.git@v[^"]+"|syag\[sql,mcp\]==\S+)'
                 )
-    hooks_path.write_text(json.dumps(hooks_data, indent=2) + "\n", encoding="utf-8")
+                replacement, count = re.subn(pattern, lambda _: f'"{pkg_spec}"', cmd)
+                if count != 1:
+                    raise ValueError(f"Expected one Syag package source in hook: {cmd}")
+                hook["command"] = replacement
+    hooks_path.write_text(json.dumps(hooks_data, indent=2) + "\n", encoding="utf-8", newline="\n")
     updated.append(hooks_path)
 
     skill_dst = repo / "skills" / "syag"

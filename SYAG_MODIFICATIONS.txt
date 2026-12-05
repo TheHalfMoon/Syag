@@ -1686,3 +1686,5 @@ tools/skillgen/baselines/47042beb05d1f6dd2186c0c499ae2840ce604ead/syag/skill-tra
 tools/skillgen/baselines/47042beb05d1f6dd2186c0c499ae2840ce604ead/syag/skill-vscode.md
 tools/skillgen/baselines/47042beb05d1f6dd2186c0c499ae2840ce604ead/syag/skill-windows.md
 tools/skillgen/baselines/47042beb05d1f6dd2186c0c499ae2840ce604ead/syag/skill.md
+
+Release preparation: set the first Syag version to 0.1.0, sync native plugin artifacts, avoid unverified registry bootstrap and Discord URLs, gate publication, prepare cross-platform CI, harden XML parsers and require authenticated non-loopback MCP HTTP.

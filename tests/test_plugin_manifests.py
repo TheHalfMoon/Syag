@@ -14,11 +14,12 @@ from scripts.sync_plugin_manifests import read_package_version, sync_manifests  
 
 def test_plugin_manifests_exist_and_pin_package_version():
     version = read_package_version(REPO_ROOT / "pyproject.toml")
-    expected_pkg = f"syag[sql,mcp]=={version}"
+    expected_pkg = f"syag[sql,mcp] @ git+https://github.com/TheHalfMoon/Syag.git@v{version}"
 
     marketplace = json.loads((REPO_ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
     assert marketplace["name"] == "syag"
     assert marketplace["metadata"]["version"] == version
+    assert marketplace["owner"]["name"] == "TheHalfMoon"
     plugin_entries = [p for p in marketplace["plugins"] if p["name"] == "syag"]
     assert len(plugin_entries) == 1
     assert plugin_entries[0]["version"] == version
@@ -28,6 +29,7 @@ def test_plugin_manifests_exist_and_pin_package_version():
         manifest = json.loads((REPO_ROOT / rel).read_text(encoding="utf-8"))
         assert manifest["name"] == "syag"
         assert manifest["version"] == version
+        assert manifest["author"]["name"] == "TheHalfMoon"
         assert manifest["skills"] == "./skills/"
         assert manifest["hooks"] == "./hooks/hooks.json"
         mcp = manifest["mcpServers"]["syag"]
@@ -38,20 +40,20 @@ def test_plugin_manifests_exist_and_pin_package_version():
 
 def test_plugin_hooks_json_matches_expected_matchers_and_version():
     version = read_package_version(REPO_ROOT / "pyproject.toml")
-    expected_pkg = f"syag[sql,mcp]=={version}"
+    expected_pkg = f"syag[sql,mcp] @ git+https://github.com/TheHalfMoon/Syag.git@v{version}"
     hooks_doc = json.loads((REPO_ROOT / "hooks" / "hooks.json").read_text(encoding="utf-8"))
     hooks = hooks_doc["hooks"]
 
     pre_matchers = {entry["matcher"]: entry["hooks"][0] for entry in hooks["PreToolUse"]}
     assert set(pre_matchers) == {"Bash|Grep", "Read|Glob"}
-    assert pre_matchers["Bash|Grep"]["command"] == f"uvx --from {expected_pkg} syag hook-guard search"
-    assert pre_matchers["Read|Glob"]["command"] == f"uvx --from {expected_pkg} syag hook-guard read"
+    assert pre_matchers["Bash|Grep"]["command"] == f'uvx --from "{expected_pkg}" syag hook-guard search'
+    assert pre_matchers["Read|Glob"]["command"] == f'uvx --from "{expected_pkg}" syag hook-guard read'
     assert pre_matchers["Bash|Grep"]["timeout"] == 10
     assert pre_matchers["Read|Glob"]["timeout"] == 10
 
     session_matchers = {entry["matcher"]: entry["hooks"][0] for entry in hooks["SessionStart"]}
     assert set(session_matchers) == {"compact"}
-    assert session_matchers["compact"]["command"] == f"uvx --from {expected_pkg} syag hook-guard compact"
+    assert session_matchers["compact"]["command"] == f'uvx --from "{expected_pkg}" syag hook-guard compact'
     assert session_matchers["compact"]["timeout"] == 10
 
 
@@ -81,9 +83,9 @@ def test_sync_manifests_bumps_versions_in_isolated_copy(tmp_path):
 
     assert json.loads((tmp_path / ".claude-plugin" / "marketplace.json").read_text())["metadata"]["version"] == "9.9.9"
     assert json.loads((tmp_path / ".claude-plugin" / "plugin.json").read_text())["mcpServers"]["syag"]["args"] == [
-        "--from", "syag[sql,mcp]==9.9.9", "syag-mcp"
+        "--from", "syag[sql,mcp] @ git+https://github.com/TheHalfMoon/Syag.git@v9.9.9", "syag-mcp"
     ]
     assert json.loads((tmp_path / ".codex-plugin" / "plugin.json").read_text())["version"] == "9.9.9"
     hooks_text = (tmp_path / "hooks" / "hooks.json").read_text()
-    assert "syag[sql,mcp]==9.9.9" in hooks_text
+    assert "syag[sql,mcp] @ git+https://github.com/TheHalfMoon/Syag.git@v9.9.9" in hooks_text
     assert (tmp_path / "skills" / "syag" / "SKILL.md").exists()

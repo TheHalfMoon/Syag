@@ -1,9 +1,9 @@
 {
   "name": "syag",
-  "version": "0.9.126",
+  "version": "0.1.0",
   "description": "Turn any folder of code, docs, papers, images, or videos into a queryable knowledge graph with AST parsing, Leiden community detection, and local MCP tools.",
   "author": {
-    "name": "Syag Labs",
+    "name": "TheHalfMoon",
     "url": "https://github.com/TheHalfMoon/Syag"
   },
   "repository": "https://github.com/TheHalfMoon/Syag",
@@ -16,7 +16,7 @@
       "command": "uvx",
       "args": [
         "--from",
-        "syag[sql,mcp]==0.9.126",
+        "syag[sql,mcp] @ git+https://github.com/TheHalfMoon/Syag.git@v0.1.0",
         "syag-mcp"
       ]
     }

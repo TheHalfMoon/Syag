@@ -7,8 +7,7 @@ body:
         [docs](https://github.com/TheHalfMoon/Syag/tree/main/docs) and search existing
         [discussions](https://github.com/TheHalfMoon/Syag/discussions)
         and [issues](https://github.com/TheHalfMoon/Syag/issues) — your
-        question may already be answered. For real-time help, join the
-        [Discord](https://discord.gg/syag). If you have found a bug, please
+        question may already be answered. If you have found a bug, please
         open an issue instead so it can be tracked.
   - type: textarea
     id: question

@@ -1,19 +1,16 @@
 name: Publish to PyPI
 
 # Publishes syag to PyPI via OpenID Connect (trusted publishing) — no API
-# token or password. Fires when a GitHub Release is published (i.e. after
-# `gh release create ... --latest`), builds the sdist + wheel, guards that the
-# package version matches the release tag, then uploads with an OIDC token.
+# token or password. Requires an approved manual dispatch on a version tag,
+# validates the package version, then builds and uploads the artifacts.
 #
 # One-time PyPI setup (Manage project -> Publishing -> Add a GitHub publisher):
 #   Owner:            TheHalfMoon
-#   Repository:       syag
+#   Repository:       Syag
 #   Workflow name:    publish.yml
 #   Environment name: pypi
 on:
-  release:
-    types: [published]
-  # Manual re-run escape hatch (still requires the release tag to be checked out).
+  # Manual approval only, after package ownership and qualification are verified.
   workflow_dispatch:
 
 permissions:
@@ -22,6 +19,7 @@ permissions:
 jobs:
   publish:
     name: Build and publish syag
+    if: github.repository == 'TheHalfMoon/Syag' && vars.SYAG_PYPI_PUBLISH_APPROVED == 'true' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -38,7 +36,6 @@ jobs:
         run: uv build --sdist --wheel
 
       - name: Guard — package version must match the release tag
-        if: github.event_name == 'release'
         run: |
           VERSION=$(grep -m1 '^version = ' pyproject.toml | sed -E 's/^version = "(.*)"/\1/')
           TAG="${GITHUB_REF_NAME#v}"

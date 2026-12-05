@@ -68,7 +68,7 @@ PYTHON=""
 SYAG_BIN=$(which syag 2>/dev/null)
 # 1. uv tool installs — most reliable on modern Mac/Linux
 if [ -z "$PYTHON" ] && command -v uv >/dev/null 2>&1; then
-    _UV_PY=$(uv tool run --from syag python -c "import sys; print(sys.executable)" 2>/dev/null)
+    _UV_PY="$(uv tool dir 2>/dev/null)/syag/bin/python"; [ -x "$_UV_PY" ] || _UV_PY=""
     if [ -n "$_UV_PY" ]; then PYTHON="$_UV_PY"; fi
 fi
 # 2. Read shebang from syag binary (pipx and direct pip installs)
@@ -83,12 +83,11 @@ fi
 if [ -z "$PYTHON" ]; then PYTHON="python3"; fi
 if ! "$PYTHON" -c "import syag" 2>/dev/null; then
     if command -v uv >/dev/null 2>&1; then
-        uv tool install --upgrade syag -q 2>&1 | tail -3
-        _UV_PY=$(uv tool run --from syag python -c "import sys; print(sys.executable)" 2>/dev/null)
+        uv tool install --upgrade "syag @ git+https://github.com/TheHalfMoon/Syag.git@main" -q 2>&1 | tail -3
+        _UV_PY="$(uv tool dir 2>/dev/null)/syag/bin/python"; [ -x "$_UV_PY" ] || _UV_PY=""
         if [ -n "$_UV_PY" ]; then PYTHON="$_UV_PY"; fi
     else
-        "$PYTHON" -m pip install syag -q 2>/dev/null \
-          || "$PYTHON" -m pip install syag -q --break-system-packages 2>&1 | tail -3
+        "$PYTHON" -m pip install "syag @ git+https://github.com/TheHalfMoon/Syag.git@main" -q
     fi
 fi
 # Write interpreter path for all subsequent steps (persists across invocations)

@@ -314,3 +314,17 @@ def test_pom_inherits_groupid_and_resolves_properties(tmp_path):
                  if d.get("relation") == "depends_on"}
     assert frozenset(("org.acme:acme-server", "org.acme:acme-rsc")) in dep_edges
     assert frozenset(("org.acme:acme-web", "org.acme:acme-server")) in dep_edges
+
+def test_pom_entity_declaration_is_rejected(tmp_path):
+    from syag.manifest_ingest import extract_package_manifest
+
+    p = tmp_path / "pom.xml"
+    p.write_text(
+        '<!DOCTYPE project [<!ENTITY pkg "expanded">]>'
+        '<project><artifactId>&pkg;</artifactId></project>',
+        encoding="utf-8",
+    )
+    result = extract_package_manifest(p)
+    assert result["nodes"] == []
+    assert result["edges"] == []
+    assert "error" in result
