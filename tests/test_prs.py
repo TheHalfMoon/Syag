@@ -857,3 +857,13 @@ class TestGhCwdOutsideRepo:
         assert branch == "v8"
         kwargs = mock_run.call_args.kwargs
         assert kwargs.get("cwd") == str(tmp_path)
+
+def test_gh_permission_denied_is_unavailable(monkeypatch):
+    """An inaccessible executable is not a successful gh invocation."""
+    from syag.prs import _gh
+
+    def denied(*args, **kwargs):
+        raise PermissionError("gh cannot be executed")
+
+    monkeypatch.setattr("syag.prs.subprocess.run", denied)
+    assert _gh("repo", "view") is None

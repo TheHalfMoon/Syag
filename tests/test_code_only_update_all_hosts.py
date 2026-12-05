@@ -157,8 +157,15 @@ def _env() -> dict[str, str]:
     # a comment with `syag update`. With syag on PATH (uv run, pipx) bash runs it and
     # pastes its output into the Python source. That is a separate bug in the skills; this
     # test checks the code-only route, so keep syag off PATH for the blocks it runs.
-    path = os.pathsep.join(p for p in os.environ.get("PATH", "").split(os.pathsep)
-                           if not (Path(p) / "syag").exists())
+    entries = []
+    for p in os.environ.get("PATH", "").split(os.pathsep):
+        try:
+            if not (Path(p) / "syag").exists() and not (Path(p) / "syag.exe").exists():
+                entries.append(p)
+        except PermissionError:
+            # WSL may inherit inaccessible Windows system directories.
+            continue
+    path = os.pathsep.join(entries)
     return {**os.environ, "PATH": path, "PYTHONPATH": str(REPO_ROOT)}
 
 

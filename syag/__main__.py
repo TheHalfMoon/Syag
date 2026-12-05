@@ -224,7 +224,7 @@ def _check_skill_version(skill_dst: Path, platform_names: "list[str] | None" = N
             # skill. The real fix is to upgrade the package (#1568). Common for a stale
             # `uv tool` CLI, or a contributor whose dev checkout stamped a newer skill.
             print(
-                f"  warning: skill is from syag {installed}, but the package is "
+                f"  warning: skill at {skill_dst.parent} is from syag {installed}, but the package is "
                 f"{__version__} (older). Upgrade the package "
                 f"(use the official source checkout or verified Syag release); "
                 f"running 'syag install' would downgrade the skill.",

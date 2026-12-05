@@ -27,14 +27,14 @@ def _stale(tmp_path):
     d = tmp_path / "skills" / "syag"
     d.mkdir(parents=True)
     (d / "SKILL.md").write_text("---\nname: syag\n---\nbody\n", encoding="utf-8")
-    (d / ".syag_version").write_text("0.8.36", encoding="utf-8")
+    (d / ".syag_version").write_text("0.0.0", encoding="utf-8")
     return d / "SKILL.md"
 
 
 def test_the_warning_names_the_stale_destination_and_the_exact_command(tmp_path, capsys):
     mainmod._check_skill_version(_stale(tmp_path), platform_names=["antigravity"])
     err = capsys.readouterr().err
-    assert "0.8.36" in err and __version__ in err
+    assert "0.0.0" in err and __version__ in err
     assert str(tmp_path / "skills" / "syag") in err, "the stale path must be named"
     assert "syag install --platform antigravity" in err
     assert "only the detected platform" in err
@@ -98,3 +98,14 @@ def test_the_version_stamp_is_written_beside_the_skill(sandbox_home):
     _copy_skill_file("claude")
     dst = _platform_skill_destination("claude")
     assert (dst.parent / ".syag_version").read_text(encoding="utf-8") == __version__
+
+def test_newer_skill_warning_identifies_destination_without_recommending_downgrade(tmp_path, capsys):
+    skill = _stale(tmp_path)
+    (skill.parent / ".syag_version").write_text("999.0.0", encoding="utf-8")
+    mainmod._check_skill_version(skill, platform_names=["antigravity"])
+    err = capsys.readouterr().err
+    assert str(skill.parent) in err
+    assert "999.0.0" in err and __version__ in err
+    assert "Upgrade the package" in err
+    assert "would downgrade" in err
+    assert "syag install --platform antigravity" not in err

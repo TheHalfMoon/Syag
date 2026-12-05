@@ -158,7 +158,7 @@ def _gh(*args: str, cwd: str | Path | None = None) -> list | dict | None:
         if result.returncode != 0:
             return None
         return json.loads(result.stdout)
-    except (subprocess.TimeoutExpired, json.JSONDecodeError, FileNotFoundError):
+    except (subprocess.TimeoutExpired, json.JSONDecodeError, OSError):
         return None
 
 

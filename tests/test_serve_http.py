@@ -376,6 +376,15 @@ def test_pr_tool_failure_sets_iserror(tmp_path, monkeypatch):
         raise RuntimeError("gh CLI not found or not authenticated. Run: gh auth login")
 
     monkeypatch.setattr(prs_mod, "fetch_prs", _boom)
+    # Force the actual subprocess failure mode, without depending on the host gh.
+    original_run = prs_mod.subprocess.run
+
+    def _denied(*a, **k):
+        if a and isinstance(a[0], (list, tuple)) and a[0][0] == "gh":
+            raise PermissionError("gh cannot be executed")
+        return original_run(*a, **k)
+
+    monkeypatch.setattr(prs_mod.subprocess, "run", _denied)
 
     app = serve_mod._build_http_app(_graph_file(tmp_path), json_response=True)
     with _client(app) as client:

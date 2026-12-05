@@ -1,6 +1,9 @@
 """Tests for syag.wiki — Wikipedia-style article generation."""
 import os
 import re
+from types import SimpleNamespace
+from syag import paths as paths_mod
+from syag import wiki as wiki_mod
 import pytest
 from pathlib import Path
 import networkx as nx
@@ -71,10 +74,23 @@ def test_to_wiki_god_node_article_created(tmp_path):
     assert (tmp_path / "parse.md").exists()
 
 
-@pytest.mark.skipif(os.name == "nt", reason="NAME_MAX budget is the POSIX branch")
+def _mock_posix_name_max(monkeypatch, name_max):
+    """Emulate POSIX only while computing the budget; keep real filesystem writes."""
+    real_budget = paths_mod.stem_filename_budget
+
+    def budget(*args, **kwargs):
+        with monkeypatch.context() as m:
+            m.setattr(paths_mod, "os", SimpleNamespace(
+                name="posix", pathconf=lambda _path, _name: name_max,
+            ))
+            return real_budget(*args, **kwargs)
+
+    monkeypatch.setattr(wiki_mod, "stem_filename_budget", budget)
+
+
 def test_to_wiki_respects_target_filesystem_name_max(tmp_path, monkeypatch):
     """#2109: article filenames honor a lower runtime NAME_MAX such as eCryptfs."""
-    monkeypatch.setattr(os, "pathconf", lambda _path, _name: 143)
+    _mock_posix_name_max(monkeypatch, 143)
     gods = [{"id": "n1", "label": "g" * 170, "degree": 2}]
 
     to_wiki(
@@ -89,13 +105,13 @@ def test_to_wiki_respects_target_filesystem_name_max(tmp_path, monkeypatch):
     assert article_names
     assert max(len(name.encode("utf-8")) for name in article_names) <= 143
     for article in tmp_path.glob("*.md"):
-        for _, target in _inline_links(article.read_text()):
+        for _, target in _inline_links(article.read_text(encoding="utf-8")):
             assert (tmp_path / target).exists(), (article.name, target)
 
 
 def test_to_wiki_multibyte_labels_fit_target_filesystem_name_max(tmp_path, monkeypatch):
     """The NAME_MAX budget is in bytes, so multibyte labels must be capped in bytes."""
-    monkeypatch.setattr(os, "pathconf", lambda _path, _name: 143)
+    _mock_posix_name_max(monkeypatch, 143)
     gods = [{"id": "n1", "label": "神" * 100, "degree": 2}]
 
     to_wiki(
@@ -110,7 +126,7 @@ def test_to_wiki_multibyte_labels_fit_target_filesystem_name_max(tmp_path, monke
     assert article_names
     assert max(len(name.encode("utf-8")) for name in article_names) <= 143
     for article in tmp_path.glob("*.md"):
-        for _, target in _inline_links(article.read_text()):
+        for _, target in _inline_links(article.read_text(encoding="utf-8")):
             assert (tmp_path / target).exists(), (article.name, target)
 
 
