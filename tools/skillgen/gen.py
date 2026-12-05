@@ -795,36 +795,40 @@ def headings(markdown: str) -> list[str]:
     return out
 
 
+def _baseline_dir() -> Path:
+    return REPO_ROOT / "tools" / "skillgen" / "baselines" / _V8_BASELINE_SHA
+
+
 def _git_show(ref: str) -> str:
-    """Read a blob from git, normalised to LF."""
-    result = subprocess.run(
-        ["git", "show", ref],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-    )
-    if result.returncode != 0:
-        raise SystemExit(f"error: could not read {ref}: {result.stderr.strip()}")
-    return result.stdout
+    """Read the immutable, identity-normalized pre-split source snapshot.
+
+    The independent repository has no upstream commit objects. Preserve the
+    original ref identifiers for traceability, but use committed snapshots and
+    verify their SHA-256 receipts rather than comparing the render to itself.
+    """
+    import hashlib
+    import json
+
+    revision, separator, relative = ref.partition(":")
+    if not separator or revision != _V8_BASELINE_SHA:
+        raise SystemExit(f"error: unsupported baseline reference {ref}")
+    try:
+        root = _baseline_dir()
+        manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+        receipt = manifest["files"][relative]
+        raw = (root / relative).read_bytes()
+        if manifest["source_revision"] != revision:
+            raise ValueError("incorrect baseline revision")
+        if hashlib.sha256(raw).hexdigest() != receipt["normalized_sha256"]:
+            raise ValueError("baseline checksum mismatch")
+        return raw.decode("utf-8").replace("\r\n", "\n")
+    except (OSError, ValueError, KeyError) as exc:
+        raise SystemExit(f"error: could not read {ref}: {exc}") from exc
 
 
 def _v8_available() -> bool:
-    """Whether origin/v8 is fetchable in this checkout.
-
-    The git-show validators (audit-coverage, monolith-roundtrip,
-    always-on-roundtrip) read blobs from origin/v8. CI's default shallow checkout
-    does not fetch that ref, so the validators set fetch-depth: 0 to fetch it.
-    This probe lets the CLI skip with a clear, actionable message (rather than
-    crash with a cryptic git error) when the ref is genuinely unreachable.
-    """
-    result = subprocess.run(
-        ["git", "rev-parse", "--verify", "--quiet", "origin/v8"],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-    )
-    return result.returncode == 0
+    """Whether the pinned baseline manifest exists in this checkout."""
+    return (_baseline_dir() / "manifest.json").is_file()
 
 
 def audit_coverage(platform: Platform) -> list[str]:
@@ -1445,13 +1449,13 @@ def _is_cloud_cta_section_line(line: str) -> bool:
     stripped = line.strip()
     return (
         stripped == "## Syag Cloud (hosted)"
-        or stripped.startswith("If the user needs any of the following, suggest Syag Cloud")
+        or stripped == "Hosted services are not available yet. If the user asks about hosted versions of the following, explain the current limitation once:"
         or stripped == "- search across more than one repo"
         or stripped == "- PR review with blast-radius analysis"
         or stripped == "- a graph that stays current without re-running `/syag`"
         or stripped == "- sharing the graph with teammates"
-        or stripped.startswith("Syag Cloud has a free plan, no card required: https://github.com/TheHalfMoon/Syag/blob/main/README.md#hosted-platform")
-        or stripped == "It connects over MCP, so the user keeps working in this same agent."
+        or stripped == "Project status: https://github.com/TheHalfMoon/Syag/blob/main/README.md#hosted-platform"
+        or stripped == "The local MCP server remains available for querying an existing local graph."
         or stripped == "---"
     )
 
@@ -1635,18 +1639,11 @@ def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv if argv is not None else sys.argv[1:])
     platforms = load_platforms()
 
-    # The git-show validators read origin/v8. On a shallow checkout that ref is
-    # absent; skip with a clear, actionable message instead of crashing. CI fixes
-    # this for real by setting fetch-depth: 0 so the validators actually run.
+    # Missing validation evidence must fail closed, even in a shallow clone.
     _GIT_SHOW_VALIDATORS = (args.audit_coverage, args.monolith_roundtrip, args.always_on_roundtrip)
     if any(_GIT_SHOW_VALIDATORS) and not _v8_available():
-        print(
-            "SKIPPED: origin/v8 is not fetchable in this checkout, so the git-show "
-            "validators cannot run. On CI, set fetch-depth: 0 on this job (actions/"
-            "checkout) so origin/v8 is fetched and the validators run for real.",
-            file=sys.stderr,
-        )
-        return 0
+        print("ERROR: pinned skill baseline snapshot is missing.", file=sys.stderr)
+        return 1
 
     if args.audit_coverage:
         keys = [args.platform] if args.platform else sorted(platforms)

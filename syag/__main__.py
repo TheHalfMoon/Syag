@@ -1104,7 +1104,7 @@ def _run_cli() -> None:
         print("  devin install           write skill to ~/.config/devin/skills/syag/ (Devin CLI)")
         print("  devin uninstall         remove skill from ~/.config/devin/skills/syag/")
         print()
-        print("Prefer a hosted version? Syag Cloud has a free plan, no card required:")
+        print("Syag hosted services are not available yet. Project status:")
         print("https://github.com/TheHalfMoon/Syag/blob/main/README.md#hosted-platform")
         print()
         return

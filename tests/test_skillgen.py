@@ -913,24 +913,25 @@ def test_audit_catches_a_dropped_non_allowlisted_heading():
     assert homes == [], "a dropped, non-allowlisted heading should have no home"
 
 
-def test_git_show_validators_skip_cleanly_without_origin_v8(monkeypatch, tmp_path, capsys):
-    """On a shallow checkout (no origin/v8) the validators skip with exit 0.
-
-    CI sets fetch-depth: 0 so they run for real; this guards the fallback so a
-    shallow clone gets a clear message instead of a crash.
-    """
-    import subprocess as sp
-
-    repo = tmp_path / "shallow"
-    repo.mkdir()
-    sp.run(["git", "init", "-q", str(repo)], check=True)
-    monkeypatch.setattr(gen, "REPO_ROOT", repo)
+def test_baseline_validators_fail_closed_without_snapshot(monkeypatch, tmp_path, capsys):
+    """A clone missing the immutable baseline must not pass validation."""
+    monkeypatch.setattr(gen, "REPO_ROOT", tmp_path)
     assert gen._v8_available() is False
     for flag in ("--audit-coverage", "--monolith-roundtrip", "--always-on-roundtrip"):
-        assert gen.main([flag]) == 0
-    out = capsys.readouterr()
-    assert "SKIPPED" in out.err
-    assert "fetch-depth: 0" in out.err
+        assert gen.main([flag]) == 1
+    assert "baseline snapshot is missing" in capsys.readouterr().err
+
+
+def test_baseline_receipts_detect_modified_snapshot(monkeypatch, tmp_path):
+    import shutil
+    target = tmp_path / "tools" / "skillgen" / "baselines" / gen._V8_BASELINE_SHA
+    shutil.copytree(gen._baseline_dir(), target)
+    monkeypatch.setattr(gen, "REPO_ROOT", tmp_path)
+    p = target / "syag" / "skill.md"
+    p.write_bytes(p.read_bytes() + b"\nchanged\n")
+    import pytest
+    with pytest.raises(SystemExit, match="baseline checksum mismatch"):
+        gen._git_show(gen._v8_baseline_ref("claude"))
 
 
 def test_audit_allowlist_documents_only_consolidations():

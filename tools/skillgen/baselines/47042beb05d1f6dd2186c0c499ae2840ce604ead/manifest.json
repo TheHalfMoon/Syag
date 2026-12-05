@@ -1,0 +1,69 @@
+{
+  "source_revision": "47042beb05d1f6dd2186c0c499ae2840ce604ead",
+  "files": {
+    "syag/__main__.py": {
+      "source_sha256": "8ff4de6f6e5ac578ac940ff96e0079a33fcd293d6e07366168fd0d379699494f",
+      "normalized_sha256": "987d3e56c9e2ce7d6bd7efabe2385d81861131576e8ba7481f2c76670c760193"
+    },
+    "syag/skill-aider.md": {
+      "source_sha256": "3d8d0a0c4f5452b860809518a99ee325a325fa1ff3314708021ed9a7f581ad55",
+      "normalized_sha256": "67cdaf4fb856bf5544e4c27add614fcc4681e12212e4f8d0494a610b4a0c3c9c"
+    },
+    "syag/skill-amp.md": {
+      "source_sha256": "e945acfa0e032593cc05e9280dc3a7d900e0cc87a506003d8f79a60fac83e399",
+      "normalized_sha256": "37b1f8d5d08448dd04d33a1a28e811dfd08edff7e15bd65b7ffeb32277fb457b"
+    },
+    "syag/skill-claw.md": {
+      "source_sha256": "5708c38f1662baf0ec0fa44e9a10d66e367395d2addadf981a5f2d10ce87cff4",
+      "normalized_sha256": "4efd21844254a7d03f7c6d6b39f2e58b3892092b56dc255c08fd95833afb9108"
+    },
+    "syag/skill-codex.md": {
+      "source_sha256": "474506aceae8b702f137ae786de3afa2b5edfbbf133722622f143c86935da777",
+      "normalized_sha256": "9577277d242810ae6e44e93ff92489e43bf8131b8509c245a383eac0b646db0d"
+    },
+    "syag/skill-copilot.md": {
+      "source_sha256": "0f05e2617dc378b31bd79ade0c8c3ec4b99e5bd073515c88d2d3447348e534d3",
+      "normalized_sha256": "9bfa264108f5bb8520dcf3a04145dc4587e707b354684546b15ae147d6810550"
+    },
+    "syag/skill-devin.md": {
+      "source_sha256": "2a1f456d666527cb9bc257fd285df10175e8ca68804ab4bfb44cf4e93b7e166d",
+      "normalized_sha256": "da7943509ddfb58f09f7d66f68ed84fa0d509066d246b6d48a16bd1895bc8925"
+    },
+    "syag/skill-droid.md": {
+      "source_sha256": "b28f2fd00c1c01c52c421a79dd9ea536332a2f54cbe68733a24aaee0357ca6d1",
+      "normalized_sha256": "3bd23a81194e41afc56f899e5677e7fe4ab401e8f8712893d44597835be933cb"
+    },
+    "syag/skill-kilo.md": {
+      "source_sha256": "398641e30c4d64a51c6323d4e7dd36561bb1f03e76a9021439aa1d9b8a086956",
+      "normalized_sha256": "7e076f7191edbfa2dac99ee7d5b95428e694fde0782ce233acd8f7d0a57dab39"
+    },
+    "syag/skill-kiro.md": {
+      "source_sha256": "adc97c1dec06fb5edd2d75aa0481181ce4d13d79b859949899bd5da97dba4b51",
+      "normalized_sha256": "3b057ac65ef03ba0627117ce24cbb5c73ff67b44de8326a270014830825f0235"
+    },
+    "syag/skill-opencode.md": {
+      "source_sha256": "11eb30ab5a52234ff6198dbeebd655cc5d7bff5079d884339feacda22feea811",
+      "normalized_sha256": "551f07935a14ee62f8f8a474cc9efe0cd804e6ae5031681aa5071b3ea2aee666"
+    },
+    "syag/skill-pi.md": {
+      "source_sha256": "87b938a54676fa7693b86acff0a8c6e07818d0492502a54cdf0bc32cdc1bea01",
+      "normalized_sha256": "f599d70bf8a243d2789d6e3ede14d03883d3c1db6dc47b9ac7fab562e40e29e0"
+    },
+    "syag/skill-trae.md": {
+      "source_sha256": "36dcfa60df065849d10ead9eaa9ab0746a3fc7738565a97479dcd3ebe4fb3624",
+      "normalized_sha256": "f98866a51718da9d2a9a0eb1648cad7f12b10fbb59ea7d767673e76893836ffb"
+    },
+    "syag/skill-vscode.md": {
+      "source_sha256": "aec35362cb5266f7b00bff50b025ebd5d464548dd83835509ffe2b5c4cfbedb9",
+      "normalized_sha256": "db33755b6096aa78f513109b48ce11c9b592ac7175c07ee6b1847e600248c7cd"
+    },
+    "syag/skill-windows.md": {
+      "source_sha256": "df9280a50397221f19277e1dccb3712fd4c68c0c5ab6810d08fc92fd78212396",
+      "normalized_sha256": "18893a904f1f2887285b41f93c7d12ab267357770af9f59bad8dc07771b76be5"
+    },
+    "syag/skill.md": {
+      "source_sha256": "f98911f007a567007484f71f4a5754f9158360b55fe15a97431f2cf403af7095",
+      "normalized_sha256": "fd6cb785f9cc09e11f0045e036113cfe76ec7a33b6e4311c5f83e71e66a8f288"
+    }
+  }
+}

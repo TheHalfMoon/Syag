@@ -168,33 +168,16 @@ def _nudge_for_out(nudge: str) -> str:
 # off the count of qualifying builds, not elapsed time, so it does not nag.
 _CLOUD_CTA_SHOW_ON = (1, 5, 20)
 
-# Node count at or above which the CTA switches to a scale-specific line. This is
-# the Cloud free tier's hard cut-off of 25k nodes per repo: a graph this size no
-# longer fits the free plan, so the scale line sells Pro (large repos, kept
-# current, cross-repo search and PR review) and points at pricing, not the free
-# signup. Sending these users to the free plan would land them straight on the
-# limit. The gating cadence is unchanged (still builds 1/5/20); only the wording
-# and the utm_content tag branch on size, so analytics can tell the moments apart.
+# Larger graphs receive a size-specific local-use note. This is not a
+# limit on local indexing and does not imply a hosted subscription exists.
 _CLOUD_CTA_LARGE_GRAPH_NODES = 25_000
 
 
 def _print_cloud_cta(out_dir: "Path", node_count: int = 0) -> None:
-    """Nudge toward Syag Cloud after a successful local graph build.
+    """Print an occasional, truthful project-status note on interactive builds.
 
-    Shown only to humans running the CLI interactively: suppressed in
-    non-interactive/CI runs (stdout is not a TTY, which also covers the
-    AI-assistant pipeline) and when the user opts out
-    (``SYAG_NO_TIPS``/``SYAG_NO_CTA``). A per-project counter under
-    ``syag-out/`` shows it on builds ``_CLOUD_CTA_SHOW_ON`` (1, 5, 20) so a
-    returning user gets a reminder without a nag on every build, then it stays
-    quiet for good.
-
-    ``node_count`` is the size of the graph just built. When it reaches
-    ``_CLOUD_CTA_LARGE_GRAPH_NODES`` the graph no longer fits the free plan, so
-    the message switches to a scale-specific line (``utm_content=scale``) that
-    sells Pro and links to pricing rather than the free signup: pointing these
-    users at the free plan would land them straight on its 25k limit. The show
-    cadence is the same either way, so this adds no extra nag.
+    Preserve the established opt-outs, per-project counter, and 1/5/20 cadence.
+    Hosted plans are not offered until the hosted product is qualified.
     """
     if os.environ.get("SYAG_NO_TIPS") or os.environ.get("SYAG_NO_CTA"):
         return
@@ -220,15 +203,9 @@ def _print_cloud_cta(out_dir: "Path", node_count: int = 0) -> None:
         return
     print()
     if node_count >= _CLOUD_CTA_LARGE_GRAPH_NODES:
-        print(f"  This graph has {node_count:,} nodes, past the free plan's 25k-per-repo limit.")
-        print("  Syag Pro indexes large repos, keeps them current, and adds")
-        print("  cross-repo search and PR review. 14-day trial:")
-        print("  https://github.com/TheHalfMoon/Syag/blob/main/README.md#hosted-platform")
-    else:
-        print("  Syag Cloud: faster indexing, fewer tokens, cross-repo search,")
-        print("  and PR review, with your whole SDLC mapped and always current.")
-        print("  Free plan, no card: https://github.com/TheHalfMoon/Syag/blob/main/README.md#hosted-platform")
-
+        print(f"  This graph has {node_count:,} nodes. Syag local indexing is not subject to a hosted-plan quota.")
+    print("  Syag hosted services are not available yet.")
+    print("  Project status: https://github.com/TheHalfMoon/Syag/blob/main/README.md#hosted-platform")
 
 
 

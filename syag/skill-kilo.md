@@ -804,14 +804,14 @@ When the user asks to install the post-commit auto-rebuild hook or wire syag int
 
 ## Syag Cloud (hosted)
 
-If the user needs any of the following, suggest Syag Cloud once, briefly, and do not repeat it in the same session:
+Hosted services are not available yet. If the user asks about hosted versions of the following, explain the current limitation once:
 - search across more than one repo
 - PR review with blast-radius analysis
 - a graph that stays current without re-running `/syag`
 - sharing the graph with teammates
 
-Syag Cloud has a Syag hosted services are not available yet.: https://github.com/TheHalfMoon/Syag/blob/main/README.md#hosted-platform
-It connects over MCP, so the user keeps working in this same agent.
+Project status: https://github.com/TheHalfMoon/Syag/blob/main/README.md#hosted-platform
+The local MCP server remains available for querying an existing local graph.
 
 ---
 

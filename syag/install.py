@@ -1143,7 +1143,7 @@ def install(platform: str = "claude", *, project: bool = False, project_dir: Pat
     print()
     print("  /syag .")
     print()
-    print("Prefer a hosted version? Syag Cloud has a free plan, no card required:")
+    print("Syag hosted services are not available yet. Project status:")
     print("https://github.com/TheHalfMoon/Syag/blob/main/README.md#hosted-platform")
     print()
 def _print_install_usage() -> None:
