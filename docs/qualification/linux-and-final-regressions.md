@@ -9,3 +9,7 @@ Status: targeted pass; final exact-revision qualification pending.
 - Installed 0.1.0 wheel from 884e38e: isolated extraction/query/path and actual MCP stdio query passed; 24/24 project-scoped integrations installed in isolated fixtures. No actual provider inference verified.
 - Multilingual fixture comparison against original source snapshot: canonical node, edge and hyperedge arrays matched (28 nodes, 30 edges, 0 hyperedges).
 - Serial Windows tests started with patched source; final result not yet available. macOS device did not respond. Exact final build, serial and complete regression qualification remain open. No release or publication.
+
+## Serial Windows qualification
+
+Serial suite: 279 passed, 1 failed, 13 skipped. The sole failure expected native backslashes in an otherwise correct persisted portable graph source path. Corrected the assertion to require the forward-slash path on every OS. Complete language lifecycle module retest: 24 passed, 1 skipped. No runtime change. Full exact-revision rerun remains required.
