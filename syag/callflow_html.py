@@ -31,6 +31,7 @@ from datetime import datetime, timezone
 from html import escape
 
 from syag.paths import SYAG_OUT, SYAG_OUT_NAME
+from syag._vendor_scripts import vendor_script
 
 
 # ──────────────────────────────────────────────
@@ -1718,7 +1719,7 @@ def write_callflow_html(
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{escape(doc_title)}</title>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+{vendor_script("mermaid")}
 <style>
 {CSS}
 </style>

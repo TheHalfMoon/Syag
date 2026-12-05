@@ -92,3 +92,8 @@ def test_skill_artifact_ships_in_wheel(artifact: Path, wheel_namelist: set[str])
         f"`syag install` would hard-exit for this host. Check the "
         f"[tool.setuptools.package-data] globs in pyproject.toml."
     )
+
+def test_visualization_assets_ship_in_wheel(wheel_namelist):
+    expected = {f"syag/vendor/{p.name}" for p in (PKG / "vendor").iterdir()}
+    assert len(expected) == 5
+    assert expected <= wheel_namelist

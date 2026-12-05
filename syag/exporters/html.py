@@ -9,6 +9,7 @@ from syag.paths import write_text_atomic
 import json
 import networkx as nx
 from syag.security import sanitize_label
+from syag._vendor_scripts import vendor_script
 
 
 MAX_NODES_FOR_VIZ = 5_000
@@ -827,9 +828,7 @@ def to_html(
 <head>
 <meta charset="UTF-8">
 <title>syag - {title}</title>
-<script src="https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js"
-        integrity="sha384-Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1"
-        crossorigin="anonymous"></script>
+{vendor_script("vis-network")}
 {_html_styles()}
 <script id="syag-theme-init">
 // Apply the saved theme before first paint (#3894). No saved choice keeps the

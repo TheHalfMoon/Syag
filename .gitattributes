@@ -4,3 +4,5 @@
 worked/**/*.html linguist-vendored=true
 syag-out/**/*.html linguist-vendored=true
 *.html linguist-detectable=false
+# Preserve exact verified upstream asset bytes on every checkout.
+syag/vendor/* -text -diff

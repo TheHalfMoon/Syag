@@ -402,31 +402,29 @@ def test_to_html_neighbor_links_have_no_inline_onclick_xss():
     assert "closest('.neighbor-link')" in html
 
 
-def test_to_html_pins_visjs_version_with_sri():
-    """vis-network script tag must use a pinned versioned URL with a sha384
-    Subresource Integrity hash and crossorigin=anonymous. Without this,
-    a compromised CDN could ship arbitrary JavaScript into every rendered
-    graph viewer. The hash was verified against the upstream file at
-    https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js
-    (sha384-Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1).
-    Bumping the vis-network version MUST update both the URL and the hash.
-    """
+def test_to_html_embeds_pinned_visjs_without_network():
+    """Retain the exact previously SRI-pinned JS, but make the HTML standalone."""
+    import base64
+    import hashlib
+    import re
+
     G = make_graph()
     communities = cluster(G)
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "graph.html"
         to_html(G, communities, str(out))
-        content = out.read_text()
+        content = out.read_text(encoding="utf-8")
+    assert 'data-version="vis-network@9.1.6"' in content
+    asset = re.search(r'src="data:application/javascript;base64,([^"]+)"', content)
+    assert asset
+    assert hashlib.sha384(base64.b64decode(asset.group(1))).hexdigest() == hashlib.sha384(
+        (Path(__file__).resolve().parents[1] / "syag/vendor/vis-network-9.1.6.min.js").read_bytes()
+    ).hexdigest()
+    assert base64.b64encode(hashlib.sha384(base64.b64decode(asset.group(1))).digest()).decode() == (
+        "Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1"
+    )
+    assert not re.search(r'<script[^>]+src="https?://', content)
 
-    # Versioned URL — unversioned `vis-network/standalone/...` is rejected.
-    assert "vis-network@9.1.6/standalone/umd/vis-network.min.js" in content
-    assert "https://unpkg.com/vis-network/standalone" not in content
-
-    # SRI integrity attribute pinning the known-good hash.
-    assert 'integrity="sha384-Ux6phic9PEHJ38YtrijhkzyJ8yQlH8i/+buBR8s3mAZOJrP1gwyvAcIYl3GWtpX1"' in content
-
-    # crossorigin="anonymous" is required for SRI on cross-origin scripts.
-    assert 'crossorigin="anonymous"' in content
 
 def test_to_html_contains_search():
     G = make_graph()
