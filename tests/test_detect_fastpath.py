@@ -39,7 +39,7 @@ def test_is_ignored_lexical_relative_boundaries(tmp_path: Path) -> None:
     assert _is_ignored(outside, root, patterns, _cache=cache) is False
 
 
-def test_detect_rejects_outside_symlink_and_keeps_regular_file(tmp_path: Path) -> None:
+def test_detect_rejects_outside_symlink_and_keeps_regular_file(tmp_path: Path, requires_symlinks) -> None:
     """Non-symlink fastpath keeps regular files while symlinks escaping root are rejected."""
     outside = tmp_path / "outside.py"
     outside.write_text("def secret():\n    return 1\n", encoding="utf-8")

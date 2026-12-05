@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -174,7 +175,10 @@ def _run(block: str, proj: Path, *, python_on_stdin: bool = False) -> subprocess
         body = here_string.group(1)
         return subprocess.run([sys.executable, "-"], input=body, cwd=proj, env=_env(),
                               capture_output=True, text=True, timeout=300)
-    return subprocess.run(["bash", "-c", block], cwd=proj, env=_env(),
+    bash = shutil.which("bash")
+    if bash is None:
+        pytest.skip("requires Bash")
+    return subprocess.run([bash, "-c", block], cwd=proj, env=_env(),
                           capture_output=True, text=True, timeout=300)
 
 
@@ -193,7 +197,7 @@ def _project(tmp_path: Path) -> tuple[Path, int]:
     assert Path(where).is_relative_to(REPO_ROOT), f"syag imported from {where}, not this checkout"
     subprocess.run([sys.executable, "-m", "syag", "update", str(proj)], cwd=proj, env=_env(),
                    check=True, capture_output=True, text=True)
-    (proj / "syag-out" / ".syag_python").write_text(sys.executable, encoding="utf-8")
+    (proj / "syag-out" / ".syag_python").write_text(Path(sys.executable).as_posix(), encoding="utf-8")
     baseline = len(json.loads((proj / "syag-out" / "graph.json").read_text(encoding="utf-8"))["nodes"])
     (proj / "a.py").write_text("def f():\n    return 1\n\ndef f_new():\n    return 3\n", encoding="utf-8")
     return proj, baseline

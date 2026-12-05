@@ -16,10 +16,12 @@ real teeth on the Linux CI runners as well as on Windows.
 import json
 import os
 import re
+from types import SimpleNamespace
 
 import networkx as nx
 import pytest
 
+from syag import paths as paths_mod
 from syag import export as export_mod
 from syag import wiki as wiki_mod
 from syag.export import _obsidian_safe_stem, to_canvas, to_obsidian
@@ -54,7 +56,7 @@ def _fake_windows(monkeypatch):
 # ---------------------------------------------------------------------------
 
 def test_budget_is_untouched_on_posix(monkeypatch):
-    monkeypatch.setattr(os, "name", "posix")
+    _fake_name_max(monkeypatch, 255)
     # Even an absurdly deep directory must not change POSIX behaviour: the
     # constraint there is per-component, and existing vaults must stay stable.
     assert stem_filename_budget("/" + "d/" * 200, reserve=4) == 200
@@ -100,8 +102,7 @@ def test_budget_ignores_extended_length_paths(monkeypatch):
 
 def _fake_name_max(monkeypatch, name_max):
     """Make every POSIX filesystem report ``name_max`` bytes per component."""
-    monkeypatch.setattr(os, "name", "posix")
-    monkeypatch.setattr(os, "pathconf", lambda _path, _name: name_max)
+    monkeypatch.setattr(paths_mod, "os", SimpleNamespace(name="posix", pathconf=lambda _path, _name: name_max))
 
 
 def test_budget_shrinks_to_a_low_posix_name_max(monkeypatch):
@@ -119,24 +120,20 @@ def test_budget_is_unchanged_at_the_conventional_name_max(monkeypatch):
 
 def test_budget_asks_the_nearest_existing_ancestor(tmp_path, monkeypatch):
     # The export directory may not exist yet when the budget is computed.
-    monkeypatch.setattr(os, "name", "posix")
-
     def pathconf(path, _name):
         if not os.path.isdir(path):
             raise FileNotFoundError(path)
         return 143
 
-    monkeypatch.setattr(os, "pathconf", pathconf)
+    monkeypatch.setattr(paths_mod, "os", SimpleNamespace(name="posix", pathconf=pathconf))
     assert stem_filename_budget(tmp_path / "not" / "yet", reserve=5) == 135
 
 
 def test_budget_keeps_the_limit_when_name_max_is_unavailable(monkeypatch):
-    monkeypatch.setattr(os, "name", "posix")
-
     def pathconf(_path, _name):
         raise OSError("pathconf unsupported")
 
-    monkeypatch.setattr(os, "pathconf", pathconf)
+    monkeypatch.setattr(paths_mod, "os", SimpleNamespace(name="posix", pathconf=pathconf))
     assert stem_filename_budget("/home/me/vault", reserve=5) == 200
 
 
