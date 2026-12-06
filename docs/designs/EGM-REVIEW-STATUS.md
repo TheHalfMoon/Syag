@@ -17,3 +17,13 @@ Author preflight (NOT Goldfish review):
 5. Implementation readiness: milestone interfaces and evidence requirements specified; source-file-level licensing, baseline corpus and ground-truth labels, actual indexer installation tests, platform receipts, payment provider validation and full EGM review remain mandatory gates.
 
 Resume when an already-authorized account can execute the plugin without incremental spending: use the official egm-review skill, TargetFile=docs/designs/SYAG-MASTER-PLAN-V2.md; GoldfishContext=SOURCE-CANDIDATES.md,SOURCE-REVISION-SCREEN.md,COMMERCIAL-BOUNDARY.md,../ZERO_COST.md, relevant syag code; Step=uninterrupted. Run actual isolated reviewers in official order (5,6,7,8,9), save their raw stage reports and consolidated traceability matrix, resolve blocking/major findings, re-review changed sections, and freeze a revision only when ready. Owner approval is not assumed. This receipt is not a substitute for those reports.
+
+## OpenCode native delegation continuation ? 2026-12-06
+
+Target: aad7f20; EGM 0.2.0 / experimental OpenCode 1.18.29 V1 adapter / isolated WSL profile. Free models only.
+
+Two distinct native child tasks completed on nemotron-3.5-lightning-free. Zoom-out received the actual Syag plan and cost boundary and noted tensions between optional indexes and no hosted services, entitlements and credential-free core operation, and high-level design versus implementation detail. Its return was primarily a summary, not a complete severity-ranked audit. Inventive-catalyst received only its persona file and explicitly reported no target; its result is invalid for plan review. Stage 5 remains incomplete.
+
+Muse Spark retry returned a provider error. Two constrained retries timed out without native completions; another single-reviewer attempt returned no completed task. Raw task returns and execution logs remain in the isolated review workspace, not published as approved reports. No EGM stage approval, no application code changes, no paid credits purchased. Stages 6-9 not run.
+
+Resume with exact target/context and REVIEW rubric in each native task; inspect actual child input and output before writing canonical reports.
