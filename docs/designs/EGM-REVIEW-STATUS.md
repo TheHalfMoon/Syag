@@ -42,3 +42,8 @@ OpenCode 1.18.29 model metadata was refreshed successfully; the isolated compati
 - Isolated WSL OpenCode 1.18.29 synthetic one-line probes for tinsel-alpha-free, mimo-v2.6-flash-free and subq-savant-1.4-free produced no output and were terminated by the bounded 45-second deadline plus 5-second kill grace (exit 137).
 
 No model is qualified as an EGM reviewer by these attempts; the actual cause of the remaining inference/host stalls has not been established. No final EGM report, no plan approval, no code changes, no purchased inference credits.
+
+## Codex Luna V2 review completion (2026-12-06)
+
+Codex CLI 0.163.0, gpt-6-luna, existing ChatGPT authentication, Google EGM 0.2.0. The review driver reported all stages 5-9 completed with fresh native child contexts (`fork_turns: "none"`); the six saved reports and traceability table are in [egm-v2-codex/consolidated_review_report.md](egm-v2-codex/consolidated_review_report.md). CLI returned exit 0; the current V2 Git blob matches the exact frozen target at aad7f20. Stage 9 readiness returned two blockers and seven major findings. No inference of approval. Project instruction-file isolation is not independently proven; raw child tool transcripts were not independently retained, and review findings are recorded as returned by the driver. The wiki index was absent, so direct code inspection was used. No extra credits purchased. The V2 target is unchanged and remains not approved for implementation. V3 remediation and fresh review are separate gates.
+Report text retained with UTF-8/LF newline normalization for Git.
