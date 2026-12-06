@@ -36,6 +36,8 @@ The intended local engine, CLI, knowledge graph, agent integrations, MCP server,
 
 The hosted application, pricing website, and managed service are not yet implemented in this repository. No paid plan, signup, or hosted service is offered at this stage.
 
+Syag follows a [local-first cost boundary](docs/ZERO_COST.md): optional future paid distribution or subscriptions must not require maintainer-funded inference, storage, or per-user compute. Existing open-source license rights remain unchanged.
+
 ## What you can do locally
 
 - Extract source-code structure without an LLM and query relationships, paths and impact.
