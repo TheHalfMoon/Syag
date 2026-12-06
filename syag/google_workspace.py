@@ -242,7 +242,7 @@ def convert_google_workspace_file(
 
     if ext == ".gsheet":
         if xlsx_to_markdown is None:
-            raise RuntimeError("Google Sheets export requires the office extra: pip install syag[office,google]")
+            raise RuntimeError("Google Sheets export requires the office extra: pip install 'syag[office,google] @ git+https://github.com/TheHalfMoon/Syag.git@main'")
         with tempfile.NamedTemporaryFile("w+b", suffix=".xlsx", delete=False, dir=out_dir) as tmp:
             tmp_path = Path(tmp.name)
         try:

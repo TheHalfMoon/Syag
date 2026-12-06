@@ -1034,4 +1034,4 @@ def test_solidity_missing_parser_reports_install_hint(tmp_path, monkeypatch, cap
     result = extract([source], cache_root=tmp_path)
 
     assert result["nodes"] == []
-    assert 'pip install "syag[solidity]"' in capsys.readouterr().err
+    assert 'pip install "syag[solidity] @ git+https://github.com/TheHalfMoon/Syag.git@main"' in capsys.readouterr().err

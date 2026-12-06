@@ -201,7 +201,7 @@ def _always_on(basename: str) -> str:
         # only by an install/integration path that actually needs this block.
         raise RuntimeError(
             f"syag install is incomplete: missing always-on block '{basename}' "
-            f"at {path}. Reinstall syag (e.g. `uv tool install --reinstall syag`)."
+            f"at {path}. Reinstall syag (e.g. `uv tool install --reinstall 'syag @ git+https://github.com/TheHalfMoon/Syag.git@main'`)."
         ) from exc
 def _platform_skill_destination(platform_name: str, *, project: bool = False, project_dir: Path | None = None) -> Path:
     """Return the skill destination for a platform and scope."""

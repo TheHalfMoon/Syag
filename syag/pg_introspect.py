@@ -15,7 +15,7 @@ def introspect_postgres(dsn: str | None = None) -> dict:
     except ModuleNotFoundError:
         raise ImportError(
             "psycopg is required for --postgres. "
-            "Install with: pip install 'syag[postgres]'"
+            "Install with: pip install 'syag[postgres] @ git+https://github.com/TheHalfMoon/Syag.git@main'"
         )
 
     try:
@@ -160,6 +160,6 @@ def introspect_postgres(dsn: str | None = None) -> dict:
     if result.get("error"):
         raise ImportError(
             f"{result['error']} (required by --postgres; "
-            "install with: pip install 'syag[postgres]')"
+            "install with: pip install 'syag[postgres] @ git+https://github.com/TheHalfMoon/Syag.git@main')"
         )
     return result

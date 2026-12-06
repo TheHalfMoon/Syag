@@ -1492,7 +1492,9 @@ def _is_prepublication_install_line(line: str) -> bool:
         'uv tool install --upgrade "syag @ git+https://github.com/TheHalfMoon/Syag.git@main" -q 2>&1 | tail -3',
         '"$PYTHON" -m pip install "syag @ git+https://github.com/TheHalfMoon/Syag.git@main" -q',
     }
-    return stripped in old_lines
+    old_tip = "> Tip: set `GEMINI_API_KEY` or `GOOGLE_API_KEY` to use Gemini for semantic extraction (`pip install 'syag[gemini]'`)."
+    new_tip = old_tip.replace("syag[gemini]", "syag[gemini] @ git+https://github.com/TheHalfMoon/Syag.git@main")
+    return stripped in old_lines or stripped in {old_tip, new_tip}
 
 
 _SANCTIONED_MONOLITH_DIFFS = (

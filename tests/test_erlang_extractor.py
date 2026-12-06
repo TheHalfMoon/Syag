@@ -211,4 +211,4 @@ def test_erlang_missing_parser_reports_install_hint(tmp_path, monkeypatch, capsy
     result = extract([source], cache_root=tmp_path)
 
     assert result["nodes"] == []
-    assert 'pip install "syag[erlang]"' in capsys.readouterr().err
+    assert 'pip install "syag[erlang] @ git+https://github.com/TheHalfMoon/Syag.git@main"' in capsys.readouterr().err

@@ -27,7 +27,7 @@ def _get_whisper():
     except ImportError as exc:
         raise ImportError(
             "Video transcription requires faster-whisper. "
-            "Run: pip install 'syag[video]'"
+            "Run: pip install 'syag[video] @ git+https://github.com/TheHalfMoon/Syag.git@main'"
         ) from exc
 
 
@@ -38,7 +38,7 @@ def _get_yt_dlp():
     except ImportError as exc:
         raise ImportError(
             "YouTube/URL download requires yt-dlp. "
-            "Run: pip install 'syag[video]'"
+            "Run: pip install 'syag[video] @ git+https://github.com/TheHalfMoon/Syag.git@main'"
         ) from exc
 
 

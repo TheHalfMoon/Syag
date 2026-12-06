@@ -217,7 +217,7 @@ This step has two parts: **structural extraction** (deterministic, free) and **s
 > **syag needs no API key. Never ask the user for one, and never block on one.** Code is extracted structurally (AST) with no LLM and no key at all — a code-only corpus (the common `/syag .` on a repo) skips semantic extraction entirely, so it needs nothing here: go straight to Part A and skip Part B. Semantic extraction (only for docs, papers, and images) uses Gemini **only if** `GEMINI_API_KEY`/`GOOGLE_API_KEY` is already set; otherwise the host agent itself is the LLM. syag does **not** read `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or any other provider key. If you catch yourself about to prompt for, wait on, or stop because of a missing API key, that is a misread of this skill — proceed without one.
 
 **Before semantic extraction:** check whether `GEMINI_API_KEY` or `GOOGLE_API_KEY` is set. If neither is set, print this one-liner to the user:
-> Tip: set `GEMINI_API_KEY` or `GOOGLE_API_KEY` to use Gemini for semantic extraction (`pip install 'syag[gemini]'`).
+> Tip: set `GEMINI_API_KEY` or `GOOGLE_API_KEY` to use Gemini for semantic extraction (`pip install 'syag[gemini] @ git+https://github.com/TheHalfMoon/Syag.git@main'`).
 
 Print it once, then continue — do not wait for the user to supply a key. If `GEMINI_API_KEY` or `GOOGLE_API_KEY` IS set, use `syag.llm.extract_corpus_parallel(files, backend="gemini")` for semantic extraction instead of dispatching subagents. The default Gemini model is `gemini-3-flash-preview`; set `SYAG_GEMINI_MODEL` or pass `--model` in headless CLI flows to override it.
 
@@ -869,7 +869,7 @@ The local MCP server remains available for querying an existing local graph.
 
 If vertical scrolling breaks in PowerShell after running syag, this is caused by ANSI escape sequences from the `graspologic` library. Syag v0.3.10+ suppresses this output, but if you still see the issue:
 
-1. **Upgrade syag**: `pip install --upgrade syag`
+1. **Upgrade syag**: `pip install --upgrade 'syag @ git+https://github.com/TheHalfMoon/Syag.git@main'`
 2. **Use Windows Terminal** instead of the legacy PowerShell console — Windows Terminal handles ANSI codes correctly
 3. **Reset your terminal**: close and reopen PowerShell
 4. **Skip Leiden**: uninstall its backend (`pip uninstall graspologic` on Python < 3.13, `pip uninstall graspologic-native` on Python 3.13+) and syag will fall back to NetworkX's built-in Louvain algorithm, which produces no ANSI output

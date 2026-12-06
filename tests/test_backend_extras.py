@@ -69,6 +69,7 @@ def test_backend_pkg_hint_points_at_uv_tool_and_extra():
     msg = _backend_pkg_hint("anthropic", "anthropic")
     assert "uv tool install" in msg
     assert 'syag[anthropic]' in msg
+    assert 'syag[anthropic] @ git+https://github.com/TheHalfMoon/Syag.git@main' in msg
     assert "pip install anthropic" in msg  # pip/venv fallback still mentioned
 
 
