@@ -1,0 +1,152 @@
+{
+  "reference_revision": "32836e2b92d7e5e65f709f6d920e4c13af5e59f6",
+  "syag_engine_revision": "874e10ed80b75ebd20a10924c09d23486d56cec2",
+  "provider_tests": {
+    "reference": 362,
+    "syag": 362,
+    "unexpected_failures": 0
+  },
+  "wire_replay": {
+    "providers": {
+      "openai": {
+        "wire_request_equal": true,
+        "parsed_result_equal": true,
+        "path": "/v1/chat/completions",
+        "synthetic_response": true
+      },
+      "gemini": {
+        "wire_request_equal": true,
+        "parsed_result_equal": true,
+        "path": "/v1/chat/completions",
+        "synthetic_response": true
+      },
+      "kimi": {
+        "wire_request_equal": true,
+        "parsed_result_equal": true,
+        "path": "/v1/chat/completions",
+        "synthetic_response": true
+      },
+      "deepseek": {
+        "wire_request_equal": true,
+        "parsed_result_equal": true,
+        "path": "/v1/chat/completions",
+        "synthetic_response": true
+      },
+      "ollama": {
+        "wire_request_equal": true,
+        "parsed_result_equal": true,
+        "path": "/api/chat",
+        "synthetic_response": true
+      },
+      "claude": {
+        "wire_request_equal": true,
+        "parsed_result_equal": true,
+        "path": "/v1/messages",
+        "synthetic_response": true
+      },
+      "azure": {
+        "wire_request_equal": true,
+        "parsed_result_equal": true,
+        "path": "/openai/deployments/fixture-model/chat/completions?api-version=2024-12-01-preview",
+        "synthetic_response": true
+      },
+      "bedrock": {
+        "wire_request_equal": true,
+        "parsed_result_equal": true,
+        "path": "/model/fixture-model/converse",
+        "synthetic_response": true
+      }
+    },
+    "fixed_ollama_num_ctx": 8192,
+    "fixed_ollama_seed": 42,
+    "external_requests": false,
+    "note": "Synthetic loopback server, real SDK calls. Only brand spellings normalized. Earlier default-context request difference was 19511 vs 19509 due to prompt length; an incomplete fixture's first Ollama response was hollow. Corrected native endpoint fixture and explicit context passed."
+  },
+  "real_local_inference": {
+    "model": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "seed": 42,
+    "fixture": "# Atlas architecture\n\nAtlas is an API gateway. Beacon is a payment service. Cedar is a database. Atlas calls Beacon. Beacon writes payment records to Cedar.\n",
+    "reference_counts": [
+      4,
+      2
+    ],
+    "syag_counts": [
+      3,
+      3
+    ],
+    "semantic_output_equal": false,
+    "reference_nodes": [
+      "Atlas architecture",
+      "Beacon",
+      "Cedar",
+      "calls"
+    ],
+    "syag_nodes": [
+      "Atlas architecture",
+      "Beacon",
+      "Cedar"
+    ],
+    "reference_edges": [
+      {
+        "source": "architecture_atlas",
+        "target": "architecture_beacon",
+        "relation": "calls",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "architecture.md",
+        "source_location": "# Atlas architecture",
+        "weight": 1.0
+      },
+      {
+        "source": "architecture_beacon",
+        "target": "architecture_cedar",
+        "relation": "writes",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "architecture.md",
+        "source_location": "# Atlas architecture",
+        "weight": 1.0
+      }
+    ],
+    "syag_edges": [
+      {
+        "source": "architecture_atlas",
+        "target": "architecture_beacon",
+        "relation": "calls",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "architecture.md",
+        "source_location": "# Atlas architecture",
+        "weight": 1.0
+      },
+      {
+        "source": "architecture_beacon",
+        "target": "architecture_cedar",
+        "relation": "shares_data_with",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "architecture.md",
+        "source_location": "Atlas calls Beacon.",
+        "weight": 1.0
+      },
+      {
+        "source": "architecture_cedar",
+        "target": "architecture_beacon",
+        "relation": "shares_data_with",
+        "confidence": "EXTRACTED",
+        "confidence_score": 1.0,
+        "source_file": "architecture.md",
+        "source_location": "Beacon writes payment records to Cedar.",
+        "weight": 1.0
+      }
+    ],
+    "provider": "isolated loopback Ollama",
+    "api_cost": 0
+  },
+  "macos_host_evidence": {
+    "gemini_cli_0.38.1": "connected, isolated user-level stdio MCP",
+    "pi_1.3.0": "connected, 13 tools and resources advertised; native Pi guard install/path/uninstall PASS",
+    "droid_0.144.2": "registered and enabled in isolated user-level config; tool execution not established"
+  }
+}

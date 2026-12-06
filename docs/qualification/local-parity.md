@@ -26,3 +26,7 @@ This is strong differential evidence for the local deterministic product, not a 
 ## Live database qualification
 
 Both Neo4j (5.26 community image, digest recorded in live-graphdb-receipt.json) and FalkorDB (digest recorded in the same receipt) passed local loopback-only tests. Each received a directed synthetic graph twice, preserving exactly three nodes and two directed edges with correct relationship types and no duplicates. FalkorDB's two existing real-service integration tests also passed. The first FalkorDB integration test invocation hit Windows' pre-existing temporary-directory permissions; the unchanged tests passed after using the established isolated QA temp directory. All disposable test containers were stopped; no user database was used. The current focused documentation/CLI/skill/manifest regression suite passed 129 tests. All 30 optional groups are documented, and relative links in 38 documentation files were verified.
+
+## Semantic provider contracts
+
+See [the additional provider parity audit](provider-parity.md) for 362 tests per engine, eight matching real SDK wire contracts against a synthetic loopback service, real local model limitations and additional agent host evidence.
