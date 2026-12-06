@@ -31,3 +31,14 @@ Resume with exact target/context and REVIEW rubric in each native task; inspect 
 ## Direct native dispatch repair
 
 Target remains aad7f20; OpenCode 1.18.29 and official EGM 0.2.0 adapter in isolated WSL profile. The local OpenAPI schema exposes SubtaskPartInput on the session message/prompt_async endpoint. A loopback-only request with a fresh parent, explicit reviewer name, free model and exact reviewer prompt created an actual native inventive-catalyst child session without a parent model rewriting the prompt. The persisted child message matched the dispatched task; five completed read calls covered the official persona, Syag plan, ZERO_COST.md, SOURCE-CANDIDATES.md and COMMERCIAL-BOUNDARY.md. This repairs the earlier missing-target delegation defect. The child reached a final-generation step but did not return a completed audit; the local polling request timed out. A separate direct runner with bounded read-only SQLite session monitoring and preloaded hashed source context was prepared; the Nemotron Ultra free attempt did not create a completed child within the bounded run. This runner is experimental, not a qualified EGM release or a completed review. No paid inference, no application changes. Stage 5 remains incomplete and stages 6-9 remain unqualified.
+
+## Alternate free-model screening
+
+OpenCode 1.18.29 model metadata was refreshed successfully; the isolated compatible runtime now lists the same new free model IDs as the current Windows CLI. No paid API keys or credits used.
+
+- hy4-flash-free: native Stage 5 inventive-catalyst child created and a read tool completed; no finished audit before the bounded run ended.
+- seaglass-alpha-free: native Stage 5 inventive-catalyst child created with inline exact input and tools denied; no finished audit before the bounded run ended.
+- Windows OpenCode 2.3.2 standalone synthetic one-line probes for seaglass-alpha-free, tinsel-alpha-free and hy4-flash-free produced no output before timeout; only the probe-owned process trees were terminated.
+- Isolated WSL OpenCode 1.18.29 synthetic one-line probes for tinsel-alpha-free, mimo-v2.6-flash-free and subq-savant-1.4-free produced no output and were terminated by the bounded 45-second deadline plus 5-second kill grace (exit 137).
+
+No model is qualified as an EGM reviewer by these attempts; the actual cause of the remaining inference/host stalls has not been established. No final EGM report, no plan approval, no code changes, no purchased inference credits.
