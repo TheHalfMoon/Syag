@@ -1,0 +1,19 @@
+# EGM review execution receipt and preflight
+Date: 2026-12-06. Status: BLOCKED — independent EGM review not completed.
+
+Actual execution attempts:
+- Official Google Elephant-Goldfish Model 0.2.0 was present on the Windows host in the Codex plugin cache. Read installed skills/egm-review/SKILL.md and reviewer files. Upstream project: https://github.com/google/elephant-goldfish-model .
+- Codex CLI 0.163.0 authenticated with ChatGPT. Default gpt-6.2-astra request returned model_not_in_accessible_catalog; no reviewers ran.
+- Retried with catalog-listed gpt-6-sol. The authenticated account returned usage-limit errors before a review; no paid credits purchased.
+- Gemini CLI had oauth-personal selected but required fresh browser authentication; headless execution also reported untrusted workspace. No authorization bypass or API key used. No reviewers ran.
+- macOS check found Gemini/Codex CLI but no agy executable on PATH; Windows Ollama model list was empty. No additional inference dependency installed.
+- No actual Goldfish reports, consolidated verdict, or implementation GO exist. Do not mark EGM approved. No review was left running.
+
+Author preflight (NOT Goldfish review):
+1. Zoom-out: retain Python core and existing graph rather than rewrite; keep SQLite derived projection, optional expensive components gated on profiling.
+2. Comprehension: explicitly separate code observations, approved memory and retrieval ranking; keep one product and OSS rights.
+3. Critique: distinguish exact references from calls, require scoped revisions and source spans; guard injection, stale data, symlink escape and unknown provenance. Commercial enforcement is a separate gate.
+4. Intermediate zoom-out: no full Morize/Graphiti/Mem0 stack import; prioritize precision and retrieval before memory; optional document/graph/vector engines only after measurements.
+5. Implementation readiness: milestone interfaces and evidence requirements specified; source-file-level licensing, baseline corpus and ground-truth labels, actual indexer installation tests, platform receipts, payment provider validation and full EGM review remain mandatory gates.
+
+Resume when an already-authorized account can execute the plugin without incremental spending: use the official egm-review skill, TargetFile=docs/designs/SYAG-MASTER-PLAN-V2.md; GoldfishContext=SOURCE-CANDIDATES.md,SOURCE-REVISION-SCREEN.md,COMMERCIAL-BOUNDARY.md,../ZERO_COST.md, relevant syag code; Step=uninterrupted. Run actual isolated reviewers in official order (5,6,7,8,9), save their raw stage reports and consolidated traceability matrix, resolve blocking/major findings, re-review changed sections, and freeze a revision only when ready. Owner approval is not assumed. This receipt is not a substitute for those reports.
