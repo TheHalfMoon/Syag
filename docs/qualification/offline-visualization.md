@@ -33,3 +33,7 @@ Patched revision: 269 export/packaging regression tests passed. Real isolated Ed
 
 - vis-network-9.1.13.tgz SHA-256: fd4e583f3b21616de514291a622eae366926e720fd951cbc0fe458ea039df0bc
 - mermaid-12.4.1.tgz SHA-256: 451500a73f3f24f6c973ba489dd12cdefa393511d14c3425037b5ba022a34dd6
+
+## D3 tree renderer and combined audit
+
+D3 7.9.0 is now bundled without a CDN fallback. Verified npm tarball SHA-512 integrity and JavaScript SHA-256 f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539; original ISC license retained. On the source branch the tree, breakout, vendor and packaging tests passed (171). Isolated Edge with offline network emulation: 5 expanded nodes, 3 collapsed, 3 reset, zero page HTTP requests and JavaScript exceptions. The combined pinned npm dependency-tree audit (D3, Mermaid and vis-network) reports zero known vulnerabilities, 124 total dependencies. It is not an exact component-level SBOM of the prebuilt bundles.
