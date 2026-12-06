@@ -1,0 +1,674 @@
+{
+  "reference_revision": "32836e2b92d7e5e65f709f6d920e4c13af5e59f6",
+  "syag_engine_revision": "874e10ed80b75ebd20a10924c09d23486d56cec2",
+  "integration_install": {
+    "paths_equal": 24,
+    "successful_pairs": 24,
+    "scope": "project-scoped installation, not execution of all clients",
+    "platforms": [
+      {
+        "platform": "claude",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 13,
+        "syag_file_count": 13,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".claude/skills/syag/.syag_version",
+          ".claude/skills/syag/SKILL.md",
+          ".claude/skills/syag/references/add-watch.md",
+          ".claude/skills/syag/references/exports.md",
+          ".claude/skills/syag/references/query.md",
+          ".claude/skills/syag/references/transcribe.md",
+          ".claude/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "codex",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 12,
+        "syag_file_count": 12,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".codex/skills/syag/.syag_version",
+          ".codex/skills/syag/SKILL.md",
+          ".codex/skills/syag/references/add-watch.md",
+          ".codex/skills/syag/references/exports.md",
+          ".codex/skills/syag/references/query.md",
+          ".codex/skills/syag/references/transcribe.md",
+          ".codex/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "opencode",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 12,
+        "syag_file_count": 12,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".opencode/skills/syag/.syag_version",
+          ".opencode/skills/syag/SKILL.md",
+          ".opencode/skills/syag/references/add-watch.md",
+          ".opencode/skills/syag/references/exports.md",
+          ".opencode/skills/syag/references/query.md",
+          ".opencode/skills/syag/references/transcribe.md",
+          ".opencode/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "kilo",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 10,
+        "syag_file_count": 10,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".config/kilo/skills/syag/.syag_version",
+          ".config/kilo/skills/syag/SKILL.md",
+          ".config/kilo/skills/syag/references/add-watch.md",
+          ".config/kilo/skills/syag/references/exports.md",
+          ".config/kilo/skills/syag/references/query.md",
+          ".config/kilo/skills/syag/references/transcribe.md",
+          ".config/kilo/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "aider",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 3,
+        "syag_file_count": 3,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".aider/syag/.syag_version",
+          ".aider/syag/SKILL.md"
+        ]
+      },
+      {
+        "platform": "copilot",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 10,
+        "syag_file_count": 10,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".copilot/skills/syag/.syag_version",
+          ".copilot/skills/syag/SKILL.md",
+          ".copilot/skills/syag/references/add-watch.md",
+          ".copilot/skills/syag/references/exports.md",
+          ".copilot/skills/syag/references/query.md",
+          ".copilot/skills/syag/references/transcribe.md",
+          ".copilot/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "claw",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 11,
+        "syag_file_count": 11,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".openclaw/skills/syag/.syag_version",
+          ".openclaw/skills/syag/SKILL.md",
+          ".openclaw/skills/syag/references/add-watch.md",
+          ".openclaw/skills/syag/references/exports.md",
+          ".openclaw/skills/syag/references/query.md",
+          ".openclaw/skills/syag/references/transcribe.md",
+          ".openclaw/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "droid",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 11,
+        "syag_file_count": 11,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".factory/skills/syag/.syag_version",
+          ".factory/skills/syag/SKILL.md",
+          ".factory/skills/syag/references/add-watch.md",
+          ".factory/skills/syag/references/exports.md",
+          ".factory/skills/syag/references/query.md",
+          ".factory/skills/syag/references/transcribe.md",
+          ".factory/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "trae",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 11,
+        "syag_file_count": 11,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".trae/skills/syag/.syag_version",
+          ".trae/skills/syag/SKILL.md",
+          ".trae/skills/syag/references/add-watch.md",
+          ".trae/skills/syag/references/exports.md",
+          ".trae/skills/syag/references/query.md",
+          ".trae/skills/syag/references/transcribe.md",
+          ".trae/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "trae-cn",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 11,
+        "syag_file_count": 11,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".trae-cn/skills/syag/.syag_version",
+          ".trae-cn/skills/syag/SKILL.md",
+          ".trae-cn/skills/syag/references/add-watch.md",
+          ".trae-cn/skills/syag/references/exports.md",
+          ".trae-cn/skills/syag/references/query.md",
+          ".trae-cn/skills/syag/references/transcribe.md",
+          ".trae-cn/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "hermes",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 11,
+        "syag_file_count": 11,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".hermes/skills/syag/.syag_version",
+          ".hermes/skills/syag/SKILL.md",
+          ".hermes/skills/syag/references/add-watch.md",
+          ".hermes/skills/syag/references/exports.md",
+          ".hermes/skills/syag/references/query.md",
+          ".hermes/skills/syag/references/transcribe.md",
+          ".hermes/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "kiro",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 11,
+        "syag_file_count": 11,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".kiro/skills/syag/.syag_version",
+          ".kiro/skills/syag/SKILL.md",
+          ".kiro/skills/syag/references/add-watch.md",
+          ".kiro/skills/syag/references/exports.md",
+          ".kiro/skills/syag/references/query.md",
+          ".kiro/skills/syag/references/transcribe.md",
+          ".kiro/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "pi",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 10,
+        "syag_file_count": 10,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".pi/skills/syag/.syag_version",
+          ".pi/skills/syag/SKILL.md",
+          ".pi/skills/syag/references/add-watch.md",
+          ".pi/skills/syag/references/exports.md",
+          ".pi/skills/syag/references/query.md",
+          ".pi/skills/syag/references/transcribe.md",
+          ".pi/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "codebuddy",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 10,
+        "syag_file_count": 10,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".codebuddy/skills/syag/.syag_version",
+          ".codebuddy/skills/syag/SKILL.md",
+          ".codebuddy/skills/syag/references/add-watch.md",
+          ".codebuddy/skills/syag/references/exports.md",
+          ".codebuddy/skills/syag/references/query.md",
+          ".codebuddy/skills/syag/references/transcribe.md",
+          ".codebuddy/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "antigravity",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 12,
+        "syag_file_count": 12,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".agents/skills/syag/.syag_version",
+          ".agents/skills/syag/SKILL.md",
+          ".agents/skills/syag/references/add-watch.md",
+          ".agents/skills/syag/references/exports.md",
+          ".agents/skills/syag/references/query.md",
+          ".agents/skills/syag/references/transcribe.md",
+          ".agents/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "antigravity-windows",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 10,
+        "syag_file_count": 10,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".agents/skills/syag/.syag_version",
+          ".agents/skills/syag/SKILL.md",
+          ".agents/skills/syag/references/add-watch.md",
+          ".agents/skills/syag/references/exports.md",
+          ".agents/skills/syag/references/query.md",
+          ".agents/skills/syag/references/transcribe.md",
+          ".agents/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "windows",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 13,
+        "syag_file_count": 13,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".claude/skills/syag/.syag_version",
+          ".claude/skills/syag/SKILL.md",
+          ".claude/skills/syag/references/add-watch.md",
+          ".claude/skills/syag/references/exports.md",
+          ".claude/skills/syag/references/query.md",
+          ".claude/skills/syag/references/transcribe.md",
+          ".claude/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "kimi",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 10,
+        "syag_file_count": 10,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".kimi/skills/syag/.syag_version",
+          ".kimi/skills/syag/SKILL.md",
+          ".kimi/skills/syag/references/add-watch.md",
+          ".kimi/skills/syag/references/exports.md",
+          ".kimi/skills/syag/references/query.md",
+          ".kimi/skills/syag/references/transcribe.md",
+          ".kimi/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "minimax",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 10,
+        "syag_file_count": 10,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".minimax/skills/syag/.syag_version",
+          ".minimax/skills/syag/SKILL.md",
+          ".minimax/skills/syag/references/add-watch.md",
+          ".minimax/skills/syag/references/exports.md",
+          ".minimax/skills/syag/references/query.md",
+          ".minimax/skills/syag/references/transcribe.md",
+          ".minimax/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "amp",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 11,
+        "syag_file_count": 11,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".agents/skills/syag/.syag_version",
+          ".agents/skills/syag/SKILL.md",
+          ".agents/skills/syag/references/add-watch.md",
+          ".agents/skills/syag/references/exports.md",
+          ".agents/skills/syag/references/query.md",
+          ".agents/skills/syag/references/transcribe.md",
+          ".agents/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "agents",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 10,
+        "syag_file_count": 10,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".agents/skills/syag/.syag_version",
+          ".agents/skills/syag/SKILL.md",
+          ".agents/skills/syag/references/add-watch.md",
+          ".agents/skills/syag/references/exports.md",
+          ".agents/skills/syag/references/query.md",
+          ".agents/skills/syag/references/transcribe.md",
+          ".agents/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "devin",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 3,
+        "syag_file_count": 3,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".devin/skills/syag/.syag_version",
+          ".devin/skills/syag/SKILL.md"
+        ]
+      },
+      {
+        "platform": "gemini",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 12,
+        "syag_file_count": 12,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": [
+          ".gemini/skills/syag/.syag_version",
+          ".gemini/skills/syag/SKILL.md",
+          ".gemini/skills/syag/references/add-watch.md",
+          ".gemini/skills/syag/references/exports.md",
+          ".gemini/skills/syag/references/query.md",
+          ".gemini/skills/syag/references/transcribe.md",
+          ".gemini/skills/syag/references/update.md"
+        ]
+      },
+      {
+        "platform": "cursor",
+        "reference_exit": 0,
+        "syag_exit": 0,
+        "reference_file_count": 1,
+        "syag_file_count": 1,
+        "normalized_paths_equal": true,
+        "reference_only_paths": [],
+        "syag_only_paths": [],
+        "changed_common_files": []
+      }
+    ]
+  },
+  "real_semantic": {
+    "fixed_context": 8192,
+    "seed": 42,
+    "fixtures": [
+      {
+        "model": "qwen2.5:3b",
+        "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "seed": 42,
+        "fixture": "# Atlas architecture\n\nAtlas is an API gateway. Beacon is a payment service. Cedar is a database. Atlas calls Beacon. Beacon writes payment records to Cedar.\n",
+        "reference_counts": [
+          4,
+          2
+        ],
+        "syag_counts": [
+          3,
+          3
+        ],
+        "semantic_output_equal": false,
+        "reference_nodes": [
+          "Atlas architecture",
+          "Beacon",
+          "Cedar",
+          "calls"
+        ],
+        "syag_nodes": [
+          "Atlas architecture",
+          "Beacon",
+          "Cedar"
+        ],
+        "reference_edges": [
+          {
+            "source": "architecture_atlas",
+            "target": "architecture_beacon",
+            "relation": "calls",
+            "confidence": "EXTRACTED",
+            "confidence_score": 1.0,
+            "source_file": "architecture.md",
+            "source_location": "# Atlas architecture",
+            "weight": 1.0
+          },
+          {
+            "source": "architecture_beacon",
+            "target": "architecture_cedar",
+            "relation": "writes",
+            "confidence": "EXTRACTED",
+            "confidence_score": 1.0,
+            "source_file": "architecture.md",
+            "source_location": "# Atlas architecture",
+            "weight": 1.0
+          }
+        ],
+        "syag_edges": [
+          {
+            "source": "architecture_atlas",
+            "target": "architecture_beacon",
+            "relation": "calls",
+            "confidence": "EXTRACTED",
+            "confidence_score": 1.0,
+            "source_file": "architecture.md",
+            "source_location": "# Atlas architecture",
+            "weight": 1.0
+          },
+          {
+            "source": "architecture_beacon",
+            "target": "architecture_cedar",
+            "relation": "shares_data_with",
+            "confidence": "EXTRACTED",
+            "confidence_score": 1.0,
+            "source_file": "architecture.md",
+            "source_location": "Atlas calls Beacon.",
+            "weight": 1.0
+          },
+          {
+            "source": "architecture_cedar",
+            "target": "architecture_beacon",
+            "relation": "shares_data_with",
+            "confidence": "EXTRACTED",
+            "confidence_score": 1.0,
+            "source_file": "architecture.md",
+            "source_location": "Beacon writes payment records to Cedar.",
+            "weight": 1.0
+          }
+        ],
+        "provider": "isolated loopback Ollama",
+        "api_cost": 0
+      },
+      {
+        "model": "qwen2.5:3b",
+        "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+        "seed": 42,
+        "fixture": " # Services\n\nOrion is a web service. Vega is an authentication service. Lyra is a configuration document. Orion calls Vega. Vega references Lyra.\n",
+        "reference_counts": [
+          6,
+          2
+        ],
+        "syag_counts": [
+          5,
+          2
+        ],
+        "semantic_output_equal": false,
+        "reference_nodes": [
+          "Services",
+          "Orion",
+          "Vega",
+          "Lyra",
+          "calls",
+          "references"
+        ],
+        "syag_nodes": [
+          "Orion",
+          "Vega",
+          "Lyra",
+          "calls",
+          "references"
+        ],
+        "reference_edges": [
+          {
+            "source": "service_orion",
+            "target": "call_orion_vega",
+            "relation": "calls",
+            "source_file": "architecture.md",
+            "source_location": {
+              "start_line": 5,
+              "start_column": 1,
+              "end_line": 5,
+              "end_column": 13
+            },
+            "captured_at": "2023-09-22T10:00:00Z",
+            "author": null,
+            "contributor": null,
+            "rationale": null
+          },
+          {
+            "source": "service_vena",
+            "target": "reference_vega_lyra",
+            "relation": "references",
+            "source_file": "architecture.md",
+            "source_location": {
+              "start_line": 6,
+              "start_column": 1,
+              "end_line": 6,
+              "end_column": 13
+            },
+            "captured_at": "2023-09-22T10:00:00Z",
+            "author": null,
+            "contributor": null,
+            "rationale": null
+          }
+        ],
+        "syag_edges": [
+          {
+            "source": "services_orion_calls_veda",
+            "target": "services_veda",
+            "relation": "calls",
+            "relation_type": "calls",
+            "source_file": "architecture.md",
+            "source_location": "# Services",
+            "captured_at": "2023-09-22T10:00:00Z",
+            "author": null,
+            "contributor": null,
+            "rationale": null,
+            "weight": 1.0
+          },
+          {
+            "source": "services_veda_references_lyra",
+            "target": "services_lyra",
+            "relation": "references",
+            "relation_type": "references",
+            "source_file": "architecture.md",
+            "source_location": "# Services",
+            "captured_at": "2023-09-22T10:00:00Z",
+            "author": null,
+            "contributor": null,
+            "rationale": null,
+            "weight": 1.0
+          }
+        ],
+        "provider": "isolated loopback Ollama",
+        "api_cost": 0
+      }
+    ],
+    "note": "Model outputs differ even with fixed context; neither engine is fully correct. No live external provider calls."
+  },
+  "pypi": {
+    "public_endpoint_http": 404,
+    "publisher_authorized": false,
+    "github_actions_enabled": false,
+    "distribution_metadata_check": "PASS",
+    "wheel_sha256": "82515422ce07156062c86da5dda8c451f94816c3e971c0532333d962e543736d",
+    "sdist_sha256": "7e9626790aaf5f1a2bf11921c1b720f273d31990d8604e5ba79d0459771ad6d0"
+  },
+  "real_agent_sessions": {
+    "model": "qwen2.5:3b",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "host": "Apple Silicon macOS",
+    "provider": "isolated loopback Ollama 0.40.21",
+    "sessions": {
+      "pi": {
+        "version": "1.3.0",
+        "exit": 0,
+        "mcp_tool_call_verified": true,
+        "expected_edge": "login() -> authentication()",
+        "final_answer_quoted_edge": true,
+        "notes": "Initial noninteractive invocation inherited stdin and stalled. With EOF and direct tool exposure, the session passed."
+      },
+      "claude_code": {
+        "version": "2.1.330",
+        "exit": 0,
+        "mcp_tool_call_verified": true,
+        "expected_edge": "login() -> authentication()",
+        "final_answer_correct": true,
+        "loopback_api": "/v1/messages",
+        "client_estimated_cost_usd": 0.023514,
+        "actual_paid_provider_used": false
+      },
+      "codex": {
+        "exit": 0,
+        "mcp_tool_call_verified": true,
+        "expected_edge": "login() -> authentication()",
+        "final_answer_correct": true,
+        "loopback_api": "/v1/responses",
+        "notes": "Initial read-only session denied MCP tool approval. Scoped approval_mode=approve for query_graph only resolved it; sandbox remained read-only."
+      }
+    }
+  }
+}

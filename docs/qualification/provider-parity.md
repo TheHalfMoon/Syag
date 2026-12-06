@@ -37,3 +37,7 @@ All host tests used disposable local settings and synthetic graphs, without paid
 ## Acceptance boundary
 
 Local deterministic engine parity, source feature preservation, protocol contract parity, and real third-party host inference qualification are different claims. The first two have strong differential evidence, and the eight provider contracts now have direct wire evidence. External authenticated services, remaining actual agent sessions, native-language review, Intel macOS and PyPI publication remain unverified. Hosted functionality is outside the copied public implementation. Do not represent this audit as universal semantic equivalence or certification of every external service.
+
+## Follow-up
+
+See [the follow-up release qualification](final-qualification.md) for 24 paired installation topologies, two fixed-context local-model comparisons, and the exact PyPI publication blocker.
