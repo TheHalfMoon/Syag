@@ -1,0 +1,26 @@
+{
+  "reference_engine": "874e10ed80b75ebd20a10924c09d23486d56cec2",
+  "platform": "Apple Silicon macOS",
+  "reproducer_sha256": "7e70758f553ae52c7aad88b56adc17172c60ed26161692492abce01a19f7e2f9",
+  "gemini": {
+    "version": "0.38.1",
+    "exit": 0,
+    "actual_mcp_edge_received": true,
+    "synthetic_model_responses": true,
+    "real_qwen2_5_3b_attempt": "actual call with unrelated question; no matching nodes"
+  },
+  "droid": {
+    "version": "0.144.2",
+    "exit": 0,
+    "actual_mcp_edge_received": true,
+    "synthetic_model_responses": true,
+    "initial_path_issue": "host CLI split command and argument paths on spaces; explicit JSON array preserved them",
+    "default_and_medium_autonomy": "approval denied",
+    "controlled_test": "isolated scripted provider only, explicit high autonomy opt-in, enabledTools query_graph",
+    "real_qwen2_5_3b_attempt": "discovery succeeded but execution denied by host policy"
+  },
+  "expected_edge": "login() -> authentication()",
+  "paid_provider_used": false,
+  "committed_reproducer_sha256": "87d46a242168501c1dde5fb41246881dae7b27d8e4085aa5a1055001df536163",
+  "reproducer_note": "Only trailing blank line removed after exact successful run; executable AST unchanged."
+}

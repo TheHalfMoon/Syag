@@ -28,3 +28,7 @@ On Apple Silicon macOS, the exact installed release was connected to a private O
 Twine revalidated both published GitHub distributions; both hashes match the immutable release. The PyPI public endpoint returned 404, the tested environment lacks configured publication credentials, GitHub Actions are disabled and no pypi environment exists. This is an account authorization blocker, not an artifact-build failure. See [publication runbook](pypi-publication.md) for the exact Trusted Publisher account binding, direct verified-artifact route and post-upload verification.
 
 The public release remains a preview. A stable label, PyPI publication and certification of every third-party host or service are not established by the above evidence.
+
+## Additional host contract checks
+
+See [Gemini and Droid host contracts](agent-host-contracts.md) for actual host tool execution with synthetic loopback model responses. These close host-protocol checks, not autonomous model reasoning.
