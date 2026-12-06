@@ -3,7 +3,7 @@
 Baseline integrated into main: 2fb7859fadd92b49731e2475f245c8f1ce139774.
 Baseline local qualification: Windows nonserial 12,649 passed (275 skipped, 5 xfailed), Windows serial 280 passed (13 skipped), native Linux targeted 460 passed, Apple Silicon macOS targeted 545 passed (1 skipped). Counts overlap. Independent installed wheel CLI, 13 MCP tools, 24 project-scoped installation targets, and two local Ollama executions were exercised. Local model accuracy remains unqualified. GitHub Actions were disabled.
 
-## Current product-completion branch
+## Historical product-completion branch
 
 - b2a1582: pin D3 7.9.0 from the npm tarball, verify SHA-512 archive integrity and SHA-256 JS bytes (f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539), retain original license. 171 focused tests pass. Real isolated Edge offline: expand 5 nodes, collapse 3, reset 3; no page HTTP requests or JS exceptions. New wheel still needs final qualification.
 - d547cdc: official Git source in optional dependency hints, regenerate 134 skill artifacts, synchronize 13 native plugin files. First focused run had one native plugin snapshot mismatch; after sync, 226 passed and 3 xfailed, exit zero.
@@ -13,7 +13,7 @@ Baseline local qualification: Windows nonserial 12,649 passed (275 skipped, 5 xf
 - Localized documentation: 31 quickstarts now replace placeholders. These are concise localized entry points to the full English guide, not full-length or independently native-reviewed translations.
 - Identity: unreferenced inherited community banner removed; graph hero replaced with the screenshot from the baseline installed-wheel offline browser test on synthetic source. Original material is retained in the source archive. Legal attribution preserved.
 
-## Release acceptance, not a percentage estimate
+## Historical acceptance gates (superseded in part by the published preview)
 
 | Area | Evidence / remaining gate |
 | --- | --- |
@@ -30,3 +30,7 @@ Baseline local qualification: Windows nonserial 12,649 passed (275 skipped, 5 xf
 | Platform scope | Windows, native Linux and Apple Silicon tested; Intel macOS not physically qualified. |
 
 Website and hosted platform are out of this release scope. The public source does not contain the hosted implementation. Do not mark full product parity or publication complete until evidence supports the claim.
+
+## Current status
+
+The v0.1.0 public preview is published at https://github.com/TheHalfMoon/Syag/releases/tag/v0.1.0. See its release notes for the exact tested revision, qualified workflows and limitations. For the newer direct reference comparison, see [Local product parity](local-parity.md). The historical gates above are retained as engineering history, not as the current release state.

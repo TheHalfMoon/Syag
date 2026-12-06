@@ -1,0 +1,196 @@
+{
+  "donor": "32836e2b92d7e5e65f709f6d920e4c13af5e59f6",
+  "locales": [
+    {
+      "locale": "ar-SA",
+      "source_chars": 35133,
+      "restored_chars": 23939,
+      "restored_sections": 17
+    },
+    {
+      "locale": "cs-CZ",
+      "source_chars": 37729,
+      "restored_chars": 24683,
+      "restored_sections": 17
+    },
+    {
+      "locale": "da-DK",
+      "source_chars": 37900,
+      "restored_chars": 24831,
+      "restored_sections": 17
+    },
+    {
+      "locale": "de-DE",
+      "source_chars": 40052,
+      "restored_chars": 26264,
+      "restored_sections": 17
+    },
+    {
+      "locale": "el-GR",
+      "source_chars": 39842,
+      "restored_chars": 26131,
+      "restored_sections": 17
+    },
+    {
+      "locale": "es-ES",
+      "source_chars": 39737,
+      "restored_chars": 26116,
+      "restored_sections": 17
+    },
+    {
+      "locale": "fa-IR",
+      "source_chars": 37673,
+      "restored_chars": 24698,
+      "restored_sections": 17
+    },
+    {
+      "locale": "fi-FI",
+      "source_chars": 38519,
+      "restored_chars": 25177,
+      "restored_sections": 17
+    },
+    {
+      "locale": "fil-PH",
+      "source_chars": 40986,
+      "restored_chars": 26956,
+      "restored_sections": 17
+    },
+    {
+      "locale": "fr-FR",
+      "source_chars": 40464,
+      "restored_chars": 26511,
+      "restored_sections": 17
+    },
+    {
+      "locale": "he-IL",
+      "source_chars": 33961,
+      "restored_chars": 22079,
+      "restored_sections": 17
+    },
+    {
+      "locale": "hi-IN",
+      "source_chars": 37896,
+      "restored_chars": 24826,
+      "restored_sections": 17
+    },
+    {
+      "locale": "hu-HU",
+      "source_chars": 40090,
+      "restored_chars": 26391,
+      "restored_sections": 17
+    },
+    {
+      "locale": "id-ID",
+      "source_chars": 38616,
+      "restored_chars": 25178,
+      "restored_sections": 17
+    },
+    {
+      "locale": "it-IT",
+      "source_chars": 39485,
+      "restored_chars": 25937,
+      "restored_sections": 17
+    },
+    {
+      "locale": "ja-JP",
+      "source_chars": 30227,
+      "restored_chars": 19632,
+      "restored_sections": 17
+    },
+    {
+      "locale": "ko-KR",
+      "source_chars": 30243,
+      "restored_chars": 19622,
+      "restored_sections": 17
+    },
+    {
+      "locale": "nl-NL",
+      "source_chars": 38865,
+      "restored_chars": 25403,
+      "restored_sections": 17
+    },
+    {
+      "locale": "no-NO",
+      "source_chars": 37890,
+      "restored_chars": 24748,
+      "restored_sections": 17
+    },
+    {
+      "locale": "pl-PL",
+      "source_chars": 38892,
+      "restored_chars": 25384,
+      "restored_sections": 17
+    },
+    {
+      "locale": "pt-BR",
+      "source_chars": 39047,
+      "restored_chars": 25572,
+      "restored_sections": 17
+    },
+    {
+      "locale": "ro-RO",
+      "source_chars": 39205,
+      "restored_chars": 25548,
+      "restored_sections": 17
+    },
+    {
+      "locale": "ru-RU",
+      "source_chars": 39323,
+      "restored_chars": 25630,
+      "restored_sections": 17
+    },
+    {
+      "locale": "sv-SE",
+      "source_chars": 37780,
+      "restored_chars": 24749,
+      "restored_sections": 17
+    },
+    {
+      "locale": "th-TH",
+      "source_chars": 36076,
+      "restored_chars": 23520,
+      "restored_sections": 17
+    },
+    {
+      "locale": "tr-TR",
+      "source_chars": 38539,
+      "restored_chars": 25043,
+      "restored_sections": 17
+    },
+    {
+      "locale": "uk-UA",
+      "source_chars": 38489,
+      "restored_chars": 25145,
+      "restored_sections": 17
+    },
+    {
+      "locale": "uz-UZ",
+      "source_chars": 40035,
+      "restored_chars": 26325,
+      "restored_sections": 17
+    },
+    {
+      "locale": "vi-VN",
+      "source_chars": 37697,
+      "restored_chars": 24391,
+      "restored_sections": 17
+    },
+    {
+      "locale": "zh-CN",
+      "source_chars": 27396,
+      "restored_chars": 17689,
+      "restored_sections": 17
+    },
+    {
+      "locale": "zh-TW",
+      "source_chars": 27207,
+      "restored_chars": 17565,
+      "restored_sections": 17
+    }
+  ],
+  "limitations": [
+    "hosted offers and inherited performance claims intentionally excluded",
+    "native language review pending",
+    "technical commands checked separately from actual model/service availability"
+  ]
+}

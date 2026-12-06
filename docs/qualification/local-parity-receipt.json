@@ -1,0 +1,18 @@
+{
+  "reference_revision": "32836e2b92d7e5e65f709f6d920e4c13af5e59f6",
+  "syag_revision": "874e10ed80b75ebd20a10924c09d23486d56cec2",
+  "tracked_fixture_files": 145,
+  "discovered_command_count": 64,
+  "discovered_flag_count": 69,
+  "command_surface_equal": true,
+  "flag_surface_equal": true,
+  "canonical_graph_equal": true,
+  "nodes": 933,
+  "edges": 1103,
+  "communities": 99,
+  "normalization": [
+    "absolute fixture location",
+    "collection ordering",
+    "syag_version metadata"
+  ]
+}

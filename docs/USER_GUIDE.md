@@ -1,13 +1,13 @@
 # Syag user guide
 
-Syag turns a local project into a navigable knowledge graph for people and coding assistants. This guide describes the local 0.1.0 candidate. It does not claim the hosted service, PyPI distribution or every optional integration has been qualified.
+Syag turns a local project into a navigable knowledge graph for people and coding assistants. This guide describes the public local 0.1.0 preview. It does not claim the hosted service, PyPI distribution or every optional integration has been qualified.
 
 ## 1. Install
 
 Install Git and uv, and use Python 3.12 for the currently tested path. From a terminal:
 
 ```sh
-uv tool install --python 3.12 "syag[mcp,ollama,watch,pdf,office,svg,sql] @ git+https://github.com/TheHalfMoon/Syag.git@main"
+uv tool install --python 3.12 "syag[mcp,ollama,watch,pdf,office,svg,sql] @ git+https://github.com/TheHalfMoon/Syag.git@v0.1.0"
 syag --help
 syag-mcp --help
 ```
@@ -115,7 +115,7 @@ syag install --project --platform opencode
 
 Run only the relevant integration. Inspect the created skills, instructions and hooks before allowing your assistant to execute them. Supported installation targets also include kilo, aider, copilot, claw, droid, trae, trae-cn, hermes, kiro, pi, codebuddy, antigravity, antigravity-windows, windows, kimi, minimax, amp, agents, devin, gemini and cursor. Installation support is distinct from end-to-end model/session qualification.
 
-Native plugins pin the official release tag; use project-scoped installation until that tag is available. To remove Syag from a project use syag uninstall --project. Do not pass --purge unless you intend to delete its generated graph.
+Native plugins pin the official release tag; the v0.1.0 tag is now available. Project-scoped installation is also supported. To remove Syag from a project use syag uninstall --project. Do not pass --purge unless you intend to delete its generated graph.
 
 ## 6. MCP
 

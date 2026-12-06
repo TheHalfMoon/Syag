@@ -1,0 +1,38 @@
+{
+  "neo4j": {
+    "image": "neo4j@sha256:0bf0ec1c55ca60ea3841fe33615921909b3dd355cd77c1f37ef121fb7192cc88",
+    "nodes": 3,
+    "edges": 2,
+    "directed_edges": [
+      [
+        "atlas",
+        "CALLS",
+        "beacon"
+      ],
+      [
+        "beacon",
+        "WRITES_TO",
+        "cedar"
+      ]
+    ],
+    "two_pushes_idempotent": true
+  },
+  "falkordb": {
+    "image": "falkordb/falkordb@sha256:56160275dcd432daf441e761873c0747016ae222d9be4218433f5d009bf02079",
+    "nodes": 3,
+    "edges": 2,
+    "directed_edges": [
+      [
+        "atlas",
+        "CALLS",
+        "beacon"
+      ],
+      [
+        "beacon",
+        "WRITES_TO",
+        "cedar"
+      ]
+    ],
+    "two_pushes_idempotent": true
+  }
+}
