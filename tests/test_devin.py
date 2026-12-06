@@ -245,7 +245,7 @@ def test_devin_skill_file_uses_python_c_syntax():
     """
     import syag
     skill = (Path(syag.__file__).parent / "skill-devin.md").read_text()
-    assert '.syag_python) -c "' in skill, (
+    assert '.syag_python)" -c "' in skill, (
         "skill-devin.md must use the interpreter-detection pattern "
         "'$(cat syag-out/.syag_python) -c \"...\"'"
     )

@@ -7,7 +7,7 @@ Load this when the user ran `/syag add <url>` or passed `--watch`. Neither is pa
 Fetch a URL and add it to the corpus, then update the graph.
 
 ```bash
-$(cat syag-out/.syag_python) -c "
+"$(cat syag-out/.syag_python)" -c "
 import sys
 from syag.ingest import ingest
 from pathlib import Path
@@ -41,7 +41,7 @@ Supported URL types (auto-detected):
 Start a background watcher that monitors a folder and auto-updates the graph when files change.
 
 ```bash
-$(cat syag-out/.syag_python) -m syag.watch "$(cat syag-out/.syag_root)" --debounce 3
+"$(cat syag-out/.syag_python)" -m syag.watch "$(cat syag-out/.syag_root)" --debounce 3
 ```
 
 This watches the same folder syag extracted, read from the trusted `syag-out/.syag_root` that Step 1 resolved - there is no path to substitute, so a scan root containing shell metacharacters can never be re-interpreted here. Behavior depends on what changed:

@@ -124,7 +124,7 @@ def test_monolith_watch_uses_trusted_syag_root(skill_file: str):
         f"{skill_file} --watch command does not reference syag-out/.syag_python"
     )
     assert block == (
-        '$(cat syag-out/.syag_python) -m syag.watch '
+        '"$(cat syag-out/.syag_python)" -m syag.watch '
         '"$(cat syag-out/.syag_root)" --debounce 3'
     )
 

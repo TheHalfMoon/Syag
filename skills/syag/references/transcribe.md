@@ -26,7 +26,7 @@ Read the top god node labels from detect output or analysis, then compose a shor
 ```bash
 export SYAG_WHISPER_MODEL=base  # or whatever --whisper-model the user passed (must be exported)
 export SYAG_WHISPER_PROMPT="<the one-sentence domain hint you composed in Step 1>"
-$(cat syag-out/.syag_python) -c "
+"$(cat syag-out/.syag_python)" -c "
 import json, os, sys
 from pathlib import Path
 from syag.transcribe import transcribe_all

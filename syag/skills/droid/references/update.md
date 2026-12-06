@@ -7,7 +7,7 @@ Load this only when the user passed `--update` or `--cluster-only`. A first-time
 Use when you've added or modified files since the last run. Only re-extracts changed files - saves tokens and time.
 
 ```bash
-$(cat syag-out/.syag_python) -c "
+"$(cat syag-out/.syag_python)" -c "
 import sys, json
 from syag.detect import detect_incremental, save_manifest
 from pathlib import Path
@@ -46,7 +46,7 @@ if new_total > 0:
 Then populate `.syag_detect.json` so Steps 3A–6 (which read it unconditionally) see the right state for an incremental run. `files` carries the changed subset (drives Step 3A AST + Step 3B0 cache check on only what changed); `all_files` carries the full corpus for any step that needs corpus-wide context:
 
 ```bash
-$(cat syag-out/.syag_python) -c "
+"$(cat syag-out/.syag_python)" -c "
 import json
 from pathlib import Path
 r = json.loads(Path('syag-out/.syag_incremental.json').read_text(encoding=\"utf-8\"))
@@ -64,7 +64,7 @@ Path('syag-out/.syag_detect.json').write_text(json.dumps({
 If new files exist, first check whether all changed files are code files:
 
 ```bash
-$(cat syag-out/.syag_python) -c "
+"$(cat syag-out/.syag_python)" -c "
 import json
 from pathlib import Path
 
@@ -87,7 +87,7 @@ If no new files exist (only deletions), create an empty extraction so the merge 
 ```bash
 if [ ! -f syag-out/.syag_extract.json ]; then
     echo '[syag update] Only deletions -- creating empty extraction for merge.'
-    $(cat syag-out/.syag_python) -c "
+    "$(cat syag-out/.syag_python)" -c "
 import json
 from pathlib import Path
 Path('syag-out/.syag_extract.json').write_text(json.dumps({'nodes':[],'edges':[],'hyperedges':[],'input_tokens':0,'output_tokens':0}), encoding='utf-8')
@@ -99,7 +99,7 @@ fi
 Then:
 
 ```bash
-$(cat syag-out/.syag_python) -c "
+"$(cat syag-out/.syag_python)" -c "
 import json
 from pathlib import Path
 from syag.build import build_merge
@@ -193,7 +193,7 @@ Then run Steps 4–8 on the merged graph as normal.
 After Step 4, show the graph diff:
 
 ```bash
-$(cat syag-out/.syag_python) -c "
+"$(cat syag-out/.syag_python)" -c "
 import json
 from syag.analyze import graph_diff
 from syag.build import build_from_json

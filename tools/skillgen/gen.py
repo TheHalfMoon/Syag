@@ -429,7 +429,7 @@ def _render_frontmatter(platform: Platform) -> str:
 # untranslated bash to the Windows variant. ``_POWERSHELL_BANNED_TOKENS`` is the
 # belt-and-braces post-check on the final body.
 
-_PY_INVOKE_POSIX = '$(cat syag-out/.syag_python) -c "'
+_PY_INVOKE_POSIX = '"$(cat syag-out/.syag_python)" -c "'
 _PY_INVOKE_PS_OPEN = "@'"
 _PY_INVOKE_PS_CLOSE = "'@ | & (Get-Content syag-out\\.syag_python) -"
 _MKDIR_POSIX = "mkdir -p syag-out"
@@ -1235,7 +1235,7 @@ def _is_watch_injection_fix_line(line: str) -> bool:
     stripped = line.strip()
     return (
         stripped == "python3 -m syag.watch INPUT_PATH --debounce 3"
-        or stripped == '$(cat syag-out/.syag_python) -m syag.watch "$(cat syag-out/.syag_root)" --debounce 3'
+        or stripped == '"$(cat syag-out/.syag_python)" -m syag.watch "$(cat syag-out/.syag_root)" --debounce 3'
         or stripped == "Replace INPUT_PATH with the folder to watch. Behavior depends on what changed:"
         or stripped == "This watches the same folder syag extracted, read from the trusted `syag-out/.syag_root` that Step 1 resolved - there is no path to substitute, so a scan root containing shell metacharacters can never be re-interpreted here. Behavior depends on what changed:"
     )
@@ -1358,7 +1358,7 @@ def _is_code_only_fast_path_fix_line(line: str) -> bool:
             'import json',
             'from pathlib import Path',
             '"',
-            '$(cat syag-out/.syag_python) -c "',
+            '"$(cat syag-out/.syag_python)" -c "',
             "if [ ! -f .syag_extract.json ]; then",
             "if [ ! -f syag-out/.syag_extract.json ]; then",
         )
@@ -1567,6 +1567,9 @@ def monolith_roundtrip(platform: Platform) -> list[str]:
         if not _is_trigger_line(l)
     ]
 
+    # The interpreter path must stay a single shell word, even with spaces.
+    # Normalize this precise token only for the historical parity comparison.
+    original_lines = [re.sub(r'(?<!")\$\(cat syag-out/\.syag_python\)(?= -(?:c|m)\b|`)', '"$(cat syag-out/.syag_python)"', l) for l in original_lines]
     added = Counter(rendered_lines) - Counter(original_lines)
     removed = Counter(original_lines) - Counter(rendered_lines)
 
