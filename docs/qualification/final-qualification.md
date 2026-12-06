@@ -32,3 +32,7 @@ The public release remains a preview. A stable label, PyPI publication and certi
 ## Additional host contract checks
 
 See [Gemini and Droid host contracts](agent-host-contracts.md) for actual host tool execution with synthetic loopback model responses. These close host-protocol checks, not autonomous model reasoning.
+
+## Stronger local model follow-up
+
+The [Qwen3 semantic comparison](semantic-qwen3.md) matched all six entity labels and four directed relation triples on the two tested fixtures. Full metadata and universal semantic accuracy remain unqualified.

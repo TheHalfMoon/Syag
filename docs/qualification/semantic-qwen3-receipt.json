@@ -1,0 +1,318 @@
+{
+  "model": "qwen3:4b-instruct",
+  "context": 8192,
+  "seed": 42,
+  "fixtures": {
+    "atlas": {
+      "graphify": {
+        "exit": 0,
+        "entities_found": 3,
+        "entities_expected": 3,
+        "directed_relations_found": 1,
+        "directed_relations_expected": 2,
+        "node_count": 3,
+        "edge_count": 2,
+        "expected_relation_hits": [
+          true,
+          false
+        ]
+      },
+      "syag": {
+        "exit": 0,
+        "entities_found": 3,
+        "entities_expected": 3,
+        "directed_relations_found": 1,
+        "directed_relations_expected": 2,
+        "node_count": 3,
+        "edge_count": 2,
+        "expected_relation_hits": [
+          true,
+          false
+        ]
+      }
+    },
+    "orion": {
+      "graphify": {
+        "exit": 0,
+        "entities_found": 3,
+        "entities_expected": 3,
+        "directed_relations_found": 2,
+        "directed_relations_expected": 2,
+        "node_count": 3,
+        "edge_count": 2,
+        "expected_relation_hits": [
+          true,
+          true
+        ]
+      },
+      "syag": {
+        "exit": 0,
+        "entities_found": 3,
+        "entities_expected": 3,
+        "directed_relations_found": 2,
+        "directed_relations_expected": 2,
+        "node_count": 3,
+        "edge_count": 2,
+        "expected_relation_hits": [
+          true,
+          true
+        ]
+      }
+    }
+  },
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "reference_revision": "32836e2b92d7e5e65f709f6d920e4c13af5e59f6",
+  "syag_engine_revision": "874e10ed80b75ebd20a10924c09d23486d56cec2",
+  "label_and_directed_relation_comparison": {
+    "atlas": {
+      "actual_labels_equal": true,
+      "actual_directed_relation_triples_equal": true,
+      "full_graph_payload_equal_excluding_token_counts": false,
+      "raw_reference": {
+        "nodes": [
+          {
+            "id": "architecture_atlas",
+            "label": "Atlas",
+            "file_type": "document",
+            "source_file": "architecture.md",
+            "captured_at": null,
+            "author": null,
+            "contributor": null,
+            "rationale": "Atlas is described as an API gateway in the architecture document."
+          },
+          {
+            "id": "architecture_beacon",
+            "label": "Beacon",
+            "file_type": "document",
+            "source_file": "architecture.md",
+            "captured_at": null,
+            "author": null,
+            "contributor": null,
+            "rationale": "Beacon is described as a payment service in the architecture document."
+          },
+          {
+            "id": "architecture_cedar",
+            "label": "Cedar",
+            "file_type": "document",
+            "source_file": "architecture.md",
+            "captured_at": null,
+            "author": null,
+            "contributor": null,
+            "rationale": "Cedar is described as a database in the architecture document."
+          }
+        ],
+        "edges": [
+          {
+            "source": "architecture_atlas",
+            "target": "architecture_beacon",
+            "relation": "calls",
+            "confidence": "EXTRACTED",
+            "confidence_score": 1.0,
+            "source_file": "architecture.md",
+            "source_location": null,
+            "weight": 1.0
+          },
+          {
+            "source": "architecture_beacon",
+            "target": "architecture_cedar",
+            "relation": "writes_to",
+            "confidence": "EXTRACTED",
+            "confidence_score": 1.0,
+            "source_file": "architecture.md",
+            "source_location": null,
+            "weight": 1.0
+          }
+        ],
+        "hyperedges": [],
+        "input_tokens": 1114,
+        "output_tokens": 420,
+        "model": "qwen3:4b-instruct",
+        "finish_reason": "stop"
+      },
+      "raw_syag": {
+        "nodes": [
+          {
+            "id": "src_architecture_atlas",
+            "label": "Atlas",
+            "file_type": "document",
+            "source_file": "architecture.md",
+            "captured_at": null,
+            "author": null,
+            "contributor": null,
+            "rationale": null
+          },
+          {
+            "id": "src_architecture_beacon",
+            "label": "Beacon",
+            "file_type": "document",
+            "source_file": "architecture.md",
+            "captured_at": null,
+            "author": null,
+            "contributor": null,
+            "rationale": null
+          },
+          {
+            "id": "src_architecture_cedar",
+            "label": "Cedar",
+            "file_type": "document",
+            "source_file": "architecture.md",
+            "captured_at": null,
+            "author": null,
+            "contributor": null,
+            "rationale": null
+          }
+        ],
+        "edges": [
+          {
+            "source": "src_architecture_atlas",
+            "target": "src_architecture_beacon",
+            "relation": "calls",
+            "confidence": "EXTRACTED",
+            "confidence_score": 1.0,
+            "source_file": "architecture.md",
+            "weight": 1.0
+          },
+          {
+            "source": "src_architecture_beacon",
+            "target": "src_architecture_cedar",
+            "relation": "writes_to",
+            "confidence": "EXTRACTED",
+            "confidence_score": 1.0,
+            "source_file": "architecture.md",
+            "weight": 1.0
+          }
+        ],
+        "hyperedges": [],
+        "input_tokens": 1114,
+        "output_tokens": 383,
+        "model": "qwen3:4b-instruct",
+        "finish_reason": "stop"
+      }
+    },
+    "orion": {
+      "actual_labels_equal": true,
+      "actual_directed_relation_triples_equal": true,
+      "full_graph_payload_equal_excluding_token_counts": false,
+      "raw_reference": {
+        "nodes": [
+          {
+            "id": "orion_service",
+            "label": "Orion Service",
+            "file_type": "document",
+            "source_file": "architecture.md",
+            "author": null,
+            "contributor": null,
+            "rationale": null
+          },
+          {
+            "id": "vega_authentication_service",
+            "label": "Vega Authentication Service",
+            "file_type": "document",
+            "source_file": "architecture.md",
+            "author": null,
+            "contributor": null,
+            "rationale": null
+          },
+          {
+            "id": "lyra_configuration_document",
+            "label": "Lyra Configuration Document",
+            "file_type": "document",
+            "source_file": "architecture.md",
+            "author": null,
+            "contributor": null,
+            "rationale": null
+          }
+        ],
+        "edges": [
+          {
+            "source": "orion_service",
+            "target": "vega_authentication_service",
+            "relation": "calls",
+            "confidence": "EXTRACTED",
+            "confidence_score": 1.0,
+            "source_file": "architecture.md",
+            "weight": 1.0
+          },
+          {
+            "source": "vega_authentication_service",
+            "target": "lyra_configuration_document",
+            "relation": "references",
+            "confidence": "EXTRACTED",
+            "confidence_score": 1.0,
+            "source_file": "architecture.md",
+            "weight": 1.0
+          }
+        ],
+        "hyperedges": [],
+        "input_tokens": 1116,
+        "output_tokens": 222,
+        "model": "qwen3:4b-instruct",
+        "finish_reason": "stop"
+      },
+      "raw_syag": {
+        "nodes": [
+          {
+            "id": "orion_service_service",
+            "label": "Orion Service",
+            "file_type": "document",
+            "source_file": "architecture.md",
+            "captured_at": null,
+            "author": null,
+            "contributor": null,
+            "rationale": null
+          },
+          {
+            "id": "vega_authentication_service",
+            "label": "Vega Authentication Service",
+            "file_type": "document",
+            "source_file": "architecture.md",
+            "captured_at": null,
+            "author": null,
+            "contributor": null,
+            "rationale": null
+          },
+          {
+            "id": "lyra_configuration_document",
+            "label": "Lyra Configuration Document",
+            "file_type": "document",
+            "source_file": "architecture.md",
+            "captured_at": null,
+            "author": null,
+            "contributor": null,
+            "rationale": null
+          }
+        ],
+        "edges": [
+          {
+            "source": "orion_service_service",
+            "target": "vega_authentication_service",
+            "relation": "calls",
+            "confidence": "EXTRACTED",
+            "confidence_score": 1.0,
+            "source_file": "architecture.md",
+            "weight": 1.0
+          },
+          {
+            "source": "vega_authentication_service",
+            "target": "lyra_configuration_document",
+            "relation": "references",
+            "confidence": "EXTRACTED",
+            "confidence_score": 1.0,
+            "source_file": "architecture.md",
+            "weight": 1.0
+          }
+        ],
+        "hyperedges": [],
+        "input_tokens": 1116,
+        "output_tokens": 381,
+        "model": "qwen3:4b-instruct",
+        "finish_reason": "stop"
+      }
+    }
+  },
+  "entities_equal": 6,
+  "directed_relation_triples_equal": 4,
+  "initial_strict_expected_relation_score_each_engine": "3/4",
+  "initial_score_note": "The predeclared expected write relation allowed 'writes', 'writes to', and 'shares_data_with' but omitted 'writes_to'. Both actual outputs contain the identical correct directed 'writes_to' edge. Retain the original score; factual alias review finds 4/4. No full-payload parity claimed.",
+  "paid_inference": false
+}
