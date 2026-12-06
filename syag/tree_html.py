@@ -410,7 +410,7 @@ _HTML_TEMPLATE = r"""<!DOCTYPE html>
     <svg id="tree-svg" width="{svg_width}" height="{svg_height}"></svg>
   </div>
 
-  <script src="https://d3js.org/d3.v7.min.js"></script>
+  {d3_script}
   <script>
     const initialJsonData = {data_json};
 
@@ -703,7 +703,10 @@ def emit_html(
     # element (escaping only `</` leaves the `<!--` + `<script` breakout open, #4124),
     # and HTML-escape values that land in <title>/<h1>.
     data_json = json.dumps(tree, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
+    from syag._vendor_scripts import vendor_script
+
     return _HTML_TEMPLATE.format(
+        d3_script=vendor_script("d3"),
         title=_html.escape(title),
         header=_html.escape(header),
         svg_width=svg_width,

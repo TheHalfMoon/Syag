@@ -12,4 +12,5 @@ Syag adaptation: product identifiers, paths, and repository integration have bee
 Bundled visualization libraries:
 - vis-network 9.1.13 (Apache-2.0 OR MIT), https://github.com/visjs/vis-network
 - Mermaid 12.4.1 (MIT), https://github.com/mermaid-js/mermaid
+- D3 7.9.0 (ISC), https://github.com/d3/d3
 Original license texts and unmodified JavaScript are retained under syag/vendor/.

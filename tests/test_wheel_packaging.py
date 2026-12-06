@@ -95,5 +95,5 @@ def test_skill_artifact_ships_in_wheel(artifact: Path, wheel_namelist: set[str])
 
 def test_visualization_assets_ship_in_wheel(wheel_namelist):
     expected = {f"syag/vendor/{p.name}" for p in (PKG / "vendor").iterdir()}
-    assert len(expected) == 5
+    assert len(expected) == 7
     assert expected <= wheel_namelist

@@ -7,7 +7,7 @@ import pytest
 from syag import _vendor_scripts as vendor
 
 
-@pytest.mark.parametrize("name", ["vis-network", "mermaid"])
+@pytest.mark.parametrize("name", ["vis-network", "mermaid", "d3"])
 def test_vendor_script_embeds_exact_verified_asset(name):
     version, digest, licenses = vendor._ASSETS[name]
     html = vendor.vendor_script(name)

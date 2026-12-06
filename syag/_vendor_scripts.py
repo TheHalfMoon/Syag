@@ -8,6 +8,7 @@ from functools import lru_cache
 from importlib.resources import files
 
 _ASSETS = {
+    "d3": ("7.9.0", "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539", ("LICENSE",)),
     "vis-network": ("9.1.13", "beb41e4d2f0a4119fb3b96112c57fab570002a8cdb5c9eb5993202d28d4ae736", ("LICENSE-MIT", "LICENSE-APACHE-2.0")),
     "mermaid": ("12.4.1", "9b5293fd4b93ee841010d1089147c585d2a29a7f9605070d2a0d8d3c32f90820", ("LICENSE",)),
 }
