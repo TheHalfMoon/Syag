@@ -45,7 +45,7 @@ The hosted application, pricing website, and managed service are not yet impleme
 - Generate interactive graph, call-flow and tree views; export wiki, Obsidian and graph data formats.
 - Maintain project graphs, connect coding assistants and serve a local MCP endpoint.
 
-See the [user guide](docs/USER_GUIDE.md) and [Arabic quickstart](docs/translations/README.ar-SA.md) for installation, zero-model workflows, local AI, integrations, exports and privacy. See the [completion ledger](docs/qualification/product-completion.md) for qualification scope and open gates.
+See the [user guide](docs/USER_GUIDE.md) and [31 localized quickstarts](docs/translations/README.md) for installation, zero-model workflows, local AI, integrations, exports and privacy. See the [completion ledger](docs/qualification/product-completion.md) for qualification scope and open gates.
 
 ## Documentation and provenance
 

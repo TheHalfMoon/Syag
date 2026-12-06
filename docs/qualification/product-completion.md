@@ -9,6 +9,10 @@ Baseline local qualification: Windows nonserial 12,649 passed (275 skipped, 5 xf
 - d547cdc: official Git source in optional dependency hints, regenerate 134 skill artifacts, synchronize 13 native plugin files. First focused run had one native plugin snapshot mismatch; after sync, 226 passed and 3 xfailed, exit zero.
 - User guide and Arabic quickstart: documented local deterministic workflow, Ollama, agents, MCP, watch, memory, cross-project graphs and exports. Independent synthetic Windows source smoke: extraction, clustering, query, explain, path, affected, god-nodes, cycles, save-result, reflect, tree, eight export commands, Codex project install/uninstall and incremental update/query passed (exit 0). Initial benchmark sample had no matching concepts; a separate authentication fixture produced an estimated 1.6x token reduction and exit 0. This is not a representative performance claim. Live watch, actual agent sessions and external database pushes were not part of this smoke.
 
+- 69bb708: quote persisted interpreter command substitutions in POSIX skill templates, preserving the PowerShell translator and frozen baseline comparison. Regenerated 134 artifacts; synchronized native plugin files. Generator check, monolith roundtrip, coverage, schema and always-on guards passed. Windows focused 250 passed, 32 skipped (including POSIX-only tests); real spaced-path execution remains to be qualified on a POSIX host.
+- Localized documentation: 31 quickstarts now replace placeholders. These are concise localized entry points to the full English guide, not full-length or independently native-reviewed translations.
+- Identity: unreferenced inherited community banner removed; graph hero replaced with the screenshot from the baseline installed-wheel offline browser test on synthetic source. Original material is retained in the source archive. Legal attribution preserved.
+
 ## Release acceptance, not a percentage estimate
 
 | Area | Evidence / remaining gate |
@@ -21,7 +25,7 @@ Baseline local qualification: Windows nonserial 12,649 passed (275 skipped, 5 xf
 | Watch, hooks, memory, cross-repo, exports | Unit coverage exists; fresh installed workflow smoke required. |
 | Optional providers, media, databases | Separate real dependency/service tests where available; do not imply live service parity from mocked tests. |
 | Packaging | Build and inspect exact candidate wheel/sdist; independent installation and checksums. |
-| Docs | English user guide and Arabic quickstart written; remaining localized pages, identity audit and truthful release notes remain. |
+| Docs | English user guide and 31 localized quickstarts written; full-length native-language review and truthful release notes remain. |
 | Publication | No tag, GitHub release or PyPI publication; namespace ownership/trusted publishing not verified. |
 | Platform scope | Windows, native Linux and Apple Silicon tested; Intel macOS not physically qualified. |
 
