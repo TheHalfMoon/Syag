@@ -17,6 +17,15 @@ def test_vendor_script_embeds_exact_verified_asset(name):
     assert hashlib.sha256(base64.b64decode(match.group(1))).hexdigest() == digest
     assert not re.search(r'<script[^>]+src="https?://', html)
     assert "license notices" in html
+    assert "<!--" not in html
+    from html import unescape
+    from importlib.resources import files
+
+    notice = re.search(r'<template id="syag-license-[^"]+"><pre>(.*?)</pre></template>', html, re.DOTALL)
+    assert notice
+    root = files("syag").joinpath("vendor")
+    for license in licenses:
+        assert root.joinpath(f"{name}-{version}-{license}.txt").read_text(encoding="utf-8") in unescape(notice.group(1))
 
 
 def test_vendor_asset_tampering_fails_closed(monkeypatch):

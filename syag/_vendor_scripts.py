@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import html
 from functools import lru_cache
 from importlib.resources import files
 
@@ -26,12 +27,13 @@ def vendor_script(name: str) -> str:
     if hashlib.sha256(data).hexdigest() != digest:
         raise RuntimeError(f"Bundled visualization asset failed integrity check: {stem}")
     notices = "\n".join(root.joinpath(f"{stem}-{license}.txt").read_text(encoding="utf-8") for license in licenses)
-    # The exported document redistributes the bundle, so keep license texts
-    # with it. Prevent a comment terminator in the trusted license text.
-    notices = notices.replace("-->", "-- >")
+    # Keep the original license texts in the exported document. An inert HTML
+    # template with escaped text avoids raw comment-open sequences and preserves
+    # the graph renderer's script-breakout invariant.
+    notices = html.escape(notices, quote=False)
     encoded = base64.b64encode(data).decode("ascii")
     return (
-        f"<!-- {stem} license notices\n{notices}\n-->\n"
+        f'<template id="syag-license-{name}"><pre>{stem} license notices\n{notices}\n</pre></template>\n'
         f'<script id="syag-vendor-{name}" data-version="{name}@{version}" '
         f'src="data:application/javascript;base64,{encoded}"></script>'
     )
