@@ -23,3 +23,11 @@ Next: fresh native Goldfish review of V3 feature design and full M0 execution pl
 
 ## Targeted V3 recheck and proposed follow-up
 The [actual recheck](egm-v3-codex-recheck.md) on 649fbac completed two native GPT-6-Luna reviewers. Both original blockers addressed for M0 only; four deduplicated Major findings remain. M0 NO-GO. [Reproducibility contract](SYAG-M0-REPRODUCIBILITY.md) proposes exact synthetic source bytes and selectors, an independently frozen representative oracle before M0B, a concrete namespace-denial preflight, fixed minimum-sample and paired uncertainty rules, and explicit unavailable privacy cases. Also corrected --out graph path to <out>/syag-out/graph.json per syag/cli.py. These are draft repairs, not independently accepted. Representative corpus is not yet frozen, egress preflight not run, benchmarks not run. Re-review amended exact revision before M0A execution; no approval for M0B until independent manifest and isolation evidence gate.
+
+## Antigravity Remediation & Re-Audit Summary (`d607f7f` -> `7b55a9d` -> `7d2b020` -> `4ed88e5`, 2026-12-07)
+Full trace preserved in [SYAG-EGM-FINAL-REVIEW.md](SYAG-EGM-FINAL-REVIEW.md) and [egm-final-antigravity-r2/cycle2_1_reaudit_summary.md](egm-final-antigravity-r2/cycle2_1_reaudit_summary.md):
+- `d607f7f` Antigravity recheck (`72ee938b`, `2b20f2cc`, `0af22d27`): `NO-GO`.
+- Cycle 1 (`7b55a9d`, 10 reviewers): `NO-GO`; remediated in Cycle 2 (`7d2b020`).
+- Cycle 2 (`7d2b020`, 10 reviewers): `NO-GO`; remediated in Cycle 2.1 (`4ed88e5`, resolving Stage 6 comprehension blockers, Stage 7 structural/style blockers, `M2b` decoupling, unified `M2a` query parity, `M0H` Tier-0 extraction, `NONE` branch, `C01`/`S01`/`R01`/`L01`, `§3.1`, and `M6` `Candidate C` pruning).
+- Cycle 2.1 Max-1 Re-Audit (`4ed88e5`, 8 reviewers): Honest verdict **`NO-GO` for `M0` execution** — 5 remaining codebase/protocol blockers (`C2.1-B1`..`B5`: `B01` Subcase 1 header, `M0A` `negative_scope_ids[]` line collision, `M0A` SCIP `@<sha>`/`protoc`, `manifest.json` MD5 vs SHA-256 fallback, `install.py` `25` targets/`--project`) and 5 majors (`C2.1-M1..5`) require a bounded Cycle 3 pass before `M0A`/`M0B` runs. Zero runtime files modified (`docs/designs/` only).
+
