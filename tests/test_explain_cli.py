@@ -423,3 +423,25 @@ def test_explain_double_colon_label_not_hijacked_by_a_coincidental_path_match(mo
     out = _run(monkeypatch, p, "mylib::Bar", capsys)
     assert "Ambiguous" not in out
     assert "ID:        mylib_bar" in out
+
+
+def test_explain_opt_in_evidence(monkeypatch, tmp_path, capsys):
+    p = _write_graph(tmp_path)
+    data = json.loads(p.read_text())
+    data["links"][0].update(source_file="caller.ts", source_location="L7",
+                            also_seen=[{"confidence": "INFERRED",
+                                        "source_file": "notes.md",
+                                        "source_location": "L4",
+                                        "confidence_score": 0.6}])
+    p.write_text(json.dumps(data))
+    default = _run(monkeypatch, p, "validateSanitySession", capsys)
+    assert "Stored evidence" not in default
+    monkeypatch.setattr(mainmod.sys, "argv",
+        ["syag", "explain", "validateSanitySession", "--graph", str(p), "--evidence"])
+    mainmod.main()
+    out = capsys.readouterr().out
+    assert "Stored evidence (not independently verified)" in out
+    assert '"classification": "EXTRACTED"' in out
+    assert '"classification": "INFERRED"' in out
+    assert '"source_file": "caller.ts"' in out
+    assert '"source_file": "notes.md"' in out
