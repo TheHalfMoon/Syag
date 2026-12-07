@@ -1,129 +1,89 @@
 # Syag 2.0 Architecture Decision Records (`ADR-001` through `ADR-012`)
 
-**Status**: Final Consolidated Decision Record (Target Baseline: `TheHalfMoon/Syag`, Branch `feat/morize-graph-evidence`)
-**Supersedes**: Informal or undecided choices flagged in `SYAG-MASTER-PLAN-V2.md`, `SYAG-MASTER-PLAN-V3.md`, and `d607f7f` review audits.
-**Related Specs**: [SYAG-ARCHITECTURE-FINAL.md](SYAG-ARCHITECTURE-FINAL.md), [SYAG-SOURCE-ACQUISITION-FINAL.md](SYAG-SOURCE-ACQUISITION-FINAL.md), [SYAG-BENCHMARK-PROTOCOL.md](SYAG-BENCHMARK-PROTOCOL.md), [SYAG-IMPLEMENTATION-ROADMAP.md](SYAG-IMPLEMENTATION-ROADMAP.md).
+**Status Overview**: Policy & `M0` measurement decisions (`ADR-009`, `ADR-011`, `ADR-012`) are **Accepted for Immediate Enforcement**. Architectural changes (`ADR-001`–`ADR-008`, `ADR-010`) are **Proposed / Conditional (Gated on `M0B` empirical selection or explicit demand/RFC approval)** so unmeasured rewrites are never committed prematurely.
 
 ---
 
-## Decision Summary Matrix
+## 1. Decision Summary Matrix
 
-| ADR | Topic | Decision | Primary Rejected Alternative | Reversal Trigger (Measured) |
-| :--- | :--- | :--- | :--- | :--- |
-| `ADR-001` | Core Graph Storage | Keep NetworkX + Atomic `graph.json` (`links`) as canonical truth; SQLite `index.sqlite` strictly derived | Rewrite core onto LadybugDB / Kuzu embedded graph DB | Measured > 2.0 GiB RSS or > 250 ms warm p95 after `M2a` SQLite FTS5 projection on 100k-file workload |
-| `ADR-002` | Code Intelligence | Dual-layer: Tree-sitter AST with UTF-8 byte spans + official `scip.proto` protobuf ingestion + optional local `scip-*` CLIs | Require Language Server Protocol (`multilspy`) daemon at query time | Official SCIP indexers unavailable for an active target language while LSP achieves >= 0.98 precision without daemon hang |
-| `ADR-003` | Symbol Identity & Confidence | Deterministic URI/hash IDs + explicit `EXTRACTED` / `INFERRED` / `AMBIGUOUS` separation + byte-span occurrence records | Heuristic-only string matching or collapsing `calls`/`references` blindly | Byte-span occurrence explosion > 500 MiB JSON cap -> spill occurrence index into `index.sqlite` |
-| `ADR-004` | Local Retrieval | SQLite FTS5 (`unicode61` + BM25) + 1-2 hop graph neighborhood + RRF (`k=60`); optional CPU vectors in `M7` | Mandatory dense embeddings / vector DB or external search server | Lexical + graph FTS5 fails `Recall@10` gate (`M2c` conditional vector trigger only after `M2a`/`M2b` measurement) |
-| `ADR-005` | Context Compiler (`ContextPackV1`) | Deterministic token budgeter (`approx_char4` or explicit local tokenizer), exact revision & omit reporting | Unbounded plain-text dump (`_subgraph_to_text` raw truncation) | Host MCP clients require streaming chunked responses for packs > 128 KiB |
-| `ADR-006` | Project Memory | Clean-room typed local memory tables in SQLite + signed/approved JSON/Markdown export; `.syag_learning.json` kept derived | Hosted Neo4j/FalkorDB Graphiti server or unverified auto-promotion | User teams require Git-committed per-decision YAML files in addition to SQLite store |
-| `ADR-007` | Document & Multimodal Parsing | Keep Syag text/Markdown/PDF extractors; add optional `markitdown`/`pdfplumber`/`pypdfium2`; gate `docling` | Bundle full PyTorch/Docling stack in base PyPI wheel | Base wheel size exceeds 25 MiB or cold CLI import exceeds 500 ms |
-| `ADR-008` | Agent Host & MCP Integration | Local `stdio` MCP (`modelcontextprotocol/python-sdk`) + structured CLI `--json` across 7 host environments | Per-agent custom forks or background HTTP daemon on fixed shared port | Host environment disallows stdio subprocess spawning |
-| `ADR-009` | Security & Privacy Boundary | Fail-closed containment (`paths.py`), sanitization (`security.py`), per-workspace graph binding, bounded OS claims | Universal cross-OS isolation claims from Linux namespace checks | OS capability tests transition from `NOT RUN/UNQUALIFIED` to automated CI pass on Windows/macOS runners |
-| `ADR-010` | Commercial Boundary & Licensing | Apache-2.0 OSS core permanently local/free; Pro extensions via Polar.sh MoR + Ed25519 signed offline lease | Hosted API gateway, SaaS license server telemetry, or PolyForm donor imports | Polar.sh discontinues public license-key validation or offline lease standard changes |
-| `ADR-011` | Benchmark Statistical Protocol | Dual Tier S / Tier L adapter, 4 pre-pinned repos (2 Python + 2 TS), `M1 > M2` precedence, headroom-safe M2 gates | Ad-hoc runner scripts, `N_repo=1` TS evaluation, uncapped `+0.10` delta | Discovery of upstream licensing change or benchmark contamination in any pre-pinned repo |
-| `ADR-012` | Phased Delivery & Zero-Cost CI | Strict phase dependency chain `M0` -> `M1` -> `M2` -> `M3` -> `M4` -> `M5` -> `M6` -> `M7` with AST/network CI guards | Big-bang rewrite merging unmeasured retrieval and memory features at once | None; phased measurement is mandatory under project governance |
+| ADR | Topic | Status | Proposed / Active Decision | Primary Rejected Alternative & Rationale | Reversal / Unlock Trigger |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| `ADR-001` | Core Graph Storage & Read Path | Proposed (`M2a` if triggered) | Keep NetworkX + Atomic `graph.json` (`links` in clustered, `edges` normalized) with file-level `file_hashes`; `M2a` queries read `index.sqlite` directly without loading NetworkX | Immediate `LadybugDB/Kuzu` C++ rewrite (adds native wheel/ABI risk across 3 OSes before measuring bottlenecks); repeating 64B digests per node/link | Measured `VmHWM > 2.0 GiB` or warm `p95 > 250 ms` persists after `M2a` SQLite projection |
+| `ADR-002` | Code Intelligence & SCIP | Proposed (`M1a` active if `M1` triggers; `M1b` conditional) | `M1a`: Tree-sitter UTF-8 `[start, end)` byte spans + module-scope calls/references + TS `function_signature`. `M1b` ONLY if `M1a` misses `>= 0.98 / >= 0.95`: `scip.proto` overlay | `stack-graphs` (high per-language `.tsg` Rust maintenance); `joern` (heavy JVM heap); live `multilspy` daemon (`0.1.1` pre-alpha hangs) | `M1a` satisfies `>= 0.98 / >= 0.95` on 4-repo holdout -> defer `M1b` SCIP protobuf |
+| `ADR-003` | Symbol Identity & Confidence | Proposed (`M1a`) | Canonical URI + deterministic hash ID (`ids.py`); explicit `EXTRACTED` (`>= 0.90`) / `INFERRED` (`0.50–0.89`) / `AMBIGUOUS` (`< 0.50`); file-level `file_hashes` + `also_seen` preservation (`build.py`) | Persisting internal `local_alias` (`extract.py:15224`); inflating `graph.json` past `512 MiB` (`SYAG_MAX_GRAPH_BYTES`) cap | Occurrence counts risk `512 MiB` JSON cap -> spill high-cardinality occurrences to `index.sqlite` |
+| `ADR-004` | Local Retrieval | Proposed (`M2a` if `M2` triggers) | Escape FTS5 `MATCH` queries over `unicode61 tokenchars '_.'` + BM25 + 1–2 hop graph RRF (`k=60`); `ripgrep` raw fallback; neural `[vectors]` deferred RFC | Replacing `serve.py` ranking unconditionally prior to `M0B`; `bm25s` in-memory arrays duplicate disk FTS5; hosted/cloud vectors violate `ZERO_COST.md` | FTS5 + graph RRF fails `Class R` post-`M2b` -> trigger `[vectors]` RFC |
+| `ADR-005` | Deterministic Context Compiler | Proposed (`M2b` if `M2` triggers) | `ContextPackV1` JSON (`classification`, `score`, `budget_truncated_count`, `overhead_tokens`, progressive AST-aligned windowing, explicit `tokenizer_id` honesty) | Raw slicing (`_subgraph_to_text`); dropping oversized rank-1 items wholesale; claiming exact token counts using character division | Client hosts require streamed partial chunks > `128 KiB` |
+| `ADR-006` | Local Project Memory | Proposed (`M3` RFC) | First evaluate extending `syag/reflect.py` + `syag-out/memory/*.md`; if typed graph store approved, use SQLite `memory.sqlite` with human-only TTY `approve` | `graphiti`/`mem0` runtime deps (mandate `neo4j`/`qdrant` + `posthog` telemetry); allowing agent CLI/MCP auto-approval (`TH-1` prompt-injection risk) | Evaluation shows markdown/sidecar extensions suffice cleanly without SQLite |
+| `ADR-007` | Document Parsing | Proposed (`M4b` RFC) | Anchor extensions on `syag/detect.py` (`[pdf]`/`[office]` extras) + `syag/sections.py`; optional `[docs]` (`markitdown`/`pdfplumber`/`pypdfium2`); defer `docling` `[docs-heavy]` | Modifying `syag/ingest.py` URL saver; bundling multi-hundred-MB PyTorch/OCR layout weights into base Syag wheel | Base wheel size exceeds `25 MiB` or cold import exceeds `500 ms` |
+| `ADR-008` | Agent Host & MCP Integration | Proposed (`M5`) | Standardize on `syag-mcp` / `python -m syag.serve` (`13` existing tools + optional `syag serve` alias); targeted MCP JSON/TOML config writers in `install.py`; offline `gh` guard | Rewriting existing `install.py` (already supports 22+ platforms) or allowing `list_prs` to invoke `gh` under `SYAG_OFFLINE=1` | Host environments restrict stdio MCP transport |
+| `ADR-009` | Security, Privacy & Capability Bounds | **Accepted Baseline (`M0`–`M7`)** | Bounded 3x8 per-OS capability reporting (`PASS` / `NOT RUN/UNQUALIFIED` / `BLOCKED`); `detect.py:_resolves_under_root`; `512 MiB` `SYAG_MAX_GRAPH_BYTES`; non-`fsync` honesty (`paths.py:201`) | Claiming universal cross-OS isolation from Linux namespace checks; guessing test coverage where unit tests do not exist | Cross-OS automation (`M4`/`M5`) converts `NOT RUN/UNQUALIFIED` rows to `PASS` |
+| `ADR-010` | Commercial Boundary & Zero-Cost Compliance | **Deferred Candidate (`M6` Demand Gate)** | Apache-2.0 OSS core permanently local/free (`LICENSE-MIT`, `NOTICE` preserved); `M6` payment/entitlement mechanics deferred pending `COMMERCIAL-BOUNDARY.md:20` proof & zero runtime edge signers | Client-embedded private keys (`COMMERCIAL-BOUNDARY.md:16`); founder-hosted signing edge action (`ZERO_COST.md:15-16`); assuming Polar.sh Saudi eligibility unverified | Written MoR eligibility & user demand validation unlocks `M6` RFC |
+| `ADR-011` | Reproducible Benchmark & Decision Protocol | **Accepted for `M0`** | Dual `Tier S` / `Tier L` scoring, 4 pre-pinned repos (`Syag`, `click`, `zod`, `ky`), `M1 > M2` tie-break, headroom-safe `Class R/G/P`, `ABSTENTION` in `FN`, Linux `$HOME/syag-m0-<id>` namespace | Single-repo TS evaluation (`N_repo=1`); `/tmp` mounts overwritten by `tmpfs`; `SYAG_QUERY_LOG=0` path bug; `.[all,dev]` extra bug | Upstream repo license change or benchmark contamination discovered |
+| `ADR-012` | Phased Gated Delivery & CI | **Accepted Governance** | Strictly empirically unlocked progression: `M0` -> single `M0B`-selected next phase -> each phase gated by receipt + readiness review | Unmeasured waterfall commits; adding `scripts/verify_zero_cost.py` inside read-only `M0` | None; phased measurement governs all work |
 
 ---
 
-## Detailed Records
+## 2. Detailed Architecture Decision Records
 
-### `ADR-001` — Core Graph Storage Engine & Single Source of Truth
-
-* **Status**: Accepted
-* **Context**: Syag builds an atomic `graph.json` (`directed: false`, top-level `links`, restored via `syag/paths.py:load_node_link_graph` / `syag/serve.py:_read_graph`) and stores AST/file cache state in `syag-out/`. Rewriting storage onto an embedded graph engine (`LadybugDB` / `Kuzu`) before measuring bottlenecks would break existing CLI consumers, Graphify compatibility, and `check_graph_file_size_cap`. Meanwhile, repeated 200k-node trigram builds during one-shot queries degrade warm latency when token guards trip.
+### `ADR-001` — Core Graph Storage Engine & Single Canonical Source of Truth
+* **Status**: Proposed (`M2a` conditional if `M2` deficit triggers in `M0B`).
+* **Context**: Syag currently persists its NetworkX graph atomically in `syag-out/graph.json` and rebuilds an in-memory `_trigram_index` lazily in `_query_graph_text` (or eagerly in MCP `_GraphContextCache`). Rewriting storage onto an embedded C++ graph engine (`LadybugDB/Kuzu`) adds multi-platform wheel fragility before profiling baseline latency/memory. However, loading full JSON + NetworkX in RAM on cold CLI `query` runs and repeating 64-character SHA-256 digests on every node/link creates memory bloat near the `512 MiB` `SYAG_MAX_GRAPH_BYTES` limit (`syag/security.py:49`).
 * **Decision**:
-  1. `syag-out/graph.json` (JSON node-link structure + NetworkX in-memory projection) remains the **single canonical source of truth** for the code/knowledge graph across `M0`–`M2`.
-  2. In `M2a`, introduce a **strictly derived, rebuildable** SQLite database at `syag-out/index.sqlite` (WAL mode, schema versioned, keyed to `graph.json` SHA-256 and `built_at_commit`) holding FTS5 lexical tables and adjacency indexes.
-  3. Any mismatch between `index.sqlite` and `graph.json` SHA-256 triggers deterministic invalidation and rebuild from `graph.json`—never a dual write or split source of truth.
-* **Consequences**: Zero breaking format changes for existing `graph.json` tools; cold CLI queries read FTS5 in sub-20 ms without building a 200k-node Python trigram dict in RAM.
+  1. `syag-out/graph.json` remains canonical truth across `M0`–`M1`, storing per-file SHA-256 digests once in top-level `file_hashes` (or `manifest.json`), never repeated per node/link.
+  2. When `M2a` triggers, introduce strictly derived `syag-out/index.sqlite` (WAL mode), keyed cleanly via fast stat check `(st_mtime_ns, st_size)` + `graph_sha256` fallback and per-file delta updates. Cold CLI read queries (`query`, `compile_context`) MUST query `index.sqlite` directly without loading `graph.json` into NetworkX RAM; NetworkX loads only when `index.sqlite` is absent/stale or for global topology (`god_nodes`, clustering).
+* **Rejected Alternative**: Immediate rewrite onto `LadybugDB/Kuzu` (`befee31d`) rejected under YAGNI and binary packaging complexity unless SQLite + NetworkX fails post-`M2a` triggers.
+* **Reversal Trigger**: Measured `VmHWM > 2.0 GiB` or warm `p95 > 250 ms` persists after `M2a`.
 
-### `ADR-002` — Code Intelligence & SCIP Protocol Ingestion
-
-* **Status**: Accepted
-* **Context**: Current `syag/extractors/engine.py` emits line-only `"L<n>"` coordinates, skips module-level calls (`T02`, `U01`), omits TypeScript `function_signature` overloads (`syag/extract.py:1616`), strips `local_alias` (`syag/build.py:2336`), and flattens undirected parallel links (`syag/cli.py:6173`). `syag/scip_ingest.py` is currently an unwired JSON skeleton (`ingest_scip_json`) that does not parse binary `scip.proto` (`index.scip`) protobuf files.
+### `ADR-002` — Code Intelligence, AST Spans & Conditional SCIP Overlay
+* **Status**: Proposed (`M1a` active if `M1` triggers; `M1b` conditional on `M1a` post-test metrics).
+* **Context**: Current `syag/extractors/engine.py` emits line-only `"L<n>"` strings, skips module top-level calls (`U01`, `T02`), omits TS `function_signature` nodes (`syag/extract.py:1616`), and `syag/scip_ingest.py` is an unwired JSON skeleton (`363` lines).
 * **Decision**:
-  1. **M1a (AST Precision Foundation)**: Upgrade Tree-sitter extraction (`engine.py`, `models.py`, `build.py`) to capture exact UTF-8 byte offsets `[start_byte, end_byte)` and 0-based UTF-8 line/column coordinates on declarations and references, parse TS `function_signature` overloads and module-top-level calls/references, preserve directed edge semantics (`src_span`, `local_alias`) inside `evidence` records even when building logical undirected NetworkX views, and hash source files with SHA-256 (`manifest.json` + node/link provenance).
-  2. **M1b (Official SCIP Protobuf Ingestion)**: Generate Python bindings from pinned `scip-code/scip@33ef15c4` `scip.proto` (`protobuf` runtime or pure schema decoder), wire `syag/scip_ingest.py` to ingest compiler-accurate `index.scip` files into the unified Syag graph schema with explicit `SymbolRole` mapping (`Definition=0x1`, `Import=0x2`, `WriteAccess=0x4`, `ReadAccess=0x8`, `ForwardDefinition=0x40`) and malformed/oversize protobuf hardening.
-  3. **Optional External Indexer Adapters**: Support customer-installed local `scip-typescript` / `scip-python` / `scip-go` / `scip-java` / `rust-analyzer scip` subprocess execution via explicit opt-in (`--scip` / `--scip-index <path>`) with zero automatic downloads or network calls.
-* **Qualification Order**: TypeScript (`M1b` Priority 1) -> Python (Priority 2) -> Go/Rust/Java (post-M1).
+  1. **`M1a` (First AST Step)**: Capture zero-based half-open UTF-8 byte spans `span_utf8: [start, end]` via `tree_sitter.Node.{start_byte, end_byte}`, extend module-scope walkers (`engine.py` `_scan_module_dispatch` / `_scan_js_module_dispatch`, `resolution.py:3848` `_collect_python_facts_for_path`), update `_TS_CONFIG` (`LanguageConfig` dataclass `frozenset`, `extract.py:1601,1616`), and fix `syag/build.py:268,2484-2536` cross-relation `also_seen` folding.
+  2. **`M1b` (Strictly Conditional SCIP)**: Unlock ONLY if `M1a` held-out TypeScript or Python accuracy remains `< 0.98` precision or `< 0.95` recall. Generate `syag/_scip_pb2.py` from `scip-code/scip@33ef15c4` (`[scip]` extra with `protobuf>=5.29,<7`), convert `UTF16`/`UTF8` ranges to UTF-8 byte offsets, stamp `_origin="scip"` overlay edges with file `source_sha256` invalidating stale SCIP edges on `syag update`, and reconcile AST<->SCIP nodes deterministically via `(normalized_relpath, ast_def_span_overlap)` + canonical URI so duplicate nodes are never created (`scip_ingest.py:330-345` fix).
+* **Rejected Alternative**: `github/stack-graphs` rejected for high Rust rule engineering burden; `joern` rejected for JVM RAM cost; `multilspy` rejected as pre-alpha `0.1.1`.
 
-### `ADR-003` — Symbol Identity, Coordinate Model & Extraction-vs-Inference Separation
-
-* **Status**: Accepted
-* **Decision**:
-  1. Distinguish **Direct Extraction** (`EXTRACTED`, `score >= 0.90`: binary `scip.proto` `Definition`+`Reference` match, or exact Tree-sitter local scope/import match), **Heuristic Inference** (`INFERRED`, `0.50 <= score < 0.90`: cross-file name matching or dynamic dispatch guess), and **Unresolved Ambiguity** (`AMBIGUOUS`, `score < 0.50` or multi-candidate tie without disambiguator).
-  2. Every evidence entry carries `(classification, source_file, source_location, span_utf8: [start, end], target_span_utf8: [start, end], source_sha256, origin)`.
-  3. CLI resolution (`explain`, `path`, `affected`) preserves explicit exit code contracts (`EXIT_AMBIGUOUS = 3`, `EXIT_NOT_FOUND = 4`, `EXIT_USAGE = 2`) when ambiguous bare names lack file/ID qualification.
+### `ADR-003` — Symbol Identity, Confidence & Occurrence Storage
+* **Status**: Proposed (`M1a`).
+* **Decision**: Maintain `EXTRACTED` (`>= 0.90`), `INFERRED` (`0.50–0.89`), and `AMBIGUOUS` (`< 0.50`) edge separation and preserve `references` edges alongside `calls` inside `also_seen` (`syag/build.py:268,2484-2536`). Do NOT persist transient internal `local_alias` (`syag/extract.py:15224` pops it intentionally; `Tier L` disambiguates without it). Deduplicate file hashes via top-level `file_hashes` map to stay well below `512 MiB` (`SYAG_MAX_GRAPH_BYTES`).
+* **Rejected Alternative**: Duplicating 64-byte digests across every edge record or flattening multi-relation evidence.
 
 ### `ADR-004` — Local Retrieval Architecture
-
-* **Status**: Accepted
-* **Decision**:
-  1. Replace reliance on full-graph in-memory Python token scanning during one-shot queries with **SQLite FTS5** (`tokenize = 'unicode61 tokenchars "_."'` + Porter disabled for exact symbol preservation; exact identifier boost + camelCase/snake_case split column + docstring/body column with BM25 column weights `(10.0, 4.0, 1.0)`).
-  2. Perform bounded 1-hop / 2-hop graph neighborhood expansion around FTS5 top seeds, fusing lexical BM25 rank and structural proximity via Reciprocal Rank Fusion (`RRF(d) = sum(1 / (60 + rank_i(d)))`).
-  3. Maintain deterministic `ripgrep` (`rg --json`) or stdlib regex fallback when neither `index.sqlite` nor `graph.json` is built or on exact-literal queries.
-  4. **Embeddings / Vector Search (`M7`)**: Strictly optional and disabled by default (`sqlite-vec` + CPU `fastembed` or Ollama HTTP `127.0.0.1`). Core precision, recall, and latency gates must pass without any neural model.
+* **Status**: Proposed (`M2a` conditional on `M0B`).
+* **Decision**: Use stdlib SQLite FTS5 (`tokenize = 'unicode61 tokenchars "_." remove_diacritics 0'`, column weights `(10.0, 4.0, 1.0)`) ONLY if `M0B` triggers `M2` (`Class R/G/P`). Explicitly escape user query tokens before FTS5 `MATCH` execution (stripping/quoting `::`, `-`, `/`, `*`, `AND`/`OR`/`NOT`/`NEAR` keywords) so arbitrary symbol queries never raise `sqlite3.OperationalError`. Rank 1–2 hop neighborhoods via Reciprocal Rank Fusion (`1 / (60 + rank_i)` ordered by normalized BM25 rank + shortest weighted graph hop distance). Keep `ripgrep` (`--json`) for unindexed/raw regex fallback. Neural vectors (`sqlite-vec`, `fastembed`) remain deferred to a post-`M2` RFC (`[vectors]`).
+* **Rejected Alternative**: `bm25s` dense RAM arrays; mandatory neural embeddings violating `ZERO_COST.md`.
 
 ### `ADR-005` — Deterministic Context Compiler (`ContextPackV1`)
+* **Status**: Proposed (`M2b` conditional).
+* **Decision**: Standardize ONE field schema across `SYAG-ARCHITECTURE-FINAL.md`, CLI `--json`, and MCP `compile_context`: `classification` (`EXTRACTED`/`INFERRED`/`AMBIGUOUS`), `score`, `budget_truncated_count`, `overhead_tokens` (measured serialized JSON envelope tokens), `mode` (`"hybrid"`/`"bfs"`), and `untrusted_repo_text: true`. For rank-1 matches exceeding remaining token budget, use **progressive AST-aligned windowing** (signature + matched `[span_utf8 ± k lines]` + folded body summary) so rank-1 citations survive `--budget 200` without mid-identifier truncation. Reconcile legacy `_subgraph_to_text` (`token_budget * 3` at `serve.py:1629`) vs `benchmark.py` / `ContextPackV1` (`len(text) // 4`, `tokenizer_id: "approx_char4"`, `exact: false`).
+* **Rejected Alternative**: All-or-nothing whole-body drop (`budget 200` starvation) or uncalibrated exact-token claims.
 
-* **Status**: Accepted
-* **Decision**:
-  1. Every retrieval command supporting `--json` or MCP structured responses emits a schema-validated `ContextPackV1` payload containing: `schema_version`, `workspace_root`, `git_head`, `graph_sha256`, `token_accounting` (`tokenizer_id`: `"approx_char4"` or named local tokenizer, `budget`, `used`, `exact`: `bool`), `evidence_items[]` (each with `node_id`, `path`, `span_utf8`, `line_range`, `file_sha256`, `stale`: `bool`, `confidence`, `snippet`), `omitted_summary` (`truncated_count`, `stale_excluded_count`, `ambiguous_candidates[]`), and `uncertainty_notes[]`.
-  2. **Honesty Rule**: Whenever using character-division estimation (`len(text) // 4`), `exact` MUST be `false` and `tokenizer_id` MUST equal `"approx_char4"`. Exact token budgets require instantiating a concrete offline tokenizer library (e.g., cached BPE vocab) and setting `exact: true`.
-  3. Deduplicate overlapping byte spans within the same file before budget allocation and emit explicit `stale: true` flags whenever current on-disk SHA-256 differs from indexed `file_sha256`.
+### `ADR-006` — Project Memory & Human-Only Governance
+* **Status**: Proposed (`M3` RFC).
+* **Decision**: Before introducing a separate 5-table SQLite database, `M3` MUST first evaluate extending Syag's existing deterministic memory (`syag/reflect.py`, `syag/ingest.py:322-393`, `syag-out/memory/*.md`, `LESSONS.md`, `.syag_learning.json` `_code_fingerprint` staleness). Any typed SQLite extension (`memory.sqlite`) uses strictly five tables (`scopes`, `assertions`, `assertion_evidence` with `span_start INT, span_end INT`, `assertion_relations`, `mutation_log`) with SQL state enum `('CANDIDATE','NORMATIVE','NEEDS_REVALIDATION','SUPERSEDED','QUARANTINED')` (no `'STALE'` alias). **Privilege Boundary**: `syag memory approve` requires interactive human TTY confirmation (prohibiting `--by agent` or MCP auto-promotion to stop `TH-1` prompt-injection elevation).
+* **Rejected Alternative**: Importing `graphiti`/`mem0` (`neo4j`/`qdrant`/`posthog`) or unauthenticated agent self-approval.
 
-### `ADR-006` — Project Memory & Temporal Knowledge Architecture
+### `ADR-007` — Document & Multimodal Extraction
+* **Status**: Proposed (`M4b` RFC).
+* **Decision**: Anchor local document enhancements directly inside **`syag/detect.py`** (`extract_pdf_text`, `docx_to_markdown`, `xlsx_to_markdown`) + `syag/sections.py` using existing `[pdf]`/`[office]` extras cleanly—never overloading `syag/ingest.py` (URL capture + Q&A saver). Add `[docs]` (`markitdown`, `pdfplumber`, `pypdfium2`) only as opt-in extra with `untrusted_repo_text: true` tagging; defer `docling` (`[docs-heavy]`) out of base wheels.
+* **Rejected Alternative**: Overloading `ingest.py` or bundling PyTorch OCR weights in base wheels.
 
-* **Status**: Accepted
-* **Context**: Existing `syag/reflect.py` stores query/session observations in `.syag_learning.json` with a 30-day exponential decay (`_DEFAULT_HALF_LIFE_DAYS = 30.0`) and corroboration threshold (`_DEFAULT_MIN_CORROBORATION = 2`), which functions well as derived usage statistics but lacks typed architectural decisions, supersession chains, contradiction handling, or explicit human approval gates. First-party local memory research demonstrated clean separation between **Scope**, **Decision/Claim**, **Evidence Relation**, **State Mutation**, and **Approval/Supersession**.
-* **Decision**:
-  1. Keep `.syag_learning.json` strictly as derived experiential ranking cache (`syag/reflect.py`).
-  2. Add a clean-room local Project Memory store (`syag-out/memory.sqlite`, mirrored on export to human-auditable `syag-out/memory_export.json`) with five explicit entities: `Scope`, `Assertion` (kind: `decision | constraint | pattern | incident`, valid-time `[valid_from, valid_to]`), `Relation` (`SUPPORTS | CONTRADICTS | SUPERSEDES | DERIVED_FROM`), `EvidenceRef` (`path`, `span_utf8`, `file_sha256`, `git_commit`), and `MutationLog` (immutable audit trail with actor and reason).
-  3. **Write/Approval Constraint**: Automated extraction may create `CANDIDATE` assertions, never `NORMATIVE` decisions; only an explicit human/agent approval command (`syag memory approve <id>`) promotes an assertion to `NORMATIVE` or marks an older assertion `SUPERSEDED`.
-  4. **Staleness & Recovery**: Whenever `syag update` changes or deletes an evidence file referenced by an assertion, affected assertions transition automatically to `NEEDS_REVALIDATION` (or `STALE`), remain excluded from default normative retrieval unless `--include-stale` is passed, and can be forgotten (soft-deleted to quarantine) or restored cleanly.
+### `ADR-008` — Agent Host & MCP Integration
+* **Status**: Proposed (`M5`).
+* **Decision**: Preserve `syag-mcp` (`pyproject.toml:151`) / `python -m syag.serve` (`serve.py:4364-4434`, `13` tools) and add an optional `syag serve` CLI alias in `M5`. Retain `syag/install.py`'s existing 22+ host install/`uninstall` CLI (`--remove` is rejected), extending targeted JSON/TOML MCP config patchers for the 7 priority targets (`Generic MCP` + `Codex`, `Claude Code`, `Antigravity`, `Cursor`, `OpenCode`, `Gemini CLI`), gating `__main__.py:862-863` `_check_skill_version` behind `SYAG_NO_AUTO_REFRESH=1`, and gating PR MCP tools (`list_prs`, `get_pr_impact`, `triage_prs` spawning `gh`) behind `SYAG_OFFLINE=1` offline refusal.
+* **Rejected Alternative**: Rewriting `install.py` from scratch or running unguarded `gh` subprocesses during offline certification.
 
-### `ADR-007` — Documents & Multimodal Knowledge Acquisition
+### `ADR-009` — Security, Privacy & Bounded Cross-OS Claims
+* **Status**: **Accepted Baseline (`M0`–`M7`)**.
+* **Decision**: Enforce bounded 3-OS × 8-capability reporting (`PASS` / `NOT RUN/UNQUALIFIED` / `BLOCKED`) tied to exact collected tests (`SYAG-SECURITY-AND-PRIVACY.md` §3.1). Document honestly that `syag/paths.py:201-203` performs `os.replace` without `os.fsync()`, symlink traversal containment lives in `syag/detect.py:2506-2510` (`_resolves_under_root`), graph size cap (`512 MiB`) reads `SYAG_MAX_GRAPH_BYTES` (`security.py:49`), and query logs use `SYAG_QUERY_LOG_DISABLE=1` (`querylog.py:24`). Promote Windows/macOS cross-OS qualification into `M0`–`M5` core tracks rather than hiding it inside deferred `M7`.
 
-* **Status**: Accepted
-* **Decision**:
-  1. Retain Syag's zero-heavy-dependency default document path (`syag/ingest.py`) for Markdown, plain text, JSON/YAML, and basic text-layer PDFs.
-  2. Add optional Python lightweight document extractors behind `[docs]` (`markitdown`, `pdfplumber`, `pypdfium2`) for structured tables, Office docs (`.docx`/`.xlsx`/`.pptx`), and deterministic UTF-8 page/table coordinates.
-  3. Keep heavy ML OCR/layout (`docling`) strictly behind opt-in `[docs-heavy]` extras so base installation stays small, offline, and free of multi-gigabyte model downloads.
-  4. Wrap all extracted document prose and table cells inside untrusted-content boundaries before graph storage or agent emission (`sanitize_metadata` + XML/delimiter fencing).
+### `ADR-010` — Commercial Boundary & Deferred Licensing
+* **Status**: **Deferred Candidate (`M6` Demand Gate)**.
+* **Decision**: Preserve Apache-2.0 OSS core and upstream MIT `NOTICE` / `LICENSE-MIT` attributions. Do not implement payment verification, client DRM, or Polar.sh licensing until demand and seller eligibility (`COMMERCIAL-BOUNDARY.md:20`, written/sandbox Saudi verification) are approved. Prohibit client-embedded private keys and founder-hosted online lease-signing endpoints (`ZERO_COST.md:15-16,34-36`); prefer distribution-time portal gating or static release-time enterprise certificates with explicit expiry/clock-rollback/refund rules (`SYAG-ZERO-COST-ARCHITECTURE.md` §4.2).
 
-### `ADR-008` — Developer & Agent Integration Contract
+### `ADR-011` — Reproducible Benchmark & Statistical Governance
+* **Status**: **Accepted for `M0`**.
+* **Decision**: Execute `M0A` -> audit -> `M0B` across the 4 pre-pinned repositories (2 Python + 2 TypeScript) and synthetic suite (`P01–U01, R01–C01`) inside hardened Linux/WSL2 namespaces rooted outside `/tmp` (`$HOME/syag-m0-<id>`), recording `runner_source` + `runner_sha256` inside `M0BaselineV1`, using `SYAG_QUERY_LOG_DISABLE=1`, `.[all]` + `--group dev`, `fn{hash16(i)}` (`0` collisions), dual `Tier S` / `Tier L` scoring, `M1 > M2` tie-break, headroom-safe `Class R/G/P`, `ABSTENTION` in `FN`, and micro-pooled file-clustered bootstrap (`seed 42`).
 
-* **Status**: Accepted
-* **Decision**:
-  1. Maintain single core `stdio` MCP server (`syag serve`) compliant with `modelcontextprotocol/python-sdk` and existing tool surface (`query_graph`, `affected`, `get_node`, `get_section`, `get_neighbors`, `get_community`, `god_nodes`, `graph_stats`), plus new `compile_context` and `memory_query` tools introduced in `M2`/`M3`.
-  2. Respect `SYAG_NO_AUTO_REFRESH=1` across all installers and CLI invocations to prevent unsolicited filesystem scans or `opencode --version` subprocess calls (`syag/__main__.py:449-456`).
-  3. Provide atomic idempotent installer adapters for Codex, Claude Code, Antigravity, Cursor, OpenCode, Gemini CLI, and generic MCP clients, verified offline by `scripts/verify_agent_host_contract.py`.
-
-### `ADR-009` — Security, Trust & Workspace Isolation
-
-* **Status**: Accepted
-* **Decision**:
-  1. Enforce path containment (`syag/paths.py`, `syag/security.py`), symlink/junction escape rejection, `512 MiB` graph size cap (`SYAG_MAX_GRAPH_BYTES` / `SYAG_MAX_GRAPH_MB`), atomic write-replace (`write_json_atomic`), and secret redaction across CLI/MCP outputs and logs.
-  2. Global multi-repo registry (`~/.syag` via `syag/global_graph.py`) stays strictly opt-in; queries execute against an explicitly bound workspace root unless `--global` or `--repos` is specified, and always display source repo tags on every cross-repo hit.
-  3. All platform security claims remain explicitly enumerated across 8 capabilities per OS (`PASS`, `NOT RUN/UNQUALIFIED`, `BLOCKED`)—never extrapolated from Linux namespace tests to Windows or macOS.
-
-### `ADR-010` — Commercial Licensing, Zero-Cost Constraint & Offline Entitlement
-
-* **Status**: Accepted
-* **Decision**:
-  1. Core Syag repository (`TheHalfMoon/Syag`) remains Apache-2.0 open source with full Graphify attribution preserved (`LICENSE-MIT`, `NOTICE`, `SOURCE_PROVENANCE.md`). Zero features already released in OSS are gated or crippled.
-  2. Commercial subscriptions fund founder development without creating per-subscriber infra/inference cost: use **Polar.sh** as Merchant of Record (supporting VAT/GST remittance, Stripe Connect Express payouts in Saudi Arabia, downloadable binary/wheel artifacts, private `syag-pro` GitHub repo access, and `/v1/customer-portal/license-keys/{activate,validate,deactivate}` public validation endpoints).
-  3. Support air-gapped enterprise or offline developer workstations via an **Ed25519-signed local entitlement lease file** (`~/.syag/license.lease.json`, verified offline with bundled public key) paired with optional periodic Polar customer-portal renewal (14-day local grace window; zero mandatory phone-home on every CLI command).
-
-### `ADR-011` — Benchmark Governance, Dual-Tier Adapter & Statistical Rigor
-
-* **Status**: Accepted
-* **Decision**:
-  1. Remediate all `d607f7f` audit blockers via [SYAG-BENCHMARK-PROTOCOL.md](SYAG-BENCHMARK-PROTOCOL.md): pre-pin 4 repos (`TheHalfMoon/Syag@47d5d2a`, `pallets/click@08b803c`, `colinhacks/zod@9758cb6`, `sindresorhus/ky@3541888`) -> 2 Python + 2 TS repos; define both Tier S (strict byte-span) and Tier L (line+symbol baseline projection); resolve `E01`, `R01`, `S01`, `C01`, `T02.noncall`, `U01`, and `L01` naming/depth/warming bugs; enforce `M1 > M2` tie-break, headroom-safe M2 candidate gates, FN abstention counting, cluster-aware bootstrap (`random.Random(42)`), and Linux/WSL `--net --mount` + `WSLInterop` strip.
-
-### `ADR-012` — Phased Delivery & Zero-Cost CI Gate
-
-* **Status**: Accepted
-* **Decision**:
-  1. Execute strictly in order: `M0` (re-verified protocol baseline) -> `M1a` (AST spans & provenance) -> `M1b` (SCIP protobuf) -> `M2a` (SQLite FTS5) -> `M2b` (`ContextPackV1`) -> `M2c` (conditional latency/recall remediation if needed) -> `M3` (Project Memory) -> `M4a`/`M4b` (Workspaces & Documents) -> `M5` (Agent Hosts & Packaging) -> `M6` (Commercial Entitlements) -> `M7` (Optional Local Vectors & Cross-OS Polish).
-  2. Every PR merges only after passing offline test suite (`SYAG_BACKEND=none`, network namespace where available), static telemetry/external-dependency scan (`ZERO_COST.md`), and `pytest tests/test_architecture_doc.py`.
+### `ADR-012` — Gated Empirical Milestone Delivery
+* **Status**: **Accepted Governance**.
+* **Decision**: `M0B` authorizes **at most one** empirically triggered next gap (`M1a` if `M1` triggers, else `M2` if `Class R/G/P` triggers, else `NONE`). Subsequent milestones unlock strictly via prior phase receipts and independent readiness reviews; keep `scripts/verify_zero_cost.py` out of `M0`.
